@@ -2225,7 +2225,7 @@
 <span class="linenos" data-linenos="104 "></span><span class="sd">    Creates `coverage.json` used in `doc.build`</span>
 <span class="linenos" data-linenos="105 "></span>
 <span class="linenos" data-linenos="106 "></span><span class="sd">    &quot;&quot;&quot;</span>
-<span class="linenos" data-linenos="107 "></span>    <span class="n">pkg_name</span> <span class="o">=</span> <span class="n">read_package_name</span><span class="p">()</span>
+<span class="linenos" data-linenos="107 "></span>    <span class="n">pkg_name</span> <span class="o">=</span> <span class="n">get_import_name</span><span class="p">()</span>
 <span class="linenos" data-linenos="108 "></span>    <span class="n">run</span><span class="p">(</span><span class="n">ctx</span><span class="p">,</span> <span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">python_m</span><span class="p">()</span><span class="si">}</span><span class="s1"> coverage run --branch --source=</span><span class="si">{</span><span class="n">pkg_name</span><span class="si">}</span><span class="s1"> --module pytest ./tests&#39;</span><span class="p">)</span>
 <span class="linenos" data-linenos="109 "></span>
 <span class="linenos" data-linenos="110 "></span>    <span class="n">cov_dir</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">out_dir</span> <span class="ow">or</span> <span class="n">from_ctx</span><span class="p">(</span><span class="n">ctx</span><span class="p">,</span> <span class="s1">&#39;test&#39;</span><span class="p">,</span> <span class="s1">&#39;out_dir&#39;</span><span class="p">))</span>
@@ -2280,7 +2280,7 @@
 <span class="linenos" data-linenos="67 "></span><span class="sd">    Additional arguments can be set in the environment variable &#39;PYTEST_ADDOPTS&#39;</span>
 <span class="linenos" data-linenos="68 "></span>
 <span class="linenos" data-linenos="69 "></span><span class="sd">    &quot;&quot;&quot;</span>
-<span class="linenos" data-linenos="70 "></span>    <span class="n">pkg_name</span> <span class="o">=</span> <span class="n">read_package_name</span><span class="p">()</span>
+<span class="linenos" data-linenos="70 "></span>    <span class="n">pkg_name</span> <span class="o">=</span> <span class="n">get_import_name</span><span class="p">()</span>
 <span class="linenos" data-linenos="71 "></span>    <span class="n">durations</span> <span class="o">=</span> <span class="s1">&#39;--durations=25 --durations-min=&quot;0.1&quot;&#39;</span>
 <span class="linenos" data-linenos="72 "></span>    <span class="n">_inner_task</span><span class="p">(</span>
 <span class="linenos" data-linenos="73 "></span>        <span class="n">ctx</span><span class="p">,</span>
