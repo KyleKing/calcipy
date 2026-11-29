@@ -7,7 +7,7 @@ from os import environ
 from pathlib import Path
 
 from beartype.typing import Any, Optional
-from corallium.file_helpers import COPIER_ANSWERS, read_yaml_file
+from corallium.file_helpers import COPIER_ANSWERS, read_package_name, read_yaml_file
 from corallium.log import LOGGER
 from corallium.vcs import find_repo_root
 from invoke.context import Context
@@ -43,6 +43,20 @@ def run(ctx: Context, *run_args: Any, **run_kwargs: Any) -> Optional[Result]:
 def get_project_path() -> Path:
     """Returns the `cwd`."""
     return Path.cwd()
+
+
+def get_import_name() -> str:
+    """Return the import name of the project's package."""
+    return read_package_name().replace('-', '_')
+
+
+def resolve_package_target() -> str:
+    """Return the quoted package directory for src or flat layouts, otherwise `.`."""
+    pkg = get_import_name()
+    for path in (Path('src') / pkg, Path(pkg)):
+        if path.is_dir():
+            return f'"{path.as_posix()}"'
+    return '.'
 
 
 def get_doc_subdir(path_project: Optional[Path] = None) -> Path:

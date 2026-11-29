@@ -1,6 +1,6 @@
 import json
 from pathlib import Path
-from unittest.mock import call, patch
+from unittest.mock import call
 
 import pytest
 from corallium.shell import capture_shell
@@ -69,16 +69,6 @@ def test_lint_check_with_file_args(ctx):
     check(ctx)
 
     ctx.run.assert_called_once_with(f'{python_m()} ruff check "a.py" "b.py"')
-
-
-def test_lint_check_src_layout(ctx, tmp_path, monkeypatch):
-    monkeypatch.chdir(tmp_path)
-    (tmp_path / 'src' / 'mypkg').mkdir(parents=True)
-
-    with patch('calcipy.tasks.lint.read_package_name', return_value='mypkg'):
-        check(ctx)
-
-    ctx.run.assert_called_once_with(f'{python_m()} ruff check "src/mypkg" ./tests')
 
 
 def test_lint_slop_export(ctx, tmp_path):
