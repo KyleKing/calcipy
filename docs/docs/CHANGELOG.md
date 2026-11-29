@@ -1,4 +1,4 @@
-## Unreleased
+## 6.1.0rc1 (2026-11-29)
 
 ### Feat
 
@@ -8,6 +8,11 @@
 
 ### Fix
 
+- **pack**: load src-layout packages in bump-tag
+- **types**: resolve src-layout and hyphenated package names across tasks
+- **deps**: bump gitpython to 3.1.61
+- **tags**: exclude root-level markdown from the no-match test fixture
+- **doneram**: expect the extra publish.yml checkout and uv setup
 - **types**: parameterize build_corpus's dict return
 - **markup-writer**: pad generated sections so mdformat stops reverting them
 - keep the CLI usable when an optional extra is not installed

@@ -123,7 +123,7 @@ uv publish
 | `calcipy/experiments/slop_corpus_export.py`         | 31         | 0       | 0        | 100.0%   |
 | `calcipy/experiments/sync_package_dependencies.py`  | 4          | 0       | 0        | 100.0%   |
 | `calcipy/file_search.py`                            | 4          | 0       | 0        | 100.0%   |
-| `calcipy/invoke_helpers.py`                         | 37         | 0       | 2        | 100.0%   |
+| `calcipy/invoke_helpers.py`                         | 45         | 0       | 2        | 98.2%    |
 | `calcipy/markup_table.py`                           | 4          | 0       | 0        | 100.0%   |
 | `calcipy/markup_writer/__init__.py`                 | 3          | 0       | 2        | 100.0%   |
 | `calcipy/markup_writer/_writer.py`                  | 109        | 0       | 9        | 97.0%    |
@@ -136,15 +136,15 @@ uv publish
 | `calcipy/tasks/defaults.py`                         | 17         | 0       | 0        | 94.7%    |
 | `calcipy/tasks/doc.py`                              | 35         | 0       | 9        | 100.0%   |
 | `calcipy/tasks/executable_utils.py`                 | 32         | 0       | 0        | 97.2%    |
-| `calcipy/tasks/lint.py`                             | 63         | 0       | 0        | 94.9%    |
+| `calcipy/tasks/lint.py`                             | 53         | 0       | 0        | 95.4%    |
 | `calcipy/tasks/most_tasks.py`                       | 29         | 0       | 0        | 100.0%   |
 | `calcipy/tasks/nox.py`                              | 8          | 0       | 0        | 100.0%   |
 | `calcipy/tasks/pack.py`                             | 24         | 0       | 0        | 96.7%    |
 | `calcipy/tasks/tags.py`                             | 29         | 0       | 0        | 100.0%   |
 | `calcipy/tasks/test.py`                             | 41         | 0       | 2        | 98.0%    |
-| `calcipy/tasks/types.py`                            | 16         | 0       | 0        | 100.0%   |
-| **Totals**                                          | 723        | 0       | 323      | 98.2%    |
+| `calcipy/tasks/types.py`                            | 14         | 0       | 0        | 100.0%   |
+| **Totals**                                          | 719        | 0       | 323      | 98.2%    |
 
-Generated on: 2026-08-31
+Generated on: 2026-11-29
 
 <!-- {cte} -->
