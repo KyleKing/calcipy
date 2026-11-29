@@ -12,7 +12,7 @@ def bump_tag(*, pkg_name: str, tag: str, tag_prefix: str) -> str:  # pragma: no 
     Note: major versions must be bumped manually
 
     """
-    previous = griffe.load_git(pkg_name, ref=tag)
+    previous = griffe.load_git(pkg_name, ref=tag, search_paths=['src', '.'])
     current = griffe.load(pkg_name)
 
     breakages = [*griffe.find_breaking_changes(previous, current)]

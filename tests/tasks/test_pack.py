@@ -24,14 +24,13 @@ def test_pack(ctx, task, kwargs, commands, monkeypatch, assert_run_commands):
 
 def test_bump_tag(ctx, monkeypatch):
     """Test bump_tag function."""
-    mock_pyproject = {'project': {'name': 'test-package'}}
     mock_bump = patch('calcipy.experiments.bump_programmatically.bump_tag', return_value='1.2.3')
-    mock_read_pyproject = patch('calcipy.tasks.pack.file_helpers.read_pyproject', return_value=mock_pyproject)
+    mock_read_name = patch('calcipy.invoke_helpers.read_package_name', return_value='test-package')
 
-    with mock_read_pyproject, mock_bump as bump_mock:
+    with mock_read_name, mock_bump as bump_mock:
         bump_tag(ctx, tag='v1.2.2', tag_prefix='v')
 
-    bump_mock.assert_called_once_with(pkg_name='test-package', tag='v1.2.2', tag_prefix='v')
+    bump_mock.assert_called_once_with(pkg_name='test_package', tag='v1.2.2', tag_prefix='v')
 
 
 def test_lock_skips_when_can_skip(ctx):

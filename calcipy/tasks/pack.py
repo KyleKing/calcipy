@@ -1,15 +1,12 @@
 """Packaging CLI."""
 
-from corallium import (
-    can_skip,  # Required for mocking can_skip.can_skip
-    file_helpers,  # Required for mocking read_pyproject
-)
+from corallium import can_skip  # Required for mocking can_skip.can_skip
 from corallium.file_helpers import PROJECT_TOML, get_lock
 from corallium.log import LOGGER
 from invoke.context import Context
 
 from calcipy.cli import task
-from calcipy.invoke_helpers import run
+from calcipy.invoke_helpers import get_import_name, run
 
 
 @task()
@@ -41,7 +38,7 @@ def bump_tag(ctx: Context, *, tag: str, tag_prefix: str = '', pkg_name: str = ''
     if not tag:
         raise ValueError('tag must not be empty')
     if not pkg_name:
-        pkg_name = file_helpers.read_pyproject()['project']['name']
+        pkg_name = get_import_name()
 
     from calcipy.experiments import bump_programmatically  # noqa: PLC0415
 
