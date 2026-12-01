@@ -13,26 +13,6 @@ Reaching a downstream project takes a calcipy release to PyPI, then a
 
 ## Now
 
-### Finish ADR-0009 in the template
-
-[ADR-0009](docs/docs/adr/0009-pin-ruff-versions-for-the-lint-fix-hook.md) rests on
-`required-version` under `[tool.ruff]` in each child's `pyproject.toml`, and that line
-does not exist yet.
-calcipy carries its half (`ruff >=0.17.6,<0.18.0` on the `lint` extra), but
-calcipy_template's `package_template/pyproject.toml.jinja` only sets `required-version`
-under `[tool.uv]`, which constrains uv rather than ruff.
-
-Until the template writes that line, a hook/lockfile ruff mismatch stays silent, so the
-fix loop can stop converging again.
-That is the exact failure the ADR exists to prevent.
-
-The ceiling also needs a `Hold` entry in `.doneram.pkl` (the `# TODO` at
-`pyproject.toml:75`).
-`.doneram.pkl` already tracks the workflow and `mkdocs.yml` pins, and
-calcipy_template's config is the worked example: the hold keeps taking updates below
-`max` and carries the reason, so a stale pin fails the run instead of rotting unnoticed.
-Both land before the nox work, because each ruff minor bump moves the ceiling.
-
 ### Make `lint.prose` work in a template child
 
 vale exits with a runtime error when no `.vale.ini` is present, and calcipy packages
@@ -90,8 +70,6 @@ Appendix B has the parity check.
 calcipy's own CI never runs nox (one Python 3.11 job), so the work is the template side
 and calcipy's deprecation path:
 
-- Fix `mise.toml` first, because its lint tasks point at `./src/calcipy`, which does not
-    exist (the package lives at `calcipy/`)
 - Add `mise.toml.jinja` test tasks to calcipy_template for each Python version in
     `[tools]`, and move `noxfile.py` there
 - Deprecate `nox.noxfile` and the `calcipy[nox]` extra with a warning, then drop both

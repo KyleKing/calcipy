@@ -13,7 +13,7 @@ run = "uv run mkdocs serve --dirtyreload"
 
 [tasks."lint:check"]
 description = "Run ruff check"
-run = "uv run ruff check ./src/calcipy ./tests"
+run = "uv run ruff check ./calcipy ./tests"
 
 [tasks."lint:fix"]
 description = "Run ruff with fixes"
@@ -23,13 +23,13 @@ unsafe_flag=""
 if [ "${usage_unsafe:-false}" = "true" ]; then
   unsafe_flag="--unsafe-fixes"
 fi
-uv run ruff check --fix $unsafe_flag ./src/calcipy ./tests
+uv run ruff check --fix $unsafe_flag ./calcipy ./tests
 '''
 usage = 'flag "-u --unsafe" help="Apply unsafe fixes"'
 
 [tasks."lint:watch"]
 description = "Run ruff in watch mode"
-run = "uv run ruff check --watch ./src/calcipy ./tests"
+run = "uv run ruff check --watch ./calcipy ./tests"
 
 [tasks.lock]
 description = "Update uv lock file"

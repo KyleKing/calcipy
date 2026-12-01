@@ -11,6 +11,21 @@ amends "package://github.com/kyleking/doneram/releases/download/v3.1.0/doneram@3
 import "package://github.com/kyleking/doneram/releases/download/v3.1.0/doneram@3.1.0#/Config.pkl"
 
 tools = new {
+  ["ruff"] = new {
+    resolver = "pypi"
+    resolverName = "ruff"
+    sites = new {
+      new Config.Site {
+        file = "pyproject.toml"
+        pattern = #""ruff >=([\d.]+),<"#
+        expect = 1
+      }
+    }
+    hold = new Config.Hold {
+      reason = "ADR-0009 bounds the lint-fix hook to one ruff minor; raise the ceiling after reviewing preview rule changes"
+      max = "0.18.0"
+    }
+  }
   ["doneram-schema"] = new {
     resolver = "github-release"
     resolverName = "kyleking/doneram"
