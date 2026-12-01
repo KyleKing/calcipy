@@ -151,6 +151,7 @@ pythonVersion = "3.11"
 # Docs: https://github.com/charliermarsh/ruff
 # Tip: uv run ruff rule unused-noqa
 line-length = 120
+required-version = ">=0.17.6,<0.18.0"
 target-version = 'py311'
 
 [tool.ruff.format]

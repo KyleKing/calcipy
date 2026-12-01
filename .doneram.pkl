@@ -20,6 +20,11 @@ tools = new {
         pattern = #""ruff >=([\d.]+),<"#
         expect = 1
       }
+      new Config.Site {
+        file = "pyproject.toml"
+        pattern = #"required-version = ">=([\d.]+),<"#
+        expect = 1
+      }
     }
     hold = new Config.Hold {
       reason = "ADR-0009 bounds the lint-fix hook to one ruff minor; raise the ceiling after reviewing preview rule changes"
