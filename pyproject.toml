@@ -226,6 +226,7 @@ known-first-party = ['calcipy']
   'missing-return-type-private-function', # Missing return type annotation for private function `test_make_diffable`
   'missing-return-type-undocumented-public-function', # Missing return type annotation for public function
   'missing-type-function-argument', # Missing type annotation for function argument
+  'pytest-fixture-autouse', # Autouse clears the executable cache around every test
   'pytest-missing-fixture-name-underscore', # flake8-pytest-style: fixture does not return
   'too-many-positional-arguments', # Too many positional arguments (6/5)
   'undocumented-public-function', # Missing docstring in public function
