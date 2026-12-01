@@ -10,40 +10,28 @@ appendices.
 Reaching a downstream project takes a calcipy release to PyPI, then a
 [calcipy_template](https://github.com/KyleKing/calcipy_template) release, then a
 `copier update` in each child.
-That chain is why the release below sits at the top.
 
 ## Now
-
-### Cut 6.1.0 final
-
-`6.1.0rc0` was tagged 2026-07-29 and no release has followed.
-Stuck behind it:
-
-- the Zensical docs migration (`2bddcef2`)
-- the CLI staying usable when an optional extra is missing (`b03d9654`)
-- the vale prose linting task (`e41d2e5f`)
-- the ruff ceiling on the `lint` extra (`dc985234`)
-
-None of it reaches a child repo until the version is on PyPI.
-
-Regenerate `uv.lock` before committing the bump.
-`pre_bump_hooks = ["uv lock"]` already
-does this, so the check is that the hook actually ran and the lockfile is in the bump
-commit.
 
 ### Finish ADR-0009 in the template
 
 [ADR-0009](docs/docs/adr/0009-pin-ruff-versions-for-the-lint-fix-hook.md) rests on
 `required-version` under `[tool.ruff]` in each child's `pyproject.toml`, and that line
 does not exist yet.
-calcipy carries its half (`ruff >=0.16.0,<0.17.0` on the `lint`
-extra), but calcipy_template's `package_template/pyproject.toml.jinja` only sets
-`required-version` under `[tool.uv]`, which constrains uv rather than ruff.
+calcipy carries its half (`ruff >=0.17.6,<0.18.0` on the `lint` extra), but
+calcipy_template's `package_template/pyproject.toml.jinja` only sets `required-version`
+under `[tool.uv]`, which constrains uv rather than ruff.
 
 Until the template writes that line, a hook/lockfile ruff mismatch stays silent, so the
 fix loop can stop converging again.
-That is the exact failure the ADR exists to prevent,
-and the ceiling on the `lint` extra makes it look already handled.
+That is the exact failure the ADR exists to prevent.
+
+The ceiling also needs a `Hold` entry in `.doneram.pkl` (the `# TODO` at
+`pyproject.toml:75`).
+`.doneram.pkl` already tracks the workflow and `mkdocs.yml` pins, and
+calcipy_template's config is the worked example: the hold keeps taking updates below
+`max` and carries the reason, so a stale pin fails the run instead of rotting unnoticed.
+Both land before the nox work, because each ruff minor bump moves the ceiling.
 
 ### Make `lint.prose` work in a template child
 
@@ -59,15 +47,6 @@ Consequences in
 [ADR-0008](docs/docs/adr/0008-adopt-vale-ai-tells-for-prose-linting.md).
 
 ## Next
-
-### Track the ruff ceiling as a doneram hold
-
-`# TODO` at `pyproject.toml:77`. `.doneram.pkl` now exists and tracks the workflow and
-`mkdocs.yml` pins, so this is a matter of adding the `Hold` entry rather than
-bootstrapping the file.
-calcipy_template's config is the worked example: the hold keeps
-taking updates below `max` and carries the reason, so a stale pin fails the run instead
-of rotting unnoticed.
 
 ### Judge `lint.slop-export` before it leaves beta
 
@@ -103,27 +82,24 @@ end state is calcipy keeping only first-party tooling (code tag collection, the
 duplicate-test check, the griffe-based bump, the pyproject sync) and handing the
 wrappers to calcipy_template.
 
-### Decide how nox goes away
+### Move nox to mise
 
-The approaches written up so far contradict each other.
-Appendix B carries both in
-enough detail to execute either.
+Decided: mise replaces nox, and the noxfile moves to calcipy_template for projects that
+still want it.
+Appendix B has the parity check.
+calcipy's own CI never runs nox (one Python 3.11 job), so the work is the template side
+and calcipy's deprecation path:
 
-- A `test.multi` calcipy task that shells out to `uv run --python <ver> pytest`,
-    soft-deprecating `nox.noxfile` and deleting the template's `noxfile.py` boilerplate.
-    Specified down to the code that would be written, and it keeps the logic in calcipy
-- `mise.toml` tasks, which already define `test:310` through `test:312` and `test:all`,
-    with the noxfile itself moving to the template.
-    Less written down, and it matches the
-    scope-reduction goal above
+- Fix `mise.toml` first, because its lint tasks point at `./src/calcipy`, which does not
+    exist (the package lives at `calcipy/`)
+- Add `mise.toml.jinja` test tasks to calcipy_template for each Python version in
+    `[tools]`, and move `noxfile.py` there
+- Deprecate `nox.noxfile` and the `calcipy[nox]` extra with a warning, then drop both
+    in the next major version
+- Refresh `docs/README.md:9` and `:218`, which still describe nox as the multi-version
+    story
 
-Pick one before writing code. The mise route fits the stated goal of shrinking calcipy's
-surface area, and `mise.toml` already has working parity for the tests it would take
-over, so the uv-task plan is a step sideways unless mise turns out not to cover CI.
-
-Open either way: whether a minimal noxfile module stays for backwards compatibility, how
-per-Python-version pytest configuration is handled, and when the `calcipy[nox]` extra is
-deprecated.
+Open: how per-Python-version pytest configuration is handled.
 
 ### Move the wrapper tasks to mise
 
@@ -165,29 +141,10 @@ teach the collector to skip string literals.
 
 ### Refresh the stale docs
 
-- `docs/README.md:218` still documents `nox.noxfile` as the multi-version story, and
-    `docs/README.md:9` compares calcipy to pyscaffold on a tox-versus-nox axis.
-    Both need
-    rewriting once the nox decision is made
 - `docs/docs/MIGRATION.md` documents the v6 Poetry-to-uv move in emoji checkmarks.
     It
     reads as a release announcement rather than a migration guide, and it will not age
     well past v7
-
-### Triage the two old link-dump issues
-
-[#42](https://github.com/KyleKing/calcipy/issues/42) (ADRs) and
-[#38](https://github.com/KyleKing/calcipy/issues/38) (README and documentation) are both
-long unchecked reading lists.
-#42 is substantially done, because nine ADRs exist in MADR
-format under `docs/docs/adr/` with a README index.
-What is left there is whether to
-auto-generate the table of contents and whether Y-statements are worth adding for small
-decisions.
-Close it with those two carved out, or close it outright.
-#38 has been open
-since 2025 with no checked boxes, which is the signal to close it and open something
-scoped.
 
 ## Appendix A: invoke task inventory
 
@@ -220,49 +177,17 @@ calcipy.
 Every task marked N stays in calcipy under either plan, called from mise as
 `uv run calcipy <task>`.
 
-## Appendix B: the two nox replacements
+## Appendix B: nox parity in mise
 
-### Option 1, a `test.multi` calcipy task
+`mise.toml` defines `test`, `test:311`, `test:314`, `test:all`, and `test:all-verbose`,
+each running `uv run --group ci pytest tests/` against a Python version from `[tools]`.
+The noxfile does the same through `get_tool_versions()` plus a `uv sync` per session.
 
-Reads Python versions from `get_tool_versions()` (already used by the noxfile) and runs
-pytest per version, with `UV_PROJECT_ENVIRONMENT` giving each version a persistent env
-that mirrors nox's `reuse_venv=True`.
-
-```python
-@task()
-def multi(ctx: Context) -> None:
-    """Run pytest against all configured Python versions using uv."""
-    for ver in dict.fromkeys(get_tool_versions()['python']):
-        major_minor = '.'.join(str(ver).split('.')[:2])
-        run(ctx, f'uv run --python {ver} pytest ./tests', env={'UV_PROJECT_ENVIRONMENT': f'.uv-tests/py{major_minor}'})
-```
-
-The env slug drops the patch so `3.13.11` maps to `py3.13` and the cache path survives
-patch upgrades.
-`dict.fromkeys()` deduplicates while preserving order, matching the
-noxfile's set-dedup.
-
-Everything else that changes:
-
-- `_OTHER_TASKS` swaps `nox.noxfile.with_kwargs(session='tests')` for `test.multi`
-- `calcipy/tasks/nox.py` and `calcipy/noxfile/_noxfile.py` get deprecation notes rather
-    than deletion, so `calcipy[nox]` users keep working
-- The `recommended` extra drops `nox` while the `nox` extra itself stays
-- `.gitignore` gains `.uv-tests/`
-- calcipy_template deletes `package_template/noxfile.py` and `.ctt/default/noxfile.py`
-
-### Option 2, mise tasks
-
-`mise.toml` already defines `test`, `test:310`, `test:311`, `test:312`, `test:all`, and
-`test:all-verbose`, each running `uv run --group ci pytest tests/` against a Python
-version from `[tools]`.
-The work is confirming parity with the nox session, switching CI
-to mise, then moving the noxfile to calcipy_template for projects that still want it.
-
-Against option 1, mise declares versions in config where the noxfile discovers them
-programmatically.
-It also creates no venv per session, so it runs faster with one tool
-fewer, and it moves the multi-version story out of calcipy entirely.
+The difference is where versions live.
+mise declares them in config where the noxfile discovers them programmatically, and it
+creates no venv per session, so it runs faster with one tool fewer.
+Template children need the same task list generated from their own `[tools]` table,
+which is the part to write in `mise.toml.jinja`.
 
 ## Appendix C: mise usage syntax
 

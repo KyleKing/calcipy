@@ -111,22 +111,22 @@ uv publish
 | `calcipy/_compat.py`                                | 3          | 0       | 0        | 100.0%   |
 | `calcipy/_runtime_type_check_setup.py`              | 13         | 0       | 37       | 100.0%   |
 | `calcipy/can_skip.py`                               | 4          | 0       | 0        | 100.0%   |
-| `calcipy/cli.py`                                    | 34         | 0       | 78       | 97.4%    |
+| `calcipy/cli.py`                                    | 35         | 0       | 78       | 100.0%   |
 | `calcipy/code_tag_collector/__init__.py`            | 5          | 0       | 3        | 100.0%   |
 | `calcipy/code_tag_collector/_collector.py`          | 4          | 0       | 0        | 100.0%   |
-| `calcipy/collection.py`                             | 45         | 0       | 65       | 98.0%    |
+| `calcipy/collection.py`                             | 45         | 0       | 66       | 98.0%    |
 | `calcipy/dot_dict/__init__.py`                      | 3          | 0       | 2        | 100.0%   |
 | `calcipy/dot_dict/_dot_dict.py`                     | 6          | 0       | 0        | 100.0%   |
 | `calcipy/experiments/__init__.py`                   | 0          | 0       | 0        | 100.0%   |
 | `calcipy/experiments/bump_programmatically.py`      | 4          | 0       | 25       | 100.0%   |
-| `calcipy/experiments/check_duplicate_test_names.py` | 33         | 0       | 2        | 98.2%    |
+| `calcipy/experiments/check_duplicate_test_names.py` | 33         | 0       | 2        | 96.4%    |
 | `calcipy/experiments/slop_corpus_export.py`         | 31         | 0       | 0        | 100.0%   |
 | `calcipy/experiments/sync_package_dependencies.py`  | 4          | 0       | 0        | 100.0%   |
 | `calcipy/file_search.py`                            | 4          | 0       | 0        | 100.0%   |
-| `calcipy/invoke_helpers.py`                         | 45         | 0       | 2        | 98.2%    |
+| `calcipy/invoke_helpers.py`                         | 45         | 0       | 2        | 100.0%   |
 | `calcipy/markup_table.py`                           | 4          | 0       | 0        | 100.0%   |
 | `calcipy/markup_writer/__init__.py`                 | 3          | 0       | 2        | 100.0%   |
-| `calcipy/markup_writer/_writer.py`                  | 109        | 0       | 9        | 97.0%    |
+| `calcipy/markup_writer/_writer.py`                  | 109        | 0       | 9        | 99.2%    |
 | `calcipy/noxfile/__init__.py`                       | 3          | 0       | 2        | 100.0%   |
 | `calcipy/noxfile/_noxfile.py`                       | 12         | 0       | 34       | 100.0%   |
 | `calcipy/scripts.py`                                | 6          | 0       | 51       | 100.0%   |
@@ -134,17 +134,17 @@ uv publish
 | `calcipy/tasks/all_tasks.py`                        | 37         | 0       | 0        | 100.0%   |
 | `calcipy/tasks/cl.py`                               | 21         | 0       | 0        | 100.0%   |
 | `calcipy/tasks/defaults.py`                         | 17         | 0       | 0        | 94.7%    |
-| `calcipy/tasks/doc.py`                              | 35         | 0       | 9        | 100.0%   |
-| `calcipy/tasks/executable_utils.py`                 | 32         | 0       | 0        | 97.2%    |
-| `calcipy/tasks/lint.py`                             | 53         | 0       | 0        | 95.4%    |
+| `calcipy/tasks/doc.py`                              | 37         | 0       | 9        | 100.0%   |
+| `calcipy/tasks/executable_utils.py`                 | 41         | 0       | 0        | 100.0%   |
+| `calcipy/tasks/lint.py`                             | 53         | 0       | 0        | 98.5%    |
 | `calcipy/tasks/most_tasks.py`                       | 29         | 0       | 0        | 100.0%   |
 | `calcipy/tasks/nox.py`                              | 8          | 0       | 0        | 100.0%   |
-| `calcipy/tasks/pack.py`                             | 24         | 0       | 0        | 96.7%    |
+| `calcipy/tasks/pack.py`                             | 28         | 0       | 0        | 100.0%   |
 | `calcipy/tasks/tags.py`                             | 29         | 0       | 0        | 100.0%   |
-| `calcipy/tasks/test.py`                             | 41         | 0       | 2        | 98.0%    |
-| `calcipy/tasks/types.py`                            | 14         | 0       | 0        | 100.0%   |
-| **Totals**                                          | 719        | 0       | 323      | 98.2%    |
+| `calcipy/tasks/test.py`                             | 42         | 0       | 2        | 100.0%   |
+| `calcipy/tasks/types.py`                            | 13         | 0       | 0        | 100.0%   |
+| **Totals**                                          | 735        | 0       | 324      | 99.3%    |
 
-Generated on: 2026-11-29
+Generated on: 2026-12-01
 
 <!-- {cte} -->

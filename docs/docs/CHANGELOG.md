@@ -1,3 +1,13 @@
+## Unreleased
+
+### Feat
+
+- require Python 3.11 and clear Dependabot advisories
+
+### Fix
+
+- **types**: resolve pyright from the uv environment, then mise, then PATH
+
 ## 6.1.0rc1 (2026-11-29)
 
 ### Feat
