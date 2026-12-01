@@ -1,4 +1,6 @@
 
+
+
 <!doctype html>
 <html lang="en" class="no-js">
   <head>
@@ -15,6 +17,8 @@
         <link rel="canonical" href="https://calcipy.kyleking.me/reference/calcipy/tasks/lint/">
       
       
+      
+      
         <link rel="prev" href="../executable_utils/">
       
       
@@ -25,7 +29,7 @@
       
       
       <link rel="icon" href="../../../../assets/images/favicon.png">
-      <meta name="generator" content="zensical-0.0.46">
+      <meta name="generator" content="zensical-0.1.4">
     
     
       
@@ -36,12 +40,13 @@
       
         
       
-      <link rel="stylesheet" href="../../../../assets/stylesheets/modern/main.19d3147f.min.css">
+      <link rel="stylesheet" href="../../../../assets/stylesheets/modern/main.5cb9f1ba.min.css">
       
         
           
         
-        <link rel="stylesheet" href="../../../../assets/stylesheets/modern/palette.dfe2e883.min.css">
+        <link rel="stylesheet" href="../../../../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
       
       
 
@@ -83,14 +88,11 @@
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
     <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
-    <label class="md-overlay" for="__drawer" aria-label="Navigation"></label>
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
     <div data-md-component="skip">
-      
-        
-        <a href="#calcipy.tasks.lint" class="md-skip">
-          Skip to content
-        </a>
-      
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
     </div>
     <div data-md-component="announce">
       
@@ -106,12 +108,13 @@
     <a href="../../../.." title="calcipy" class="md-header__button md-logo" aria-label="calcipy" data-md-component="logo">
       
   
-  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 7v14M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
 
     </a>
-    <label class="md-header__button md-icon" for="__drawer" aria-label="Navigation">
+    <label class="md-header__button md-icon" for="__drawer">
       
       <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
     </label>
     <div class="md-header__title" data-md-component="header-title">
       <div class="md-header__ellipsis">
@@ -136,7 +139,7 @@
     
     
     
-    <input class="md-option" data-md-color-media="none" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="green"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    <input class="md-option" data-md-color-media="None" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="green"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
     
   
 </form>
@@ -149,9 +152,10 @@
     
       
       
-        <label class="md-header__button md-icon" for="__search" aria-label="Search">
+        <label class="md-header__button md-icon" for="__search">
           
           <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Search</span>
         </label>
         <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
   <button type="button" class="md-search__button">
@@ -165,7 +169,7 @@
         <a href="https://github.com/kyleking/calcipy" title="Go to repository" class="md-source" data-md-component="source">
   <div class="md-source__icon md-icon">
     
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
   </div>
   <div class="md-source__repository">
     kyleking/calcipy
@@ -201,7 +205,7 @@
     <a href="../../../.." title="calcipy" class="md-nav__button md-logo" aria-label="calcipy" data-md-component="logo">
       
   
-  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 7v14M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
 
     </a>
     calcipy
@@ -211,7 +215,7 @@
       <a href="https://github.com/kyleking/calcipy" title="Go to repository" class="md-source" data-md-component="source">
   <div class="md-source__icon md-icon">
     
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
   </div>
   <div class="md-source__repository">
     kyleking/calcipy
@@ -308,18 +312,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
   
   Docs
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -343,10 +348,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -370,10 +375,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -397,10 +402,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -424,10 +429,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -451,10 +456,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -488,18 +493,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_6">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_6_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_6">
+              <span class="md-nav__icon md-icon"></span>
+              
   
   Adr
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -523,10 +529,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -550,10 +556,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -577,10 +583,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -604,10 +610,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -631,10 +637,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -658,10 +664,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -685,10 +691,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -712,10 +718,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -739,10 +745,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -766,18 +772,19 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -811,18 +818,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_7">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_7_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_7">
+              <span class="md-nav__icon md-icon"></span>
+              
   
   Adr research
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -846,10 +854,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -873,10 +881,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -900,10 +908,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -927,10 +935,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -954,10 +962,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -981,10 +989,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1008,10 +1016,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1035,10 +1043,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1062,10 +1070,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1089,10 +1097,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1116,10 +1124,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1143,18 +1151,20 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
@@ -1197,18 +1207,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_4">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_4">
+              <span class="md-nav__icon md-icon"></span>
+              
   
   Reference
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
     
@@ -1244,18 +1255,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_1_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_4_1">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_1_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_4_1">
+              <span class="md-nav__icon md-icon"></span>
+              
   
   Calcipy
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -1279,10 +1291,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1306,10 +1318,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1333,10 +1345,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1360,10 +1372,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1397,18 +1409,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_1_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4_1_5">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_1_5_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4_1_5">
+              <span class="md-nav__icon md-icon"></span>
+              
   
   Experiments
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -1432,10 +1445,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1459,10 +1472,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1486,18 +1499,19 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
     
@@ -1533,18 +1547,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_1_6_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_4_1_6">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_1_6_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_4_1_6">
+              <span class="md-nav__icon md-icon"></span>
+              
   
   Tasks
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -1568,10 +1583,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1595,10 +1610,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1622,10 +1637,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1649,10 +1664,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1676,10 +1691,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
     
@@ -1754,12 +1769,12 @@
   <a href="#calcipy.tasks.lint-functions" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Functions
+        Functions:
       </span>
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Functions">
+    <nav class="md-nav" aria-label="Functions:">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -1840,10 +1855,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1867,10 +1882,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1894,10 +1909,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1921,10 +1936,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1948,10 +1963,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1975,26 +1990,29 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
@@ -2051,12 +2069,12 @@
   <a href="#calcipy.tasks.lint-functions" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Functions
+        Functions:
       </span>
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Functions">
+    <nav class="md-nav" aria-label="Functions:">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -2142,13 +2160,15 @@
             <div class="md-content" data-md-component="content">
               
               <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
                 
                   
+
   
   
 
 
-  <h1 id="__skip">Lint</h1>
+  <h1>Lint</h1>
 
 <div class="doc doc-object doc-module">
 
@@ -2177,7 +2197,7 @@
 
 
 
-<h2 id="calcipy.tasks.lint-functions">Functions<a href="#calcipy.tasks.lint-functions" class="headerlink" title="Permanent link">⚓︎</a></h2>
+<h2 id="calcipy.tasks.lint-functions">Functions:<a href="#calcipy.tasks.lint-functions" class="headerlink" title="Permanent link">⚓︎</a></h2>
 
 <div class="doc doc-object doc-function">
 
@@ -2199,8 +2219,8 @@
               <summary>Source code in <code>calcipy/tasks/lint.py</code></summary>
               <div class="highlight"><pre><span></span><code><span class="linenos" data-linenos="41 "></span><span class="nd">@task</span><span class="p">(</span><span class="n">default</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="linenos" data-linenos="42 "></span><span class="k">def</span><span class="w"> </span><span class="nf">check</span><span class="p">(</span><span class="n">ctx</span><span class="p">:</span> <span class="n">Context</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="linenos" data-linenos="43 "></span><span class="w">    </span><span class="sd">&quot;&quot;&quot;Run ruff as check-only.&quot;&quot;&quot;</span>
-<span class="linenos" data-linenos="44 "></span>    <span class="n">_inner_task</span><span class="p">(</span><span class="n">ctx</span><span class="p">,</span> <span class="n">command</span><span class="o">=</span><span class="s1">&#39;ruff check&#39;</span><span class="p">)</span>
+<span class="linenos" data-linenos="43 "></span><span class="w">    </span><span class="sd">"""Run ruff as check-only."""</span>
+<span class="linenos" data-linenos="44 "></span>    <span class="n">_inner_task</span><span class="p">(</span><span class="n">ctx</span><span class="p">,</span> <span class="n">command</span><span class="o">=</span><span class="s1">'ruff check'</span><span class="p">)</span>
 </code></pre></div>
             </details>
     </div>
@@ -2227,15 +2247,15 @@
               <summary>Source code in <code>calcipy/tasks/lint.py</code></summary>
               <div class="highlight"><pre><span></span><code><span class="linenos" data-linenos="47 "></span><span class="nd">@task</span><span class="p">(</span>
 <span class="linenos" data-linenos="48 "></span>    <span class="n">help</span><span class="o">=</span><span class="p">{</span>
-<span class="linenos" data-linenos="49 "></span>        <span class="s1">&#39;unsafe&#39;</span><span class="p">:</span> <span class="s1">&#39;if provided, attempt even fixes considered unsafe&#39;</span><span class="p">,</span>
+<span class="linenos" data-linenos="49 "></span>        <span class="s1">'unsafe'</span><span class="p">:</span> <span class="s1">'if provided, attempt even fixes considered unsafe'</span><span class="p">,</span>
 <span class="linenos" data-linenos="50 "></span>    <span class="p">},</span>
 <span class="linenos" data-linenos="51 "></span><span class="p">)</span>
 <span class="linenos" data-linenos="52 "></span><span class="k">def</span><span class="w"> </span><span class="nf">fix</span><span class="p">(</span><span class="n">ctx</span><span class="p">:</span> <span class="n">Context</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">unsafe</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="linenos" data-linenos="53 "></span><span class="w">    </span><span class="sd">&quot;&quot;&quot;Run ruff and apply fixes.&quot;&quot;&quot;</span>
-<span class="linenos" data-linenos="54 "></span>    <span class="n">cli_args</span> <span class="o">=</span> <span class="s1">&#39;--fix&#39;</span>
+<span class="linenos" data-linenos="53 "></span><span class="w">    </span><span class="sd">"""Run ruff and apply fixes."""</span>
+<span class="linenos" data-linenos="54 "></span>    <span class="n">cli_args</span> <span class="o">=</span> <span class="s1">'--fix'</span>
 <span class="linenos" data-linenos="55 "></span>    <span class="k">if</span> <span class="n">unsafe</span><span class="p">:</span>
-<span class="linenos" data-linenos="56 "></span>        <span class="n">cli_args</span> <span class="o">+=</span> <span class="s1">&#39; --unsafe-fixes&#39;</span>
-<span class="linenos" data-linenos="57 "></span>    <span class="n">_inner_task</span><span class="p">(</span><span class="n">ctx</span><span class="p">,</span> <span class="n">command</span><span class="o">=</span><span class="s1">&#39;ruff check&#39;</span><span class="p">,</span> <span class="n">cli_args</span><span class="o">=</span><span class="n">cli_args</span><span class="p">)</span>
+<span class="linenos" data-linenos="56 "></span>        <span class="n">cli_args</span> <span class="o">+=</span> <span class="s1">' --unsafe-fixes'</span>
+<span class="linenos" data-linenos="57 "></span>    <span class="n">_inner_task</span><span class="p">(</span><span class="n">ctx</span><span class="p">,</span> <span class="n">command</span><span class="o">=</span><span class="s1">'ruff check'</span><span class="p">,</span> <span class="n">cli_args</span><span class="o">=</span><span class="n">cli_args</span><span class="p">)</span>
 </code></pre></div>
             </details>
     </div>
@@ -2262,19 +2282,19 @@
               <summary>Source code in <code>calcipy/tasks/lint.py</code></summary>
               <div class="highlight"><pre><span></span><code><span class="linenos" data-linenos="137 "></span><span class="nd">@task</span><span class="p">(</span>
 <span class="linenos" data-linenos="138 "></span>    <span class="n">help</span><span class="o">=</span><span class="p">{</span>
-<span class="linenos" data-linenos="139 "></span>        <span class="s1">&#39;no_update&#39;</span><span class="p">:</span> <span class="s1">&#39;Skip updating the prek hooks&#39;</span><span class="p">,</span>
+<span class="linenos" data-linenos="139 "></span>        <span class="s1">'no_update'</span><span class="p">:</span> <span class="s1">'Skip updating the prek hooks'</span><span class="p">,</span>
 <span class="linenos" data-linenos="140 "></span>    <span class="p">},</span>
 <span class="linenos" data-linenos="141 "></span><span class="p">)</span>
 <span class="linenos" data-linenos="142 "></span><span class="k">def</span><span class="w"> </span><span class="nf">pre_commit</span><span class="p">(</span><span class="n">ctx</span><span class="p">:</span> <span class="n">Context</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">no_update</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="linenos" data-linenos="143 "></span><span class="w">    </span><span class="sd">&quot;&quot;&quot;Run prek.&quot;&quot;&quot;</span>
-<span class="linenos" data-linenos="144 "></span>    <span class="n">check_installed</span><span class="p">(</span><span class="n">ctx</span><span class="p">,</span> <span class="n">executable</span><span class="o">=</span><span class="s1">&#39;prek&#39;</span><span class="p">,</span> <span class="n">message</span><span class="o">=</span><span class="n">PRE_COMMIT_MESSAGE</span><span class="p">)</span>
+<span class="linenos" data-linenos="143 "></span><span class="w">    </span><span class="sd">"""Run prek."""</span>
+<span class="linenos" data-linenos="144 "></span>    <span class="n">check_installed</span><span class="p">(</span><span class="n">ctx</span><span class="p">,</span> <span class="n">executable</span><span class="o">=</span><span class="s1">'prek'</span><span class="p">,</span> <span class="n">message</span><span class="o">=</span><span class="n">PRE_COMMIT_MESSAGE</span><span class="p">)</span>
 <span class="linenos" data-linenos="145 "></span>
-<span class="linenos" data-linenos="146 "></span>    <span class="n">run</span><span class="p">(</span><span class="n">ctx</span><span class="p">,</span> <span class="s1">&#39;prek install&#39;</span><span class="p">)</span>
+<span class="linenos" data-linenos="146 "></span>    <span class="n">run</span><span class="p">(</span><span class="n">ctx</span><span class="p">,</span> <span class="s1">'prek install'</span><span class="p">)</span>
 <span class="linenos" data-linenos="147 "></span>    <span class="k">if</span> <span class="ow">not</span> <span class="n">no_update</span><span class="p">:</span>
-<span class="linenos" data-linenos="148 "></span>        <span class="n">run</span><span class="p">(</span><span class="n">ctx</span><span class="p">,</span> <span class="s1">&#39;prek autoupdate&#39;</span><span class="p">)</span>
+<span class="linenos" data-linenos="148 "></span>        <span class="n">run</span><span class="p">(</span><span class="n">ctx</span><span class="p">,</span> <span class="s1">'prek autoupdate'</span><span class="p">)</span>
 <span class="linenos" data-linenos="149 "></span>
 <span class="linenos" data-linenos="150 "></span>    <span class="k">for</span> <span class="n">stage</span> <span class="ow">in</span> <span class="n">PRE_COMMIT_HOOK_STAGES</span><span class="p">:</span>
-<span class="linenos" data-linenos="151 "></span>        <span class="n">run</span><span class="p">(</span><span class="n">ctx</span><span class="p">,</span> <span class="sa">f</span><span class="s1">&#39;prek run --all-files --hook-stage </span><span class="si">{</span><span class="n">stage</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+<span class="linenos" data-linenos="151 "></span>        <span class="n">run</span><span class="p">(</span><span class="n">ctx</span><span class="p">,</span> <span class="sa">f</span><span class="s1">'prek run --all-files --hook-stage </span><span class="si">{</span><span class="n">stage</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
 </code></pre></div>
             </details>
     </div>
@@ -2289,7 +2309,7 @@
 
 
 <a href="#calcipy.tasks.lint.prose" class="headerlink" title="Permanent link">⚓︎</a></h3>
-<div class="doc-signature highlight"><pre><span></span><code><span class="nf">prose</span><span class="p">(</span><span class="n">ctx</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">target</span><span class="o">=</span><span class="s1">&#39;.&#39;</span><span class="p">,</span> <span class="n">glob</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">,</span> <span class="n">no_sync</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">prose</span><span class="p">(</span><span class="n">ctx</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">target</span><span class="o">=</span><span class="s1">'.'</span><span class="p">,</span> <span class="n">glob</span><span class="o">=</span><span class="s1">''</span><span class="p">,</span> <span class="n">no_sync</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 </code></pre></div>
 
     <div class="doc doc-contents ">
@@ -2305,13 +2325,13 @@ so patterns must go through <code>--glob</code> instead.</p>
               <summary>Source code in <code>calcipy/tasks/lint.py</code></summary>
               <div class="highlight"><pre><span></span><code><span class="linenos" data-linenos="70 "></span><span class="nd">@task</span><span class="p">(</span>
 <span class="linenos" data-linenos="71 "></span>    <span class="n">help</span><span class="o">=</span><span class="p">{</span>
-<span class="linenos" data-linenos="72 "></span>        <span class="s1">&#39;target&#39;</span><span class="p">:</span> <span class="s1">&#39;Space-separated directories or files to lint. Defaults to the whole repository&#39;</span><span class="p">,</span>
-<span class="linenos" data-linenos="73 "></span>        <span class="s1">&#39;glob&#39;</span><span class="p">:</span> <span class="s2">&quot;Filter the files under `target` (for example, &#39;*.md&#39;). Passed to `vale --glob`&quot;</span><span class="p">,</span>
-<span class="linenos" data-linenos="74 "></span>        <span class="s1">&#39;no_sync&#39;</span><span class="p">:</span> <span class="s1">&#39;Skip `vale sync`, which pulls the ai-tells style package&#39;</span><span class="p">,</span>
+<span class="linenos" data-linenos="72 "></span>        <span class="s1">'target'</span><span class="p">:</span> <span class="s1">'Space-separated directories or files to lint. Defaults to the whole repository'</span><span class="p">,</span>
+<span class="linenos" data-linenos="73 "></span>        <span class="s1">'glob'</span><span class="p">:</span> <span class="s2">"Filter the files under `target` (for example, '*.md'). Passed to `vale --glob`"</span><span class="p">,</span>
+<span class="linenos" data-linenos="74 "></span>        <span class="s1">'no_sync'</span><span class="p">:</span> <span class="s1">'Skip `vale sync`, which pulls the ai-tells style package'</span><span class="p">,</span>
 <span class="linenos" data-linenos="75 "></span>    <span class="p">},</span>
 <span class="linenos" data-linenos="76 "></span><span class="p">)</span>
-<span class="linenos" data-linenos="77 "></span><span class="k">def</span><span class="w"> </span><span class="nf">prose</span><span class="p">(</span><span class="n">ctx</span><span class="p">:</span> <span class="n">Context</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">target</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;.&#39;</span><span class="p">,</span> <span class="n">glob</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;&#39;</span><span class="p">,</span> <span class="n">no_sync</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="linenos" data-linenos="78 "></span><span class="w">    </span><span class="sd">&quot;&quot;&quot;Run vale with the ai-tells style to flag AI-generated prose tells (beta).</span>
+<span class="linenos" data-linenos="77 "></span><span class="k">def</span><span class="w"> </span><span class="nf">prose</span><span class="p">(</span><span class="n">ctx</span><span class="p">:</span> <span class="n">Context</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">target</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">'.'</span><span class="p">,</span> <span class="n">glob</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">''</span><span class="p">,</span> <span class="n">no_sync</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="linenos" data-linenos="78 "></span><span class="w">    </span><span class="sd">"""Run vale with the ai-tells style to flag AI-generated prose tells (beta).</span>
 <span class="linenos" data-linenos="79 "></span>
 <span class="linenos" data-linenos="80 "></span><span class="sd">    Requires a `.vale.ini` with `ai-tells` as a `BasedOnStyles` entry. See</span>
 <span class="linenos" data-linenos="81 "></span><span class="sd">    https://github.com/tbhb/vale-ai-tells for the style package and rule list.</span>
@@ -2319,12 +2339,12 @@ so patterns must go through <code>--glob</code> instead.</p>
 <span class="linenos" data-linenos="83 "></span><span class="sd">    A glob given as a `target` would be read as a file path and silently linted as empty stdin,</span>
 <span class="linenos" data-linenos="84 "></span><span class="sd">    so patterns must go through `--glob` instead.</span>
 <span class="linenos" data-linenos="85 "></span>
-<span class="linenos" data-linenos="86 "></span><span class="sd">    &quot;&quot;&quot;</span>
-<span class="linenos" data-linenos="87 "></span>    <span class="n">check_installed</span><span class="p">(</span><span class="n">ctx</span><span class="p">,</span> <span class="n">executable</span><span class="o">=</span><span class="s1">&#39;vale&#39;</span><span class="p">,</span> <span class="n">message</span><span class="o">=</span><span class="n">VALE_MESSAGE</span><span class="p">)</span>
+<span class="linenos" data-linenos="86 "></span><span class="sd">    """</span>
+<span class="linenos" data-linenos="87 "></span>    <span class="n">check_installed</span><span class="p">(</span><span class="n">ctx</span><span class="p">,</span> <span class="n">executable</span><span class="o">=</span><span class="s1">'vale'</span><span class="p">,</span> <span class="n">message</span><span class="o">=</span><span class="n">VALE_MESSAGE</span><span class="p">)</span>
 <span class="linenos" data-linenos="88 "></span>    <span class="k">if</span> <span class="ow">not</span> <span class="n">no_sync</span><span class="p">:</span>
-<span class="linenos" data-linenos="89 "></span>        <span class="n">run</span><span class="p">(</span><span class="n">ctx</span><span class="p">,</span> <span class="s1">&#39;vale sync&#39;</span><span class="p">)</span>
-<span class="linenos" data-linenos="90 "></span>    <span class="n">cli_args</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot; --glob=&#39;</span><span class="si">{</span><span class="n">glob</span><span class="si">}</span><span class="s2">&#39;&quot;</span> <span class="k">if</span> <span class="n">glob</span> <span class="k">else</span> <span class="s1">&#39;&#39;</span>
-<span class="linenos" data-linenos="91 "></span>    <span class="n">run</span><span class="p">(</span><span class="n">ctx</span><span class="p">,</span> <span class="sa">f</span><span class="s1">&#39;vale</span><span class="si">{</span><span class="n">cli_args</span><span class="si">}</span><span class="s1"> </span><span class="si">{</span><span class="n">target</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+<span class="linenos" data-linenos="89 "></span>        <span class="n">run</span><span class="p">(</span><span class="n">ctx</span><span class="p">,</span> <span class="s1">'vale sync'</span><span class="p">)</span>
+<span class="linenos" data-linenos="90 "></span>    <span class="n">cli_args</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">" --glob='</span><span class="si">{</span><span class="n">glob</span><span class="si">}</span><span class="s2">'"</span> <span class="k">if</span> <span class="n">glob</span> <span class="k">else</span> <span class="s1">''</span>
+<span class="linenos" data-linenos="91 "></span>    <span class="n">run</span><span class="p">(</span><span class="n">ctx</span><span class="p">,</span> <span class="sa">f</span><span class="s1">'vale</span><span class="si">{</span><span class="n">cli_args</span><span class="si">}</span><span class="s1"> </span><span class="si">{</span><span class="n">target</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
 </code></pre></div>
             </details>
     </div>
@@ -2339,7 +2359,7 @@ so patterns must go through <code>--glob</code> instead.</p>
 
 
 <a href="#calcipy.tasks.lint.slop_export" class="headerlink" title="Permanent link">⚓︎</a></h3>
-<div class="doc-signature highlight"><pre><span></span><code><span class="nf">slop_export</span><span class="p">(</span><span class="n">_ctx</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">target</span><span class="o">=</span><span class="s1">&#39;.&#39;</span><span class="p">,</span> <span class="n">output_dir</span><span class="o">=</span><span class="s1">&#39;out/slop-corpus&#39;</span><span class="p">,</span> <span class="n">source</span><span class="o">=</span><span class="s1">&#39;repo&#39;</span><span class="p">)</span>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">slop_export</span><span class="p">(</span><span class="n">_ctx</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">target</span><span class="o">=</span><span class="s1">'.'</span><span class="p">,</span> <span class="n">output_dir</span><span class="o">=</span><span class="s1">'out/slop-corpus'</span><span class="p">,</span> <span class="n">source</span><span class="o">=</span><span class="s1">'repo'</span><span class="p">)</span>
 </code></pre></div>
 
     <div class="doc doc-contents ">
@@ -2355,28 +2375,28 @@ checkout of https://github.com/sam-paech/slop-forensics (its own venv with nltk/
               <summary>Source code in <code>calcipy/tasks/lint.py</code></summary>
               <div class="highlight"><pre><span></span><code><span class="linenos" data-linenos=" 94 "></span><span class="nd">@task</span><span class="p">(</span>
 <span class="linenos" data-linenos=" 95 "></span>    <span class="n">help</span><span class="o">=</span><span class="p">{</span>
-<span class="linenos" data-linenos=" 96 "></span>        <span class="s1">&#39;target&#39;</span><span class="p">:</span> <span class="s1">&#39;Directory to search for Markdown files. Defaults to the whole repository&#39;</span><span class="p">,</span>
-<span class="linenos" data-linenos=" 97 "></span>        <span class="s1">&#39;output_dir&#39;</span><span class="p">:</span> <span class="s1">&#39;Directory to write the `generated_&lt;source&gt;.jsonl` corpus file into&#39;</span><span class="p">,</span>
-<span class="linenos" data-linenos=" 98 "></span>        <span class="s1">&#39;source&#39;</span><span class="p">:</span> <span class="s1">&#39;Corpus label used for the `model`/`source` fields and the output filename&#39;</span><span class="p">,</span>
+<span class="linenos" data-linenos=" 96 "></span>        <span class="s1">'target'</span><span class="p">:</span> <span class="s1">'Directory to search for Markdown files. Defaults to the whole repository'</span><span class="p">,</span>
+<span class="linenos" data-linenos=" 97 "></span>        <span class="s1">'output_dir'</span><span class="p">:</span> <span class="s1">'Directory to write the `generated_&lt;source&gt;.jsonl` corpus file into'</span><span class="p">,</span>
+<span class="linenos" data-linenos=" 98 "></span>        <span class="s1">'source'</span><span class="p">:</span> <span class="s1">'Corpus label used for the `model`/`source` fields and the output filename'</span><span class="p">,</span>
 <span class="linenos" data-linenos=" 99 "></span>    <span class="p">},</span>
 <span class="linenos" data-linenos="100 "></span><span class="p">)</span>
-<span class="linenos" data-linenos="101 "></span><span class="k">def</span><span class="w"> </span><span class="nf">slop_export</span><span class="p">(</span><span class="n">_ctx</span><span class="p">:</span> <span class="n">Context</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">target</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;.&#39;</span><span class="p">,</span> <span class="n">output_dir</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;out/slop-corpus&#39;</span><span class="p">,</span> <span class="n">source</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;repo&#39;</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="linenos" data-linenos="102 "></span><span class="w">    </span><span class="sd">&quot;&quot;&quot;Export a Markdown corpus as slop-forensics JSONL, the occasional-batch-job companion to `lint.prose` (beta).</span>
+<span class="linenos" data-linenos="101 "></span><span class="k">def</span><span class="w"> </span><span class="nf">slop_export</span><span class="p">(</span><span class="n">_ctx</span><span class="p">:</span> <span class="n">Context</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">target</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">'.'</span><span class="p">,</span> <span class="n">output_dir</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">'out/slop-corpus'</span><span class="p">,</span> <span class="n">source</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">'repo'</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="linenos" data-linenos="102 "></span><span class="w">    </span><span class="sd">"""Export a Markdown corpus as slop-forensics JSONL, the occasional-batch-job companion to `lint.prose` (beta).</span>
 <span class="linenos" data-linenos="103 "></span>
 <span class="linenos" data-linenos="104 "></span><span class="sd">    Strips fences, front matter, inline code, links, and headings, then keeps documents over 150</span>
 <span class="linenos" data-linenos="105 "></span><span class="sd">    words. Building the corpus-specific word list is the piece that survives a model version</span>
-<span class="linenos" data-linenos="106 "></span><span class="sd">    change, unlike `lint.prose`&#39;s fixed rule pack, but the profiling step itself needs a separate</span>
+<span class="linenos" data-linenos="106 "></span><span class="sd">    change, unlike `lint.prose`'s fixed rule pack, but the profiling step itself needs a separate</span>
 <span class="linenos" data-linenos="107 "></span><span class="sd">    checkout of https://github.com/sam-paech/slop-forensics (its own venv with nltk/wordfreq/etc).</span>
 <span class="linenos" data-linenos="108 "></span>
-<span class="linenos" data-linenos="109 "></span><span class="sd">    &quot;&quot;&quot;</span>
+<span class="linenos" data-linenos="109 "></span><span class="sd">    """</span>
 <span class="linenos" data-linenos="110 "></span>    <span class="kn">from</span><span class="w"> </span><span class="nn">calcipy.experiments.slop_corpus_export</span><span class="w"> </span><span class="kn">import</span> <span class="n">write_corpus_jsonl</span>  <span class="c1"># noqa: PLC0415</span>
 <span class="linenos" data-linenos="111 "></span>
-<span class="linenos" data-linenos="112 "></span>    <span class="n">paths</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">find_project_files_by_suffix</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="n">target</span><span class="p">))</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;md&#39;</span><span class="p">,</span> <span class="p">[]))</span>
+<span class="linenos" data-linenos="112 "></span>    <span class="n">paths</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">find_project_files_by_suffix</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="n">target</span><span class="p">))</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'md'</span><span class="p">,</span> <span class="p">[]))</span>
 <span class="linenos" data-linenos="113 "></span>    <span class="n">corpus_path</span> <span class="o">=</span> <span class="n">write_corpus_jsonl</span><span class="p">(</span><span class="n">paths</span><span class="p">,</span> <span class="n">Path</span><span class="p">(</span><span class="n">output_dir</span><span class="p">),</span> <span class="n">source</span><span class="o">=</span><span class="n">source</span><span class="p">)</span>
 <span class="linenos" data-linenos="114 "></span>    <span class="n">LOGGER</span><span class="o">.</span><span class="n">text</span><span class="p">(</span>
-<span class="linenos" data-linenos="115 "></span>        <span class="sa">f</span><span class="s1">&#39;Wrote </span><span class="si">{</span><span class="n">corpus_path</span><span class="si">}</span><span class="s1">. Run slop-forensics against it with:</span><span class="se">\n</span><span class="s1">&#39;</span>
-<span class="linenos" data-linenos="116 "></span>        <span class="sa">f</span><span class="s1">&#39;    python scripts/slop_profile.py --input-dir </span><span class="si">{</span><span class="n">output_dir</span><span class="si">}</span><span class="s1"> &#39;</span>
-<span class="linenos" data-linenos="117 "></span>        <span class="s1">&#39;--analysis-output-dir out/analysis --combined-output-file out/results.json&#39;</span><span class="p">,</span>
+<span class="linenos" data-linenos="115 "></span>        <span class="sa">f</span><span class="s1">'Wrote </span><span class="si">{</span><span class="n">corpus_path</span><span class="si">}</span><span class="s1">. Run slop-forensics against it with:</span><span class="se">\n</span><span class="s1">'</span>
+<span class="linenos" data-linenos="116 "></span>        <span class="sa">f</span><span class="s1">'    python scripts/slop_profile.py --input-dir </span><span class="si">{</span><span class="n">output_dir</span><span class="si">}</span><span class="s1"> '</span>
+<span class="linenos" data-linenos="117 "></span>        <span class="s1">'--analysis-output-dir out/analysis --combined-output-file out/results.json'</span><span class="p">,</span>
 <span class="linenos" data-linenos="118 "></span>    <span class="p">)</span>
 </code></pre></div>
             </details>
@@ -2404,8 +2424,8 @@ checkout of https://github.com/sam-paech/slop-forensics (its own venv with nltk/
               <summary>Source code in <code>calcipy/tasks/lint.py</code></summary>
               <div class="highlight"><pre><span></span><code><span class="linenos" data-linenos="60 "></span><span class="nd">@task</span><span class="p">()</span>
 <span class="linenos" data-linenos="61 "></span><span class="k">def</span><span class="w"> </span><span class="nf">watch</span><span class="p">(</span><span class="n">ctx</span><span class="p">:</span> <span class="n">Context</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="linenos" data-linenos="62 "></span><span class="w">    </span><span class="sd">&quot;&quot;&quot;Run ruff as check-only.&quot;&quot;&quot;</span>
-<span class="linenos" data-linenos="63 "></span>    <span class="n">_inner_task</span><span class="p">(</span><span class="n">ctx</span><span class="p">,</span> <span class="n">command</span><span class="o">=</span><span class="s1">&#39;ruff check&#39;</span><span class="p">,</span> <span class="n">cli_args</span><span class="o">=</span><span class="s1">&#39;--watch&#39;</span><span class="p">)</span>
+<span class="linenos" data-linenos="62 "></span><span class="w">    </span><span class="sd">"""Run ruff as check-only."""</span>
+<span class="linenos" data-linenos="63 "></span>    <span class="n">_inner_task</span><span class="p">(</span><span class="n">ctx</span><span class="p">,</span> <span class="n">command</span><span class="o">=</span><span class="s1">'ruff check'</span><span class="p">,</span> <span class="n">cli_args</span><span class="o">=</span><span class="s1">'--watch'</span><span class="p">)</span>
 </code></pre></div>
             </details>
     </div>
@@ -2462,7 +2482,7 @@ checkout of https://github.com/sam-paech/slop-forensics (its own venv with nltk/
 </footer>
       
     </div>
-    <div class="md-dialog" data-md-component="dialog">
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
       <div class="md-dialog__inner md-typeset"></div>
     </div>
     
@@ -2470,10 +2490,15 @@ checkout of https://github.com/sam-paech/slop-forensics (its own venv with nltk/
     
       
       
-      <script id="__config" type="application/json">{"annotate":null,"base":"../../../..","features":["toc.autohide"],"search":"../../../../assets/javascripts/workers/search.b6b7e04f.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"../../../..","features":["toc.autohide"],"redirect":null,"search":"../../../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
     
     
-      <script src="../../../../assets/javascripts/bundle.ee611ef6.min.js"></script>
+      <script src="../../../../assets/javascripts/bundle.ef37db6d.min.js"></script>
+      
       
         <script src="https://cdnjs.cloudflare.com/ajax/libs/tablesort/5.6.0/tablesort.min.js"></script>
       

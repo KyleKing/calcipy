@@ -4,9 +4,6 @@
         <loc>https://calcipy.kyleking.me/</loc>
       </url>
       <url>
-        <loc>https://calcipy.kyleking.me/zensical-migration-guide/</loc>
-      </url>
-      <url>
         <loc>https://calcipy.kyleking.me/docs/CHANGELOG/</loc>
       </url>
       <url>
@@ -20,36 +17,6 @@
       </url>
       <url>
         <loc>https://calcipy.kyleking.me/docs/STYLE_GUIDE/</loc>
-      </url>
-      <url>
-        <loc>https://calcipy.kyleking.me/docs/adr/</loc>
-      </url>
-      <url>
-        <loc>https://calcipy.kyleking.me/docs/adr/0001-record-architecture-decisions/</loc>
-      </url>
-      <url>
-        <loc>https://calcipy.kyleking.me/docs/adr/0002-use-invoke-for-task-automation/</loc>
-      </url>
-      <url>
-        <loc>https://calcipy.kyleking.me/docs/adr/0003-use-ruff-for-linting-and-formatting/</loc>
-      </url>
-      <url>
-        <loc>https://calcipy.kyleking.me/docs/adr/0004-switch-to-uv-for-dependency-management/</loc>
-      </url>
-      <url>
-        <loc>https://calcipy.kyleking.me/docs/adr/0005-use-beartype-for-runtime-type-checking/</loc>
-      </url>
-      <url>
-        <loc>https://calcipy.kyleking.me/docs/adr/0006-use-hatchling-for-build-backend/</loc>
-      </url>
-      <url>
-        <loc>https://calcipy.kyleking.me/docs/adr/0007-provide-multiple-cli-entry-points/</loc>
-      </url>
-      <url>
-        <loc>https://calcipy.kyleking.me/docs/adr/0008-adopt-vale-ai-tells-for-prose-linting/</loc>
-      </url>
-      <url>
-        <loc>https://calcipy.kyleking.me/docs/adr/0009-pin-ruff-versions-for-the-lint-fix-hook/</loc>
       </url>
       <url>
         <loc>https://calcipy.kyleking.me/docs/adr-research/</loc>
@@ -88,16 +55,40 @@
         <loc>https://calcipy.kyleking.me/docs/adr-research/y-statements/</loc>
       </url>
       <url>
+        <loc>https://calcipy.kyleking.me/docs/adr/</loc>
+      </url>
+      <url>
+        <loc>https://calcipy.kyleking.me/docs/adr/0001-record-architecture-decisions/</loc>
+      </url>
+      <url>
+        <loc>https://calcipy.kyleking.me/docs/adr/0002-use-invoke-for-task-automation/</loc>
+      </url>
+      <url>
+        <loc>https://calcipy.kyleking.me/docs/adr/0003-use-ruff-for-linting-and-formatting/</loc>
+      </url>
+      <url>
+        <loc>https://calcipy.kyleking.me/docs/adr/0004-switch-to-uv-for-dependency-management/</loc>
+      </url>
+      <url>
+        <loc>https://calcipy.kyleking.me/docs/adr/0005-use-beartype-for-runtime-type-checking/</loc>
+      </url>
+      <url>
+        <loc>https://calcipy.kyleking.me/docs/adr/0006-use-hatchling-for-build-backend/</loc>
+      </url>
+      <url>
+        <loc>https://calcipy.kyleking.me/docs/adr/0007-provide-multiple-cli-entry-points/</loc>
+      </url>
+      <url>
+        <loc>https://calcipy.kyleking.me/docs/adr/0008-adopt-vale-ai-tells-for-prose-linting/</loc>
+      </url>
+      <url>
+        <loc>https://calcipy.kyleking.me/docs/adr/0009-pin-ruff-versions-for-the-lint-fix-hook/</loc>
+      </url>
+      <url>
         <loc>https://calcipy.kyleking.me/reference/calcipy/cli/</loc>
       </url>
       <url>
         <loc>https://calcipy.kyleking.me/reference/calcipy/collection/</loc>
-      </url>
-      <url>
-        <loc>https://calcipy.kyleking.me/reference/calcipy/invoke_helpers/</loc>
-      </url>
-      <url>
-        <loc>https://calcipy.kyleking.me/reference/calcipy/scripts/</loc>
       </url>
       <url>
         <loc>https://calcipy.kyleking.me/reference/calcipy/experiments/bump_programmatically/</loc>
@@ -107,6 +98,12 @@
       </url>
       <url>
         <loc>https://calcipy.kyleking.me/reference/calcipy/experiments/slop_corpus_export/</loc>
+      </url>
+      <url>
+        <loc>https://calcipy.kyleking.me/reference/calcipy/invoke_helpers/</loc>
+      </url>
+      <url>
+        <loc>https://calcipy.kyleking.me/reference/calcipy/scripts/</loc>
       </url>
       <url>
         <loc>https://calcipy.kyleking.me/reference/calcipy/tasks/all_tasks/</loc>
@@ -140,5 +137,8 @@
       </url>
       <url>
         <loc>https://calcipy.kyleking.me/reference/calcipy/tasks/types/</loc>
+      </url>
+      <url>
+        <loc>https://calcipy.kyleking.me/zensical-migration-guide/</loc>
       </url>
 </urlset>

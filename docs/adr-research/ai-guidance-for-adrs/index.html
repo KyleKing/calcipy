@@ -1,4 +1,6 @@
 
+
+
 <!doctype html>
 <html lang="en" class="no-js">
   <head>
@@ -15,6 +17,8 @@
         <link rel="canonical" href="https://calcipy.kyleking.me/docs/adr-research/ai-guidance-for-adrs/">
       
       
+      
+      
         <link rel="prev" href="../">
       
       
@@ -25,7 +29,7 @@
       
       
       <link rel="icon" href="../../../assets/images/favicon.png">
-      <meta name="generator" content="zensical-0.0.46">
+      <meta name="generator" content="zensical-0.1.4">
     
     
       
@@ -36,12 +40,13 @@
       
         
       
-      <link rel="stylesheet" href="../../../assets/stylesheets/modern/main.19d3147f.min.css">
+      <link rel="stylesheet" href="../../../assets/stylesheets/modern/main.5cb9f1ba.min.css">
       
         
           
         
-        <link rel="stylesheet" href="../../../assets/stylesheets/modern/palette.dfe2e883.min.css">
+        <link rel="stylesheet" href="../../../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
       
       
 
@@ -83,14 +88,11 @@
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
     <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
-    <label class="md-overlay" for="__drawer" aria-label="Navigation"></label>
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
     <div data-md-component="skip">
-      
-        
-        <a href="#ai-guidance-for-writing-and-reviewing-architecture-decision-records" class="md-skip">
-          Skip to content
-        </a>
-      
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
     </div>
     <div data-md-component="announce">
       
@@ -106,12 +108,13 @@
     <a href="../../.." title="calcipy" class="md-header__button md-logo" aria-label="calcipy" data-md-component="logo">
       
   
-  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 7v14M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
 
     </a>
-    <label class="md-header__button md-icon" for="__drawer" aria-label="Navigation">
+    <label class="md-header__button md-icon" for="__drawer">
       
       <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
     </label>
     <div class="md-header__title" data-md-component="header-title">
       <div class="md-header__ellipsis">
@@ -136,7 +139,7 @@
     
     
     
-    <input class="md-option" data-md-color-media="none" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="green"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    <input class="md-option" data-md-color-media="None" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="green"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
     
   
 </form>
@@ -149,9 +152,10 @@
     
       
       
-        <label class="md-header__button md-icon" for="__search" aria-label="Search">
+        <label class="md-header__button md-icon" for="__search">
           
           <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Search</span>
         </label>
         <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
   <button type="button" class="md-search__button">
@@ -165,7 +169,7 @@
         <a href="https://github.com/kyleking/calcipy" title="Go to repository" class="md-source" data-md-component="source">
   <div class="md-source__icon md-icon">
     
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
   </div>
   <div class="md-source__repository">
     kyleking/calcipy
@@ -201,7 +205,7 @@
     <a href="../../.." title="calcipy" class="md-nav__button md-logo" aria-label="calcipy" data-md-component="logo">
       
   
-  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 7v14M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
 
     </a>
     calcipy
@@ -211,7 +215,7 @@
       <a href="https://github.com/kyleking/calcipy" title="Go to repository" class="md-source" data-md-component="source">
   <div class="md-source__icon md-icon">
     
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
   </div>
   <div class="md-source__repository">
     kyleking/calcipy
@@ -310,18 +314,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_3">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
   
   Docs
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -345,10 +350,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -372,10 +377,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -399,10 +404,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -426,10 +431,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -453,10 +458,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -490,18 +495,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_6">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_6_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_6">
+              <span class="md-nav__icon md-icon"></span>
+              
   
   Adr
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -525,10 +531,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -552,10 +558,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -579,10 +585,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -606,10 +612,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -633,10 +639,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -660,10 +666,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -687,10 +693,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -714,10 +720,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -741,10 +747,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -768,18 +774,19 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
     
@@ -815,18 +822,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_7_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_3_7">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_7_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_3_7">
+              <span class="md-nav__icon md-icon"></span>
+              
   
   Adr research
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -850,10 +858,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
     
@@ -1506,10 +1514,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1533,10 +1541,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1560,10 +1568,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1587,10 +1595,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1614,10 +1622,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1641,10 +1649,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1668,10 +1676,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1695,10 +1703,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1722,10 +1730,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1749,10 +1757,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1776,18 +1784,20 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
@@ -1828,18 +1838,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4">
+              <span class="md-nav__icon md-icon"></span>
+              
   
   Reference
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -1873,18 +1884,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_1_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4_1">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_1_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4_1">
+              <span class="md-nav__icon md-icon"></span>
+              
   
   Calcipy
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -1908,10 +1920,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1935,10 +1947,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1962,10 +1974,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1989,10 +2001,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2026,18 +2038,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_1_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4_1_5">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_1_5_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4_1_5">
+              <span class="md-nav__icon md-icon"></span>
+              
   
   Experiments
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -2061,10 +2074,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2088,10 +2101,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2115,18 +2128,19 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2160,18 +2174,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_1_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4_1_6">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_1_6_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4_1_6">
+              <span class="md-nav__icon md-icon"></span>
+              
   
   Tasks
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -2195,10 +2210,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2222,10 +2237,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2249,10 +2264,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2276,10 +2291,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2303,10 +2318,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2330,10 +2345,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2357,10 +2372,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2384,10 +2399,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2411,10 +2426,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2438,10 +2453,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2465,26 +2480,29 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
@@ -3124,8 +3142,10 @@
             <div class="md-content" data-md-component="content">
               
               <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
                 
                   
+
   
   
 
@@ -3159,7 +3179,7 @@
 <div class="highlight"><pre><span></span><code><span class="linenos" data-linenos="1 "></span>Questions to ask:
 <span class="linenos" data-linenos="2 "></span>- How many developers?
 <span class="linenos" data-linenos="3 "></span>- How long has the project existed?
-<span class="linenos" data-linenos="4 "></span>- What&#39;s the expected lifetime?
+<span class="linenos" data-linenos="4 "></span>- What's the expected lifetime?
 <span class="linenos" data-linenos="5 "></span>- Internal or open source?
 </code></pre></div>
 <p>This determines formality level needed.</p>
@@ -3168,13 +3188,13 @@
 <span class="linenos" data-linenos="2 "></span>- Do you have existing ADRs?
 <span class="linenos" data-linenos="3 "></span>- What template do you use?
 <span class="linenos" data-linenos="4 "></span>- Where are ADRs stored?
-<span class="linenos" data-linenos="5 "></span>- What&#39;s your review process?
+<span class="linenos" data-linenos="5 "></span>- What's your review process?
 </code></pre></div>
 <p>Match existing conventions or help establish new ones.</p>
 <h3 id="3-decision-scope">3. Decision Scope<a class="headerlink" href="#3-decision-scope" title="Permanent link">⚓︎</a></h3>
 <div class="highlight"><pre><span></span><code><span class="linenos" data-linenos="1 "></span>Questions to assess:
 <span class="linenos" data-linenos="2 "></span>- Who is affected by this decision?
-<span class="linenos" data-linenos="3 "></span>- What&#39;s the impact if we&#39;re wrong?
+<span class="linenos" data-linenos="3 "></span>- What's the impact if we're wrong?
 <span class="linenos" data-linenos="4 "></span>- How expensive is it to change later?
 <span class="linenos" data-linenos="5 "></span>- Are there regulatory/compliance concerns?
 </code></pre></div>
@@ -3243,7 +3263,7 @@
 <span class="linenos" data-linenos="19 "></span>
 <span class="linenos" data-linenos="20 "></span><span class="gu">## Decision Outcome</span>
 <span class="linenos" data-linenos="21 "></span>
-<span class="linenos" data-linenos="22 "></span>Chosen option: &quot;[option 1]&quot;, because [justification. e.g., only option that meets k.o. criterion decision driver 1 | which resolves force 2 | ...].
+<span class="linenos" data-linenos="22 "></span>Chosen option: "[option 1]", because [justification. e.g., only option that meets k.o. criterion decision driver 1 | which resolves force 2 | ...].
 <span class="linenos" data-linenos="23 "></span>
 <span class="linenos" data-linenos="24 "></span><span class="gu">### Consequences</span>
 <span class="linenos" data-linenos="25 "></span>
@@ -3280,7 +3300,7 @@
 <span class="linenos" data-linenos="25 "></span>
 <span class="linenos" data-linenos="26 "></span><span class="gu">## Decision Outcome</span>
 <span class="linenos" data-linenos="27 "></span>
-<span class="linenos" data-linenos="28 "></span>Chosen option: &quot;[option 1]&quot;, because [justification].
+<span class="linenos" data-linenos="28 "></span>Chosen option: "[option 1]", because [justification].
 <span class="linenos" data-linenos="29 "></span>
 <span class="linenos" data-linenos="30 "></span><span class="gu">### Consequences</span>
 <span class="linenos" data-linenos="31 "></span>
@@ -3376,7 +3396,7 @@
 <p><strong>Bad example</strong>:</p>
 <div class="highlight"><pre><span></span><code><span class="linenos" data-linenos="1 "></span><span class="gu">## Context</span>
 <span class="linenos" data-linenos="2 "></span>
-<span class="linenos" data-linenos="3 "></span>We should use microservices because they&#39;re better.
+<span class="linenos" data-linenos="3 "></span>We should use microservices because they're better.
 </code></pre></div>
 <h3 id="3-decision-drivers">3. Decision Drivers<a class="headerlink" href="#3-decision-drivers" title="Permanent link">⚓︎</a></h3>
 <p><strong>What makes a good decision driver</strong>:</p>
@@ -3442,16 +3462,16 @@
 <p><strong>Good example</strong>:</p>
 <div class="highlight"><pre><span></span><code><span class="linenos" data-linenos="1 "></span><span class="gu">## Decision Outcome</span>
 <span class="linenos" data-linenos="2 "></span>
-<span class="linenos" data-linenos="3 "></span>Chosen option: &quot;PostgreSQL with read replicas&quot;, because it best satisfies
+<span class="linenos" data-linenos="3 "></span>Chosen option: "PostgreSQL with read replicas", because it best satisfies
 <span class="linenos" data-linenos="4 "></span>our needs for ACID transactions and complex queries while leveraging our
-<span class="linenos" data-linenos="5 "></span>team&#39;s existing SQL expertise. Read replicas address our scaling concerns
+<span class="linenos" data-linenos="5 "></span>team's existing SQL expertise. Read replicas address our scaling concerns
 <span class="linenos" data-linenos="6 "></span>for the 10,000 concurrent users requirement at a predictable cost within
 <span class="linenos" data-linenos="7 "></span>our $5,000/month budget.
 </code></pre></div>
 <p><strong>Bad example</strong>:</p>
 <div class="highlight"><pre><span></span><code><span class="linenos" data-linenos="1 "></span><span class="gu">## Decision Outcome</span>
 <span class="linenos" data-linenos="2 "></span>
-<span class="linenos" data-linenos="3 "></span>We chose PostgreSQL because it&#39;s good.
+<span class="linenos" data-linenos="3 "></span>We chose PostgreSQL because it's good.
 </code></pre></div>
 <h3 id="6-consequences">6. Consequences<a class="headerlink" href="#6-consequences" title="Permanent link">⚓︎</a></h3>
 <p><strong>What to include</strong>:</p>
@@ -3468,9 +3488,9 @@
 <span class="linenos" data-linenos="3 "></span><span class="k">*</span><span class="w"> </span>Good, because PostgreSQL ACID guarantees ensure data consistency
 <span class="linenos" data-linenos="4 "></span><span class="k">*</span><span class="w"> </span>Good, because team already has SQL expertise, minimal learning curve
 <span class="linenos" data-linenos="5 "></span><span class="k">*</span><span class="w"> </span>Good, because rich ecosystem of tools and libraries
-<span class="linenos" data-linenos="6 "></span><span class="k">*</span><span class="w"> </span>Bad, because we&#39;ll need to implement caching layer for read-heavy workloads
+<span class="linenos" data-linenos="6 "></span><span class="k">*</span><span class="w"> </span>Bad, because we'll need to implement caching layer for read-heavy workloads
 <span class="linenos" data-linenos="7 "></span><span class="k">*</span><span class="w"> </span>Bad, because horizontal scaling is more complex than with NoSQL options
-<span class="linenos" data-linenos="8 "></span><span class="k">*</span><span class="w"> </span>Neutral, because we&#39;ll need to establish backup and recovery procedures
+<span class="linenos" data-linenos="8 "></span><span class="k">*</span><span class="w"> </span>Neutral, because we'll need to establish backup and recovery procedures
 <span class="linenos" data-linenos="9 "></span><span class="k">*</span><span class="w"> </span>Follow-up, because we need to decide on caching strategy (Redis vs. Memcached)
 </code></pre></div>
 <p><strong>Bad example</strong>:</p>
@@ -3590,7 +3610,7 @@
 <p><strong>Wrong</strong>:</p>
 <div class="highlight"><pre><span></span><code><span class="linenos" data-linenos="1 "></span><span class="gu">## Context</span>
 <span class="linenos" data-linenos="2 "></span>
-<span class="linenos" data-linenos="3 "></span>The current situation isn&#39;t working.
+<span class="linenos" data-linenos="3 "></span>The current situation isn't working.
 </code></pre></div>
 <p><strong>Right</strong>:</p>
 <div class="highlight"><pre><span></span><code><span class="linenos" data-linenos="1 "></span><span class="gu">## Context</span>
@@ -3659,7 +3679,7 @@
 <span class="linenos" data-linenos="2 "></span>
 <span class="linenos" data-linenos="3 "></span><span class="k">*</span><span class="w"> </span>PostgreSQL - mature, reliable
 <span class="linenos" data-linenos="4 "></span><span class="k">*</span><span class="w"> </span>Building our own database from scratch in PHP - terrible idea
-<span class="linenos" data-linenos="5 "></span><span class="k">*</span><span class="w"> </span>Using Excel files on a shared drive - obviously won&#39;t work
+<span class="linenos" data-linenos="5 "></span><span class="k">*</span><span class="w"> </span>Using Excel files on a shared drive - obviously won't work
 </code></pre></div>
 <p><strong>Right</strong>:</p>
 <div class="highlight"><pre><span></span><code><span class="linenos" data-linenos="1 "></span><span class="gu">## Options</span>
@@ -3716,15 +3736,15 @@
 </blockquote>
 <h3 id="good-ai-response-process">Good AI Response Process<a class="headerlink" href="#good-ai-response-process" title="Permanent link">⚓︎</a></h3>
 <p><strong>Step 1: Understand Context</strong></p>
-<div class="highlight"><pre><span></span><code><span class="linenos" data-linenos="1 "></span>I&#39;ll help you write an ADR for choosing React. First, let me understand
+<div class="highlight"><pre><span></span><code><span class="linenos" data-linenos="1 "></span>I'll help you write an ADR for choosing React. First, let me understand
 <span class="linenos" data-linenos="2 "></span>the context:
 <span class="linenos" data-linenos="3 "></span>
 <span class="linenos" data-linenos="4 "></span>1. What problem are you solving that led to choosing React?
 <span class="linenos" data-linenos="5 "></span>2. What other frameworks did you consider (Vue, Angular, Svelte, etc.)?
-<span class="linenos" data-linenos="6 "></span>3. What are your team&#39;s constraints (expertise, timeline, budget)?
+<span class="linenos" data-linenos="6 "></span>3. What are your team's constraints (expertise, timeline, budget)?
 <span class="linenos" data-linenos="7 "></span>4. Are there specific requirements driving this decision (performance,
 <span class="linenos" data-linenos="8 "></span>   ecosystem, hiring, etc.)?
-<span class="linenos" data-linenos="9 "></span>5. What&#39;s your project size and expected team size?
+<span class="linenos" data-linenos="9 "></span>5. What's your project size and expected team size?
 </code></pre></div>
 <p><strong>Step 2: Extract Decision Drivers</strong></p>
 <div class="highlight"><pre><span></span><code><span class="linenos" data-linenos="1 "></span>Based on your answers, it sounds like your key decision drivers are:
@@ -3740,12 +3760,12 @@
 <p><strong>Step 3: Identify Trade-offs</strong></p>
 <div class="highlight"><pre><span></span><code><span class="linenos" data-linenos="1 "></span>What are the downsides of choosing React over the alternatives?
 <span class="linenos" data-linenos="2 "></span>For example:
-<span class="linenos" data-linenos="3 "></span>* Does React&#39;s frequent breaking changes concern you?
+<span class="linenos" data-linenos="3 "></span>* Does React's frequent breaking changes concern you?
 <span class="linenos" data-linenos="4 "></span>* Are you worried about the learning curve for Redux/state management?
 <span class="linenos" data-linenos="5 "></span>* Any concerns about bundle size compared to lighter alternatives?
 </code></pre></div>
 <p><strong>Step 4: Draft ADR</strong></p>
-<div class="highlight"><pre><span></span><code><span class="linenos" data-linenos=" 1 "></span>Here&#39;s a draft ADR. Let me know what needs adjustment:
+<div class="highlight"><pre><span></span><code><span class="linenos" data-linenos=" 1 "></span>Here's a draft ADR. Let me know what needs adjustment:
 <span class="linenos" data-linenos=" 2 "></span>
 <span class="linenos" data-linenos=" 3 "></span># Use React for Web Application Frontend
 <span class="linenos" data-linenos=" 4 "></span>
@@ -3782,7 +3802,7 @@
 <span class="linenos" data-linenos=" 6 "></span>
 <span class="linenos" data-linenos=" 7 "></span><span class="gu">## Decision</span>
 <span class="linenos" data-linenos=" 8 "></span>
-<span class="linenos" data-linenos=" 9 "></span>We decided to use microservices because they&#39;re better and Netflix uses them.
+<span class="linenos" data-linenos=" 9 "></span>We decided to use microservices because they're better and Netflix uses them.
 <span class="linenos" data-linenos="10 "></span>
 <span class="linenos" data-linenos="11 "></span><span class="gu">## Consequences</span>
 <span class="linenos" data-linenos="12 "></span>
@@ -3790,18 +3810,18 @@
 <span class="linenos" data-linenos="14 "></span><span class="k">*</span><span class="w"> </span>It will scale better
 </code></pre></div>
 <h3 id="good-ai-review-response">Good AI Review Response<a class="headerlink" href="#good-ai-review-response" title="Permanent link">⚓︎</a></h3>
-<div class="highlight"><pre><span></span><code><span class="linenos" data-linenos=" 1 "></span>I&#39;ve reviewed your ADR and have several suggestions to make it more useful:
+<div class="highlight"><pre><span></span><code><span class="linenos" data-linenos=" 1 "></span>I've reviewed your ADR and have several suggestions to make it more useful:
 <span class="linenos" data-linenos=" 2 "></span>
 <span class="linenos" data-linenos=" 3 "></span>**Missing Context**:
 <span class="linenos" data-linenos=" 4 "></span>* What specifically is slow? (API response times? Deployment? Development?)
-<span class="linenos" data-linenos=" 5 "></span>* How slow? (Quantify: &quot;API p95 is 2s, need &lt; 500ms&quot;)
+<span class="linenos" data-linenos=" 5 "></span>* How slow? (Quantify: "API p95 is 2s, need &lt; 500ms")
 <span class="linenos" data-linenos=" 6 "></span>* Why is this a priority now?
-<span class="linenos" data-linenos=" 7 "></span>* What&#39;s your current architecture? (Monolith? Distributed? Size?)
+<span class="linenos" data-linenos=" 7 "></span>* What's your current architecture? (Monolith? Distributed? Size?)
 <span class="linenos" data-linenos=" 8 "></span>
 <span class="linenos" data-linenos=" 9 "></span>**Vague Decision**:
 <span class="linenos" data-linenos="10 "></span>* What specific microservices architecture? (How many services? Boundaries?)
 <span class="linenos" data-linenos="11 "></span>* What alternatives did you consider? (Modular monolith? Serverless? Different service boundaries?)
-<span class="linenos" data-linenos="12 "></span>* What criteria led to this choice beyond &quot;better&quot;?
+<span class="linenos" data-linenos="12 "></span>* What criteria led to this choice beyond "better"?
 <span class="linenos" data-linenos="13 "></span>
 <span class="linenos" data-linenos="14 "></span>**Missing Decision Drivers**:
 <span class="linenos" data-linenos="15 "></span>* What requirements must the solution meet?
@@ -3809,15 +3829,15 @@
 <span class="linenos" data-linenos="17 "></span>* What qualities matter most? (Development velocity? Scalability? Reliability?)
 <span class="linenos" data-linenos="18 "></span>
 <span class="linenos" data-linenos="19 "></span>**Unrealistic Consequences**:
-<span class="linenos" data-linenos="20 "></span>* &quot;Everything will be faster&quot; - What specific improvements do you expect?
+<span class="linenos" data-linenos="20 "></span>* "Everything will be faster" - What specific improvements do you expect?
 <span class="linenos" data-linenos="21 "></span>* Missing trade-offs - What will be harder? (Deployment? Debugging? Distributed transactions?)
 <span class="linenos" data-linenos="22 "></span>* No concrete metrics or validation plan
 <span class="linenos" data-linenos="23 "></span>
 <span class="linenos" data-linenos="24 "></span>**Comparison Issues**:
-<span class="linenos" data-linenos="25 "></span>* &quot;Netflix uses them&quot; - Netflix has very different scale and challenges
-<span class="linenos" data-linenos="26 "></span>* No evaluation of whether your needs match Netflix&#39;s situation
+<span class="linenos" data-linenos="25 "></span>* "Netflix uses them" - Netflix has very different scale and challenges
+<span class="linenos" data-linenos="26 "></span>* No evaluation of whether your needs match Netflix's situation
 <span class="linenos" data-linenos="27 "></span>
-<span class="linenos" data-linenos="28 "></span>Would you like help filling in these gaps? Let&#39;s start with: What specific
+<span class="linenos" data-linenos="28 "></span>Would you like help filling in these gaps? Let's start with: What specific
 <span class="linenos" data-linenos="29 "></span>problem led to this decision?
 </code></pre></div>
 <h2 id="conclusion">Conclusion<a class="headerlink" href="#conclusion" title="Permanent link">⚓︎</a></h2>
@@ -3883,7 +3903,7 @@
 </footer>
       
     </div>
-    <div class="md-dialog" data-md-component="dialog">
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
       <div class="md-dialog__inner md-typeset"></div>
     </div>
     
@@ -3891,10 +3911,15 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate":null,"base":"../../..","features":["toc.autohide"],"search":"../../../assets/javascripts/workers/search.b6b7e04f.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"../../..","features":["toc.autohide"],"redirect":null,"search":"../../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
     
     
-      <script src="../../../assets/javascripts/bundle.ee611ef6.min.js"></script>
+      <script src="../../../assets/javascripts/bundle.ef37db6d.min.js"></script>
+      
       
         <script src="https://cdnjs.cloudflare.com/ajax/libs/tablesort/5.6.0/tablesort.min.js"></script>
       
