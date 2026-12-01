@@ -1,3 +1,5 @@
+import re
+
 import pytest
 
 from calcipy.tasks.all_tasks import release
@@ -33,7 +35,7 @@ def test_write_moves_changelog_into_doc_dir(ctx, tmp_project, has_changelog):
         write(ctx)
         assert (doc_dir / 'CHANGELOG.md').read_text() == '# Changelog'
     else:
-        with pytest.raises(FileNotFoundError, match=f'Could not locate the changelog at: {changelog}'):
+        with pytest.raises(FileNotFoundError, match=re.escape(f'Could not locate the changelog at: {changelog}')):
             write(ctx)
         assert not (doc_dir / 'CHANGELOG.md').exists()
 

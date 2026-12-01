@@ -1,3 +1,5 @@
+from pathlib import Path
+
 import pytest
 from corallium import file_helpers
 
@@ -44,7 +46,7 @@ _COVERAGE = f'{python_m()} coverage'
             [
                 f'{_COVERAGE} run --branch --source=mypkg --module pytest ./tests',
                 f'{_COVERAGE} report --show-missing --fail-under=90',
-                f'{_COVERAGE} html --directory=releases/tests',
+                f'{_COVERAGE} html --directory={Path("releases/tests")}',
                 f'{_COVERAGE} json',
             ],
         ),
@@ -55,7 +57,7 @@ _COVERAGE = f'{python_m()} coverage'
             [
                 f'{_COVERAGE} run --branch --source=mypkg --module pytest ./tests',
                 f'{_COVERAGE} report --show-missing',
-                f'{_COVERAGE} html --directory=cov/html',
+                f'{_COVERAGE} html --directory={Path("cov/html")}',
                 f'{_COVERAGE} json',
             ],
         ),

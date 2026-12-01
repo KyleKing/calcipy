@@ -1,3 +1,4 @@
+import platform
 from pathlib import Path
 
 import pytest
@@ -65,6 +66,6 @@ def test_use_pty(monkeypatch, github_action, expected):
         monkeypatch.delenv('GITHUB_ACTION', raising=False)
     use_pty.cache_clear()
     try:
-        assert use_pty() is expected
+        assert use_pty() is (expected and platform.system() != 'Windows')
     finally:
         use_pty.cache_clear()

@@ -54,7 +54,7 @@ _SUMMARY = {'num_statements': 2, 'missing_lines': 1, 'excluded_lines': 0, 'perce
 
 
 def _ghp_import(site_dir: str) -> str:
-    return f'{python_m()} ghp_import --no-jekyll --push --force --message "Deployed docs" {site_dir}'
+    return f'{python_m()} ghp_import --no-jekyll --push --force --message "Deployed docs" {Path(site_dir)}'
 
 
 def test_build_formats_markdown_then_runs_zensical(ctx, tmp_project):
