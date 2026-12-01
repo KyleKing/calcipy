@@ -2473,31 +2473,33 @@ https://docs.pyinvoke.org/en/stable/concepts/library.html#modifying-core-parser-
 <span class="linenos" data-linenos="122 "></span>
 <span class="linenos" data-linenos="123 "></span>        <span class="k">def</span><span class="w"> </span><span class="nf">_with_kwargs</span><span class="p">(</span><span class="o">**</span><span class="n">extra_kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Callable</span><span class="p">:</span>  <span class="c1"># type: ignore[type-arg] # nosem</span>
 <span class="linenos" data-linenos="124 "></span><span class="w">            </span><span class="sd">"""Support building partial tasks."""</span>
-<span class="linenos" data-linenos="125 "></span>            <span class="k">if</span> <span class="n">extra_kwargs</span><span class="p">:</span>
-<span class="linenos" data-linenos="126 "></span>                <span class="c1"># Set a unique name when 'extra_kwargs' was provided</span>
-<span class="linenos" data-linenos="127 "></span>                <span class="c1"># https://github.com/pyinvoke/invoke/blob/07b836f2663bb073a7bcef3d6c454e1dc6b867ae/invoke/tasks.py#L81-L104</span>
-<span class="linenos" data-linenos="128 "></span>                <span class="n">encoded</span> <span class="o">=</span> <span class="n">b64encode</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">extra_kwargs</span><span class="p">)</span><span class="o">.</span><span class="n">encode</span><span class="p">())</span>
-<span class="linenos" data-linenos="129 "></span>                <span class="n">func</span><span class="o">.</span><span class="vm">__name__</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">func</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s1">_</span><span class="si">{</span><span class="n">encoded</span><span class="o">.</span><span class="n">decode</span><span class="p">()</span><span class="o">.</span><span class="n">rstrip</span><span class="p">(</span><span class="s2">"="</span><span class="p">)</span><span class="si">}</span><span class="s1">'</span>
-<span class="linenos" data-linenos="130 "></span>
-<span class="linenos" data-linenos="131 "></span>            <span class="nd">@wraps</span><span class="p">(</span><span class="n">func</span><span class="p">)</span>  <span class="c1"># nosem</span>
-<span class="linenos" data-linenos="132 "></span>            <span class="k">def</span><span class="w"> </span><span class="nf">_with_kwargs_inner</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
-<span class="linenos" data-linenos="133 "></span>                <span class="k">return</span> <span class="n">func</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">,</span> <span class="o">**</span><span class="n">extra_kwargs</span><span class="p">)</span>
-<span class="linenos" data-linenos="134 "></span>
-<span class="linenos" data-linenos="135 "></span>            <span class="k">return</span> <span class="n">_with_kwargs_inner</span>
-<span class="linenos" data-linenos="136 "></span>
-<span class="linenos" data-linenos="137 "></span>        <span class="n">func</span><span class="o">.</span><span class="n">with_kwargs</span> <span class="o">=</span> <span class="n">_with_kwargs</span>
-<span class="linenos" data-linenos="138 "></span>
-<span class="linenos" data-linenos="139 "></span>        <span class="nd">@wraps</span><span class="p">(</span><span class="n">func</span><span class="p">)</span>  <span class="c1"># nosem</span>
-<span class="linenos" data-linenos="140 "></span>        <span class="k">def</span><span class="w"> </span><span class="nf">_inner</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
-<span class="linenos" data-linenos="141 "></span>            <span class="k">return</span> <span class="n">func</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
-<span class="linenos" data-linenos="142 "></span>
-<span class="linenos" data-linenos="143 "></span>        <span class="k">return</span> <span class="n">_inner</span>
-<span class="linenos" data-linenos="144 "></span>
-<span class="linenos" data-linenos="145 "></span>    <span class="c1"># Handle the case when the decorator is called without arguments</span>
-<span class="linenos" data-linenos="146 "></span>    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">dec_args</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span> <span class="ow">and</span> <span class="nb">callable</span><span class="p">(</span><span class="n">dec_args</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="ow">and</span> <span class="ow">not</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">dec_args</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">TASK_ARGS_ATTR</span><span class="p">):</span>
-<span class="linenos" data-linenos="147 "></span>        <span class="k">return</span> <span class="n">wrapper</span><span class="p">(</span><span class="n">dec_args</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
-<span class="linenos" data-linenos="148 "></span>
-<span class="linenos" data-linenos="149 "></span>    <span class="k">return</span> <span class="n">wrapper</span>
+<span class="linenos" data-linenos="125 "></span>
+<span class="linenos" data-linenos="126 "></span>            <span class="nd">@wraps</span><span class="p">(</span><span class="n">func</span><span class="p">)</span>  <span class="c1"># nosem</span>
+<span class="linenos" data-linenos="127 "></span>            <span class="k">def</span><span class="w"> </span><span class="nf">_with_kwargs_inner</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+<span class="linenos" data-linenos="128 "></span>                <span class="k">return</span> <span class="n">func</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">,</span> <span class="o">**</span><span class="n">extra_kwargs</span><span class="p">)</span>
+<span class="linenos" data-linenos="129 "></span>
+<span class="linenos" data-linenos="130 "></span>            <span class="k">if</span> <span class="n">extra_kwargs</span><span class="p">:</span>
+<span class="linenos" data-linenos="131 "></span>                <span class="c1"># Set a unique name when 'extra_kwargs' was provided</span>
+<span class="linenos" data-linenos="132 "></span>                <span class="c1"># https://github.com/pyinvoke/invoke/blob/07b836f2663bb073a7bcef3d6c454e1dc6b867ae/invoke/tasks.py#L81-L104</span>
+<span class="linenos" data-linenos="133 "></span>                <span class="n">encoded</span> <span class="o">=</span> <span class="n">b64encode</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">extra_kwargs</span><span class="p">)</span><span class="o">.</span><span class="n">encode</span><span class="p">())</span>
+<span class="linenos" data-linenos="134 "></span>                <span class="n">_with_kwargs_inner</span><span class="o">.</span><span class="vm">__name__</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">func</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s1">_</span><span class="si">{</span><span class="n">encoded</span><span class="o">.</span><span class="n">decode</span><span class="p">()</span><span class="o">.</span><span class="n">rstrip</span><span class="p">(</span><span class="s2">"="</span><span class="p">)</span><span class="si">}</span><span class="s1">'</span>
+<span class="linenos" data-linenos="135 "></span>
+<span class="linenos" data-linenos="136 "></span>            <span class="k">return</span> <span class="n">_with_kwargs_inner</span>
+<span class="linenos" data-linenos="137 "></span>
+<span class="linenos" data-linenos="138 "></span>        <span class="n">func</span><span class="o">.</span><span class="n">with_kwargs</span> <span class="o">=</span> <span class="n">_with_kwargs</span>
+<span class="linenos" data-linenos="139 "></span>
+<span class="linenos" data-linenos="140 "></span>        <span class="nd">@wraps</span><span class="p">(</span><span class="n">func</span><span class="p">)</span>  <span class="c1"># nosem</span>
+<span class="linenos" data-linenos="141 "></span>        <span class="k">def</span><span class="w"> </span><span class="nf">_inner</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+<span class="linenos" data-linenos="142 "></span>            <span class="k">return</span> <span class="n">func</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+<span class="linenos" data-linenos="143 "></span>
+<span class="linenos" data-linenos="144 "></span>        <span class="k">return</span> <span class="n">_inner</span>
+<span class="linenos" data-linenos="145 "></span>
+<span class="linenos" data-linenos="146 "></span>    <span class="c1"># Handle the case when the decorator is called without arguments</span>
+<span class="linenos" data-linenos="147 "></span>    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">dec_args</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span> <span class="ow">and</span> <span class="nb">callable</span><span class="p">(</span><span class="n">dec_args</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="ow">and</span> <span class="ow">not</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">dec_args</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">TASK_ARGS_ATTR</span><span class="p">):</span>
+<span class="linenos" data-linenos="148 "></span>        <span class="n">func</span><span class="p">,</span> <span class="n">dec_args</span> <span class="o">=</span> <span class="n">dec_args</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="p">()</span>
+<span class="linenos" data-linenos="149 "></span>        <span class="k">return</span> <span class="n">wrapper</span><span class="p">(</span><span class="n">func</span><span class="p">)</span>
+<span class="linenos" data-linenos="150 "></span>
+<span class="linenos" data-linenos="151 "></span>    <span class="k">return</span> <span class="n">wrapper</span>
 </code></pre></div>
             </details>
     </div>
@@ -2572,7 +2574,7 @@ https://docs.pyinvoke.org/en/stable/concepts/library.html#modifying-core-parser-
       <script src="../../../assets/javascripts/bundle.ef37db6d.min.js"></script>
       
       
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/tablesort/5.6.0/tablesort.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/tablesort/5.7.1/tablesort.min.js"></script>
       
         <script src="../../../_javascript/tables.js"></script>
       

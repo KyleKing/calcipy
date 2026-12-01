@@ -2438,49 +2438,49 @@
 
               <details class="mkdocstrings-source">
                 <summary>Source code in <code>calcipy/collection.py</code></summary>
-                <div class="highlight"><pre><span></span><code><span class="linenos" data-linenos="128 "></span><span class="k">class</span><span class="w"> </span><span class="nc">Collection</span><span class="p">(</span><span class="n">InvokeCollection</span><span class="p">):</span>
-<span class="linenos" data-linenos="129 "></span><span class="w">    </span><span class="sd">"""Calcipy Task Collection."""</span>
-<span class="linenos" data-linenos="130 "></span>
-<span class="linenos" data-linenos="131 "></span>    <span class="nd">@classmethod</span>
-<span class="linenos" data-linenos="132 "></span>    <span class="k">def</span><span class="w"> </span><span class="nf">from_module</span><span class="p">(</span>
-<span class="linenos" data-linenos="133 "></span>        <span class="bp">cls</span><span class="p">,</span>
-<span class="linenos" data-linenos="134 "></span>        <span class="n">module</span><span class="p">:</span> <span class="n">ModuleType</span><span class="p">,</span>
-<span class="linenos" data-linenos="135 "></span>        <span class="n">name</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-<span class="linenos" data-linenos="136 "></span>        <span class="n">config</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-<span class="linenos" data-linenos="137 "></span>        <span class="n">loaded_from</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-<span class="linenos" data-linenos="138 "></span>        <span class="n">auto_dash_names</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">bool</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-<span class="linenos" data-linenos="139 "></span>    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">InvokeCollection</span><span class="p">:</span>
-<span class="linenos" data-linenos="140 "></span><span class="w">        </span><span class="sd">"""Extend search for a namespace, Task, or deferred task.</span>
-<span class="linenos" data-linenos="141 "></span>
-<span class="linenos" data-linenos="142 "></span><span class="sd">        Returns:</span>
-<span class="linenos" data-linenos="143 "></span><span class="sd">            Collection populated with tasks from the module.</span>
-<span class="linenos" data-linenos="144 "></span>
-<span class="linenos" data-linenos="145 "></span><span class="sd">        """</span>
-<span class="linenos" data-linenos="146 "></span>        <span class="n">collection</span> <span class="o">=</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">from_module</span><span class="p">(</span>
-<span class="linenos" data-linenos="147 "></span>            <span class="n">module</span><span class="o">=</span><span class="n">module</span><span class="p">,</span>
-<span class="linenos" data-linenos="148 "></span>            <span class="n">name</span><span class="o">=</span><span class="n">name</span><span class="p">,</span>
-<span class="linenos" data-linenos="149 "></span>            <span class="n">config</span><span class="o">=</span><span class="n">config</span><span class="p">,</span>
-<span class="linenos" data-linenos="150 "></span>            <span class="n">loaded_from</span><span class="o">=</span><span class="n">loaded_from</span><span class="p">,</span>
-<span class="linenos" data-linenos="151 "></span>            <span class="n">auto_dash_names</span><span class="o">=</span><span class="n">auto_dash_names</span><span class="p">,</span>
-<span class="linenos" data-linenos="152 "></span>        <span class="p">)</span>
-<span class="linenos" data-linenos="153 "></span>
-<span class="linenos" data-linenos="154 "></span>        <span class="c1"># If tasks were not loaded from a namespace or otherwise found</span>
-<span class="linenos" data-linenos="155 "></span>        <span class="k">if</span> <span class="ow">not</span> <span class="n">collection</span><span class="o">.</span><span class="n">task_names</span><span class="p">:</span>
-<span class="linenos" data-linenos="156 "></span>            <span class="c1"># Look for any decorated, but deferred "Tasks"</span>
-<span class="linenos" data-linenos="157 "></span>            <span class="k">for</span> <span class="n">task</span> <span class="ow">in</span> <span class="p">(</span><span class="n">fxn</span> <span class="k">for</span> <span class="n">fxn</span> <span class="ow">in</span> <span class="nb">vars</span><span class="p">(</span><span class="n">module</span><span class="p">)</span><span class="o">.</span><span class="n">values</span><span class="p">()</span> <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">fxn</span><span class="p">,</span> <span class="n">TASK_ARGS_ATTR</span><span class="p">)):</span>
-<span class="linenos" data-linenos="158 "></span>                <span class="n">collection</span><span class="o">.</span><span class="n">add_task</span><span class="p">(</span><span class="n">task</span><span class="p">)</span>
-<span class="linenos" data-linenos="159 "></span>
-<span class="linenos" data-linenos="160 "></span>        <span class="k">return</span> <span class="n">collection</span>
-<span class="linenos" data-linenos="161 "></span>
-<span class="linenos" data-linenos="162 "></span>    <span class="k">def</span><span class="w"> </span><span class="nf">add_task</span><span class="p">(</span>
-<span class="linenos" data-linenos="163 "></span>        <span class="bp">self</span><span class="p">,</span>
-<span class="linenos" data-linenos="164 "></span>        <span class="n">task</span><span class="p">:</span> <span class="n">DeferredTask</span><span class="p">,</span>
-<span class="linenos" data-linenos="165 "></span>        <span class="n">name</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-<span class="linenos" data-linenos="166 "></span>        <span class="n">aliases</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-<span class="linenos" data-linenos="167 "></span>        <span class="n">default</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">bool</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-<span class="linenos" data-linenos="168 "></span>    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="linenos" data-linenos="169 "></span><span class="w">        </span><span class="sd">"""Extend for deferred tasks."""</span>
-<span class="linenos" data-linenos="170 "></span>        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">add_task</span><span class="p">(</span><span class="n">task</span><span class="o">=</span><span class="n">_build_task</span><span class="p">(</span><span class="n">task</span><span class="p">),</span> <span class="n">name</span><span class="o">=</span><span class="n">name</span><span class="p">,</span> <span class="n">aliases</span><span class="o">=</span><span class="n">aliases</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="n">default</span><span class="p">)</span>
+                <div class="highlight"><pre><span></span><code><span class="linenos" data-linenos="129 "></span><span class="k">class</span><span class="w"> </span><span class="nc">Collection</span><span class="p">(</span><span class="n">InvokeCollection</span><span class="p">):</span>
+<span class="linenos" data-linenos="130 "></span><span class="w">    </span><span class="sd">"""Calcipy Task Collection."""</span>
+<span class="linenos" data-linenos="131 "></span>
+<span class="linenos" data-linenos="132 "></span>    <span class="nd">@classmethod</span>
+<span class="linenos" data-linenos="133 "></span>    <span class="k">def</span><span class="w"> </span><span class="nf">from_module</span><span class="p">(</span>
+<span class="linenos" data-linenos="134 "></span>        <span class="bp">cls</span><span class="p">,</span>
+<span class="linenos" data-linenos="135 "></span>        <span class="n">module</span><span class="p">:</span> <span class="n">ModuleType</span><span class="p">,</span>
+<span class="linenos" data-linenos="136 "></span>        <span class="n">name</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="linenos" data-linenos="137 "></span>        <span class="n">config</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="linenos" data-linenos="138 "></span>        <span class="n">loaded_from</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="linenos" data-linenos="139 "></span>        <span class="n">auto_dash_names</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">bool</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="linenos" data-linenos="140 "></span>    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">InvokeCollection</span><span class="p">:</span>
+<span class="linenos" data-linenos="141 "></span><span class="w">        </span><span class="sd">"""Extend search for a namespace, Task, or deferred task.</span>
+<span class="linenos" data-linenos="142 "></span>
+<span class="linenos" data-linenos="143 "></span><span class="sd">        Returns:</span>
+<span class="linenos" data-linenos="144 "></span><span class="sd">            Collection populated with tasks from the module.</span>
+<span class="linenos" data-linenos="145 "></span>
+<span class="linenos" data-linenos="146 "></span><span class="sd">        """</span>
+<span class="linenos" data-linenos="147 "></span>        <span class="n">collection</span> <span class="o">=</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">from_module</span><span class="p">(</span>
+<span class="linenos" data-linenos="148 "></span>            <span class="n">module</span><span class="o">=</span><span class="n">module</span><span class="p">,</span>
+<span class="linenos" data-linenos="149 "></span>            <span class="n">name</span><span class="o">=</span><span class="n">name</span><span class="p">,</span>
+<span class="linenos" data-linenos="150 "></span>            <span class="n">config</span><span class="o">=</span><span class="n">config</span><span class="p">,</span>
+<span class="linenos" data-linenos="151 "></span>            <span class="n">loaded_from</span><span class="o">=</span><span class="n">loaded_from</span><span class="p">,</span>
+<span class="linenos" data-linenos="152 "></span>            <span class="n">auto_dash_names</span><span class="o">=</span><span class="n">auto_dash_names</span><span class="p">,</span>
+<span class="linenos" data-linenos="153 "></span>        <span class="p">)</span>
+<span class="linenos" data-linenos="154 "></span>
+<span class="linenos" data-linenos="155 "></span>        <span class="c1"># If tasks were not loaded from a namespace or otherwise found</span>
+<span class="linenos" data-linenos="156 "></span>        <span class="k">if</span> <span class="ow">not</span> <span class="n">collection</span><span class="o">.</span><span class="n">task_names</span><span class="p">:</span>
+<span class="linenos" data-linenos="157 "></span>            <span class="c1"># Look for any decorated, but deferred "Tasks"</span>
+<span class="linenos" data-linenos="158 "></span>            <span class="k">for</span> <span class="n">task</span> <span class="ow">in</span> <span class="p">(</span><span class="n">fxn</span> <span class="k">for</span> <span class="n">fxn</span> <span class="ow">in</span> <span class="nb">vars</span><span class="p">(</span><span class="n">module</span><span class="p">)</span><span class="o">.</span><span class="n">values</span><span class="p">()</span> <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">fxn</span><span class="p">,</span> <span class="n">TASK_ARGS_ATTR</span><span class="p">)):</span>
+<span class="linenos" data-linenos="159 "></span>                <span class="n">collection</span><span class="o">.</span><span class="n">add_task</span><span class="p">(</span><span class="n">task</span><span class="p">)</span>
+<span class="linenos" data-linenos="160 "></span>
+<span class="linenos" data-linenos="161 "></span>        <span class="k">return</span> <span class="n">collection</span>
+<span class="linenos" data-linenos="162 "></span>
+<span class="linenos" data-linenos="163 "></span>    <span class="k">def</span><span class="w"> </span><span class="nf">add_task</span><span class="p">(</span>
+<span class="linenos" data-linenos="164 "></span>        <span class="bp">self</span><span class="p">,</span>
+<span class="linenos" data-linenos="165 "></span>        <span class="n">task</span><span class="p">:</span> <span class="n">DeferredTask</span><span class="p">,</span>
+<span class="linenos" data-linenos="166 "></span>        <span class="n">name</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="linenos" data-linenos="167 "></span>        <span class="n">aliases</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="linenos" data-linenos="168 "></span>        <span class="n">default</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">bool</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="linenos" data-linenos="169 "></span>    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="linenos" data-linenos="170 "></span><span class="w">        </span><span class="sd">"""Extend for deferred tasks."""</span>
+<span class="linenos" data-linenos="171 "></span>        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">add_task</span><span class="p">(</span><span class="n">task</span><span class="o">=</span><span class="n">_build_task</span><span class="p">(</span><span class="n">task</span><span class="p">),</span> <span class="n">name</span><span class="o">=</span><span class="n">name</span><span class="p">,</span> <span class="n">aliases</span><span class="o">=</span><span class="n">aliases</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="n">default</span><span class="p">)</span>
 </code></pre></div>
               </details>
 
@@ -2515,15 +2515,15 @@
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>calcipy/collection.py</code></summary>
-              <div class="highlight"><pre><span></span><code><span class="linenos" data-linenos="162 "></span><span class="k">def</span><span class="w"> </span><span class="nf">add_task</span><span class="p">(</span>
-<span class="linenos" data-linenos="163 "></span>    <span class="bp">self</span><span class="p">,</span>
-<span class="linenos" data-linenos="164 "></span>    <span class="n">task</span><span class="p">:</span> <span class="n">DeferredTask</span><span class="p">,</span>
-<span class="linenos" data-linenos="165 "></span>    <span class="n">name</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-<span class="linenos" data-linenos="166 "></span>    <span class="n">aliases</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-<span class="linenos" data-linenos="167 "></span>    <span class="n">default</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">bool</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-<span class="linenos" data-linenos="168 "></span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="linenos" data-linenos="169 "></span><span class="w">    </span><span class="sd">"""Extend for deferred tasks."""</span>
-<span class="linenos" data-linenos="170 "></span>    <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">add_task</span><span class="p">(</span><span class="n">task</span><span class="o">=</span><span class="n">_build_task</span><span class="p">(</span><span class="n">task</span><span class="p">),</span> <span class="n">name</span><span class="o">=</span><span class="n">name</span><span class="p">,</span> <span class="n">aliases</span><span class="o">=</span><span class="n">aliases</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="n">default</span><span class="p">)</span>
+              <div class="highlight"><pre><span></span><code><span class="linenos" data-linenos="163 "></span><span class="k">def</span><span class="w"> </span><span class="nf">add_task</span><span class="p">(</span>
+<span class="linenos" data-linenos="164 "></span>    <span class="bp">self</span><span class="p">,</span>
+<span class="linenos" data-linenos="165 "></span>    <span class="n">task</span><span class="p">:</span> <span class="n">DeferredTask</span><span class="p">,</span>
+<span class="linenos" data-linenos="166 "></span>    <span class="n">name</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="linenos" data-linenos="167 "></span>    <span class="n">aliases</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="linenos" data-linenos="168 "></span>    <span class="n">default</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">bool</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="linenos" data-linenos="169 "></span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="linenos" data-linenos="170 "></span><span class="w">    </span><span class="sd">"""Extend for deferred tasks."""</span>
+<span class="linenos" data-linenos="171 "></span>    <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">add_task</span><span class="p">(</span><span class="n">task</span><span class="o">=</span><span class="n">_build_task</span><span class="p">(</span><span class="n">task</span><span class="p">),</span> <span class="n">name</span><span class="o">=</span><span class="n">name</span><span class="p">,</span> <span class="n">aliases</span><span class="o">=</span><span class="n">aliases</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="n">default</span><span class="p">)</span>
 </code></pre></div>
             </details>
     </div>
@@ -2576,36 +2576,36 @@
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>calcipy/collection.py</code></summary>
-              <div class="highlight"><pre><span></span><code><span class="linenos" data-linenos="131 "></span><span class="nd">@classmethod</span>
-<span class="linenos" data-linenos="132 "></span><span class="k">def</span><span class="w"> </span><span class="nf">from_module</span><span class="p">(</span>
-<span class="linenos" data-linenos="133 "></span>    <span class="bp">cls</span><span class="p">,</span>
-<span class="linenos" data-linenos="134 "></span>    <span class="n">module</span><span class="p">:</span> <span class="n">ModuleType</span><span class="p">,</span>
-<span class="linenos" data-linenos="135 "></span>    <span class="n">name</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-<span class="linenos" data-linenos="136 "></span>    <span class="n">config</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-<span class="linenos" data-linenos="137 "></span>    <span class="n">loaded_from</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-<span class="linenos" data-linenos="138 "></span>    <span class="n">auto_dash_names</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">bool</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-<span class="linenos" data-linenos="139 "></span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">InvokeCollection</span><span class="p">:</span>
-<span class="linenos" data-linenos="140 "></span><span class="w">    </span><span class="sd">"""Extend search for a namespace, Task, or deferred task.</span>
-<span class="linenos" data-linenos="141 "></span>
-<span class="linenos" data-linenos="142 "></span><span class="sd">    Returns:</span>
-<span class="linenos" data-linenos="143 "></span><span class="sd">        Collection populated with tasks from the module.</span>
-<span class="linenos" data-linenos="144 "></span>
-<span class="linenos" data-linenos="145 "></span><span class="sd">    """</span>
-<span class="linenos" data-linenos="146 "></span>    <span class="n">collection</span> <span class="o">=</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">from_module</span><span class="p">(</span>
-<span class="linenos" data-linenos="147 "></span>        <span class="n">module</span><span class="o">=</span><span class="n">module</span><span class="p">,</span>
-<span class="linenos" data-linenos="148 "></span>        <span class="n">name</span><span class="o">=</span><span class="n">name</span><span class="p">,</span>
-<span class="linenos" data-linenos="149 "></span>        <span class="n">config</span><span class="o">=</span><span class="n">config</span><span class="p">,</span>
-<span class="linenos" data-linenos="150 "></span>        <span class="n">loaded_from</span><span class="o">=</span><span class="n">loaded_from</span><span class="p">,</span>
-<span class="linenos" data-linenos="151 "></span>        <span class="n">auto_dash_names</span><span class="o">=</span><span class="n">auto_dash_names</span><span class="p">,</span>
-<span class="linenos" data-linenos="152 "></span>    <span class="p">)</span>
-<span class="linenos" data-linenos="153 "></span>
-<span class="linenos" data-linenos="154 "></span>    <span class="c1"># If tasks were not loaded from a namespace or otherwise found</span>
-<span class="linenos" data-linenos="155 "></span>    <span class="k">if</span> <span class="ow">not</span> <span class="n">collection</span><span class="o">.</span><span class="n">task_names</span><span class="p">:</span>
-<span class="linenos" data-linenos="156 "></span>        <span class="c1"># Look for any decorated, but deferred "Tasks"</span>
-<span class="linenos" data-linenos="157 "></span>        <span class="k">for</span> <span class="n">task</span> <span class="ow">in</span> <span class="p">(</span><span class="n">fxn</span> <span class="k">for</span> <span class="n">fxn</span> <span class="ow">in</span> <span class="nb">vars</span><span class="p">(</span><span class="n">module</span><span class="p">)</span><span class="o">.</span><span class="n">values</span><span class="p">()</span> <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">fxn</span><span class="p">,</span> <span class="n">TASK_ARGS_ATTR</span><span class="p">)):</span>
-<span class="linenos" data-linenos="158 "></span>            <span class="n">collection</span><span class="o">.</span><span class="n">add_task</span><span class="p">(</span><span class="n">task</span><span class="p">)</span>
-<span class="linenos" data-linenos="159 "></span>
-<span class="linenos" data-linenos="160 "></span>    <span class="k">return</span> <span class="n">collection</span>
+              <div class="highlight"><pre><span></span><code><span class="linenos" data-linenos="132 "></span><span class="nd">@classmethod</span>
+<span class="linenos" data-linenos="133 "></span><span class="k">def</span><span class="w"> </span><span class="nf">from_module</span><span class="p">(</span>
+<span class="linenos" data-linenos="134 "></span>    <span class="bp">cls</span><span class="p">,</span>
+<span class="linenos" data-linenos="135 "></span>    <span class="n">module</span><span class="p">:</span> <span class="n">ModuleType</span><span class="p">,</span>
+<span class="linenos" data-linenos="136 "></span>    <span class="n">name</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="linenos" data-linenos="137 "></span>    <span class="n">config</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="linenos" data-linenos="138 "></span>    <span class="n">loaded_from</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="linenos" data-linenos="139 "></span>    <span class="n">auto_dash_names</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">bool</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="linenos" data-linenos="140 "></span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">InvokeCollection</span><span class="p">:</span>
+<span class="linenos" data-linenos="141 "></span><span class="w">    </span><span class="sd">"""Extend search for a namespace, Task, or deferred task.</span>
+<span class="linenos" data-linenos="142 "></span>
+<span class="linenos" data-linenos="143 "></span><span class="sd">    Returns:</span>
+<span class="linenos" data-linenos="144 "></span><span class="sd">        Collection populated with tasks from the module.</span>
+<span class="linenos" data-linenos="145 "></span>
+<span class="linenos" data-linenos="146 "></span><span class="sd">    """</span>
+<span class="linenos" data-linenos="147 "></span>    <span class="n">collection</span> <span class="o">=</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">from_module</span><span class="p">(</span>
+<span class="linenos" data-linenos="148 "></span>        <span class="n">module</span><span class="o">=</span><span class="n">module</span><span class="p">,</span>
+<span class="linenos" data-linenos="149 "></span>        <span class="n">name</span><span class="o">=</span><span class="n">name</span><span class="p">,</span>
+<span class="linenos" data-linenos="150 "></span>        <span class="n">config</span><span class="o">=</span><span class="n">config</span><span class="p">,</span>
+<span class="linenos" data-linenos="151 "></span>        <span class="n">loaded_from</span><span class="o">=</span><span class="n">loaded_from</span><span class="p">,</span>
+<span class="linenos" data-linenos="152 "></span>        <span class="n">auto_dash_names</span><span class="o">=</span><span class="n">auto_dash_names</span><span class="p">,</span>
+<span class="linenos" data-linenos="153 "></span>    <span class="p">)</span>
+<span class="linenos" data-linenos="154 "></span>
+<span class="linenos" data-linenos="155 "></span>    <span class="c1"># If tasks were not loaded from a namespace or otherwise found</span>
+<span class="linenos" data-linenos="156 "></span>    <span class="k">if</span> <span class="ow">not</span> <span class="n">collection</span><span class="o">.</span><span class="n">task_names</span><span class="p">:</span>
+<span class="linenos" data-linenos="157 "></span>        <span class="c1"># Look for any decorated, but deferred "Tasks"</span>
+<span class="linenos" data-linenos="158 "></span>        <span class="k">for</span> <span class="n">task</span> <span class="ow">in</span> <span class="p">(</span><span class="n">fxn</span> <span class="k">for</span> <span class="n">fxn</span> <span class="ow">in</span> <span class="nb">vars</span><span class="p">(</span><span class="n">module</span><span class="p">)</span><span class="o">.</span><span class="n">values</span><span class="p">()</span> <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">fxn</span><span class="p">,</span> <span class="n">TASK_ARGS_ATTR</span><span class="p">)):</span>
+<span class="linenos" data-linenos="159 "></span>            <span class="n">collection</span><span class="o">.</span><span class="n">add_task</span><span class="p">(</span><span class="n">task</span><span class="p">)</span>
+<span class="linenos" data-linenos="160 "></span>
+<span class="linenos" data-linenos="161 "></span>    <span class="k">return</span> <span class="n">collection</span>
 </code></pre></div>
             </details>
     </div>
@@ -2923,7 +2923,7 @@
       <script src="../../../assets/javascripts/bundle.ef37db6d.min.js"></script>
       
       
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/tablesort/5.6.0/tablesort.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/tablesort/5.7.1/tablesort.min.js"></script>
       
         <script src="../../../_javascript/tables.js"></script>
       

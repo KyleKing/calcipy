@@ -2173,12 +2173,12 @@
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>calcipy/tasks/doc.py</code></summary>
-              <div class="highlight"><pre><span></span><code><span class="linenos" data-linenos="38 "></span><span class="nd">@task</span><span class="p">()</span>
-<span class="linenos" data-linenos="39 "></span><span class="k">def</span><span class="w"> </span><span class="nf">build</span><span class="p">(</span><span class="n">ctx</span><span class="p">:</span> <span class="n">Context</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="linenos" data-linenos="40 "></span><span class="w">    </span><span class="sd">"""Build documentation with Zensical."""</span>
-<span class="linenos" data-linenos="41 "></span>    <span class="n">write_template_formatted_sections</span><span class="p">()</span>
-<span class="linenos" data-linenos="42 "></span>    <span class="n">_gen_reference</span><span class="p">(</span><span class="n">ctx</span><span class="p">)</span>
-<span class="linenos" data-linenos="43 "></span>    <span class="n">run</span><span class="p">(</span><span class="n">ctx</span><span class="p">,</span> <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">python_m</span><span class="p">()</span><span class="si">}</span><span class="s1"> zensical build'</span><span class="p">)</span>
+              <div class="highlight"><pre><span></span><code><span class="linenos" data-linenos="42 "></span><span class="nd">@task</span><span class="p">()</span>
+<span class="linenos" data-linenos="43 "></span><span class="k">def</span><span class="w"> </span><span class="nf">build</span><span class="p">(</span><span class="n">ctx</span><span class="p">:</span> <span class="n">Context</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="linenos" data-linenos="44 "></span><span class="w">    </span><span class="sd">"""Build documentation with Zensical."""</span>
+<span class="linenos" data-linenos="45 "></span>    <span class="n">write_template_formatted_sections</span><span class="p">()</span>
+<span class="linenos" data-linenos="46 "></span>    <span class="n">_gen_reference</span><span class="p">(</span><span class="n">ctx</span><span class="p">)</span>
+<span class="linenos" data-linenos="47 "></span>    <span class="n">run</span><span class="p">(</span><span class="n">ctx</span><span class="p">,</span> <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">python_m</span><span class="p">()</span><span class="si">}</span><span class="s1"> zensical build'</span><span class="p">)</span>
 </code></pre></div>
             </details>
     </div>
@@ -2203,17 +2203,17 @@
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>calcipy/tasks/doc.py</code></summary>
-              <div class="highlight"><pre><span></span><code><span class="linenos" data-linenos="73 "></span><span class="nd">@task</span><span class="p">()</span>
-<span class="linenos" data-linenos="74 "></span><span class="k">def</span><span class="w"> </span><span class="nf">deploy</span><span class="p">(</span><span class="n">ctx</span><span class="p">:</span> <span class="n">Context</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="linenos" data-linenos="75 "></span><span class="w">    </span><span class="sd">"""Deploy docs to the Github `gh-pages` branch."""</span>
-<span class="linenos" data-linenos="76 "></span>    <span class="k">if</span> <span class="n">_is_mkdocs_local</span><span class="p">():</span>  <span class="c1"># pragma: no cover</span>
-<span class="linenos" data-linenos="77 "></span>        <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span><span class="s1">'Not yet configured to deploy documentation without "use_directory_urls"'</span><span class="p">)</span>
-<span class="linenos" data-linenos="78 "></span>
-<span class="linenos" data-linenos="79 "></span>    <span class="k">with</span> <span class="n">suppress</span><span class="p">(</span><span class="n">UnexpectedExit</span><span class="p">):</span>
-<span class="linenos" data-linenos="80 "></span>        <span class="n">run</span><span class="p">(</span><span class="n">ctx</span><span class="p">,</span> <span class="s1">'prek uninstall'</span><span class="p">)</span>  <span class="c1"># To prevent prek failures when the deploy pushes</span>
-<span class="linenos" data-linenos="81 "></span>    <span class="n">run</span><span class="p">(</span><span class="n">ctx</span><span class="p">,</span> <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">python_m</span><span class="p">()</span><span class="si">}</span><span class="s1"> ghp_import --no-jekyll --push --force --message "Deployed docs" </span><span class="si">{</span><span class="n">get_out_dir</span><span class="p">()</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
-<span class="linenos" data-linenos="82 "></span>    <span class="k">with</span> <span class="n">suppress</span><span class="p">(</span><span class="n">UnexpectedExit</span><span class="p">):</span>
-<span class="linenos" data-linenos="83 "></span>        <span class="n">run</span><span class="p">(</span><span class="n">ctx</span><span class="p">,</span> <span class="s1">'prek install'</span><span class="p">)</span>  <span class="c1"># Restore prek</span>
+              <div class="highlight"><pre><span></span><code><span class="linenos" data-linenos="77 "></span><span class="nd">@task</span><span class="p">()</span>
+<span class="linenos" data-linenos="78 "></span><span class="k">def</span><span class="w"> </span><span class="nf">deploy</span><span class="p">(</span><span class="n">ctx</span><span class="p">:</span> <span class="n">Context</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="linenos" data-linenos="79 "></span><span class="w">    </span><span class="sd">"""Deploy docs to the Github `gh-pages` branch."""</span>
+<span class="linenos" data-linenos="80 "></span>    <span class="k">if</span> <span class="n">_is_mkdocs_local</span><span class="p">():</span>  <span class="c1"># pragma: no cover</span>
+<span class="linenos" data-linenos="81 "></span>        <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span><span class="s1">'Not yet configured to deploy documentation without "use_directory_urls"'</span><span class="p">)</span>
+<span class="linenos" data-linenos="82 "></span>
+<span class="linenos" data-linenos="83 "></span>    <span class="k">with</span> <span class="n">suppress</span><span class="p">(</span><span class="n">UnexpectedExit</span><span class="p">):</span>
+<span class="linenos" data-linenos="84 "></span>        <span class="n">run</span><span class="p">(</span><span class="n">ctx</span><span class="p">,</span> <span class="s1">'prek uninstall'</span><span class="p">)</span>  <span class="c1"># To prevent prek failures when the deploy pushes</span>
+<span class="linenos" data-linenos="85 "></span>    <span class="n">run</span><span class="p">(</span><span class="n">ctx</span><span class="p">,</span> <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">python_m</span><span class="p">()</span><span class="si">}</span><span class="s1"> ghp_import --no-jekyll --push --force --message "Deployed docs" </span><span class="si">{</span><span class="n">get_out_dir</span><span class="p">()</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+<span class="linenos" data-linenos="86 "></span>    <span class="k">with</span> <span class="n">suppress</span><span class="p">(</span><span class="n">UnexpectedExit</span><span class="p">):</span>
+<span class="linenos" data-linenos="87 "></span>        <span class="n">run</span><span class="p">(</span><span class="n">ctx</span><span class="p">,</span> <span class="s1">'prek install'</span><span class="p">)</span>  <span class="c1"># Restore prek</span>
 </code></pre></div>
             </details>
     </div>
@@ -2238,10 +2238,10 @@
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>calcipy/tasks/doc.py</code></summary>
-              <div class="highlight"><pre><span></span><code><span class="linenos" data-linenos="22 "></span><span class="k">def</span><span class="w"> </span><span class="nf">get_out_dir</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span>
-<span class="linenos" data-linenos="23 "></span><span class="w">    </span><span class="sd">"""Returns the mkdocs-specified site directory."""</span>
-<span class="linenos" data-linenos="24 "></span>    <span class="n">mkdocs_config</span> <span class="o">=</span> <span class="n">read_yaml_file</span><span class="p">(</span><span class="n">get_project_path</span><span class="p">()</span> <span class="o">/</span> <span class="n">MKDOCS_CONFIG</span><span class="p">)</span>
-<span class="linenos" data-linenos="25 "></span>    <span class="k">return</span> <span class="n">Path</span><span class="p">(</span><span class="n">mkdocs_config</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'site_dir'</span><span class="p">,</span> <span class="s1">'releases/site'</span><span class="p">))</span>
+              <div class="highlight"><pre><span></span><code><span class="linenos" data-linenos="26 "></span><span class="k">def</span><span class="w"> </span><span class="nf">get_out_dir</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span>
+<span class="linenos" data-linenos="27 "></span><span class="w">    </span><span class="sd">"""Returns the mkdocs-specified site directory."""</span>
+<span class="linenos" data-linenos="28 "></span>    <span class="n">mkdocs_config</span> <span class="o">=</span> <span class="n">_read_mkdocs_config</span><span class="p">()</span>
+<span class="linenos" data-linenos="29 "></span>    <span class="k">return</span> <span class="n">Path</span><span class="p">(</span><span class="n">mkdocs_config</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'site_dir'</span><span class="p">,</span> <span class="s1">'releases/site'</span><span class="p">))</span>
 </code></pre></div>
             </details>
     </div>
@@ -2266,16 +2266,16 @@
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>calcipy/tasks/doc.py</code></summary>
-              <div class="highlight"><pre><span></span><code><span class="linenos" data-linenos="61 "></span><span class="nd">@task</span><span class="p">()</span>
-<span class="linenos" data-linenos="62 "></span><span class="k">def</span><span class="w"> </span><span class="nf">watch</span><span class="p">(</span><span class="n">ctx</span><span class="p">:</span> <span class="n">Context</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="linenos" data-linenos="63 "></span><span class="w">    </span><span class="sd">"""Serve local documentation for local editing."""</span>
-<span class="linenos" data-linenos="64 "></span>    <span class="k">if</span> <span class="n">_is_mkdocs_local</span><span class="p">():</span>  <span class="c1"># pragma: no cover</span>
-<span class="linenos" data-linenos="65 "></span>        <span class="n">path_doc_index</span> <span class="o">=</span> <span class="n">get_out_dir</span><span class="p">()</span> <span class="o">/</span> <span class="s1">'index.html'</span>
-<span class="linenos" data-linenos="66 "></span>        <span class="n">open_in_browser</span><span class="p">(</span><span class="n">path_doc_index</span><span class="p">)</span>
-<span class="linenos" data-linenos="67 "></span>    <span class="k">else</span><span class="p">:</span>  <span class="c1"># pragma: no cover</span>
-<span class="linenos" data-linenos="68 "></span>        <span class="n">webbrowser</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s1">'http://localhost:8000'</span><span class="p">)</span>
-<span class="linenos" data-linenos="69 "></span>        <span class="n">_gen_reference</span><span class="p">(</span><span class="n">ctx</span><span class="p">)</span>
-<span class="linenos" data-linenos="70 "></span>        <span class="n">run</span><span class="p">(</span><span class="n">ctx</span><span class="p">,</span> <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">python_m</span><span class="p">()</span><span class="si">}</span><span class="s1"> zensical serve'</span><span class="p">)</span>
+              <div class="highlight"><pre><span></span><code><span class="linenos" data-linenos="65 "></span><span class="nd">@task</span><span class="p">()</span>
+<span class="linenos" data-linenos="66 "></span><span class="k">def</span><span class="w"> </span><span class="nf">watch</span><span class="p">(</span><span class="n">ctx</span><span class="p">:</span> <span class="n">Context</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="linenos" data-linenos="67 "></span><span class="w">    </span><span class="sd">"""Serve local documentation for local editing."""</span>
+<span class="linenos" data-linenos="68 "></span>    <span class="k">if</span> <span class="n">_is_mkdocs_local</span><span class="p">():</span>  <span class="c1"># pragma: no cover</span>
+<span class="linenos" data-linenos="69 "></span>        <span class="n">path_doc_index</span> <span class="o">=</span> <span class="n">get_out_dir</span><span class="p">()</span> <span class="o">/</span> <span class="s1">'index.html'</span>
+<span class="linenos" data-linenos="70 "></span>        <span class="n">open_in_browser</span><span class="p">(</span><span class="n">path_doc_index</span><span class="p">)</span>
+<span class="linenos" data-linenos="71 "></span>    <span class="k">else</span><span class="p">:</span>  <span class="c1"># pragma: no cover</span>
+<span class="linenos" data-linenos="72 "></span>        <span class="n">webbrowser</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s1">'http://localhost:8000'</span><span class="p">)</span>
+<span class="linenos" data-linenos="73 "></span>        <span class="n">_gen_reference</span><span class="p">(</span><span class="n">ctx</span><span class="p">)</span>
+<span class="linenos" data-linenos="74 "></span>        <span class="n">run</span><span class="p">(</span><span class="n">ctx</span><span class="p">,</span> <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">python_m</span><span class="p">()</span><span class="si">}</span><span class="s1"> zensical serve'</span><span class="p">)</span>
 </code></pre></div>
             </details>
     </div>
@@ -2350,7 +2350,7 @@
       <script src="../../../../assets/javascripts/bundle.ef37db6d.min.js"></script>
       
       
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/tablesort/5.6.0/tablesort.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/tablesort/5.7.1/tablesort.min.js"></script>
       
         <script src="../../../../_javascript/tables.js"></script>
       

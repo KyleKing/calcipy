@@ -2252,16 +2252,17 @@
 <span class="linenos" data-linenos="111 "></span>    <span class="n">cov_dir</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="linenos" data-linenos="112 "></span>    <span class="nb">print</span><span class="p">()</span>  <span class="c1"># noqa: T201</span>
 <span class="linenos" data-linenos="113 "></span>
-<span class="linenos" data-linenos="114 "></span>    <span class="n">fail_under</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">' --fail-under=</span><span class="si">{</span><span class="n">min_cover</span><span class="si">}</span><span class="s1">'</span> <span class="k">if</span> <span class="n">min_cover</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="s1">''</span>
-<span class="linenos" data-linenos="115 "></span>    <span class="k">for</span> <span class="n">cli_args</span> <span class="ow">in</span> <span class="p">(</span>
-<span class="linenos" data-linenos="116 "></span>        <span class="sa">f</span><span class="s1">'report --show-missing</span><span class="si">{</span><span class="n">fail_under</span><span class="si">}</span><span class="s1">'</span><span class="p">,</span>  <span class="c1"># Write to STDOUT</span>
-<span class="linenos" data-linenos="117 "></span>        <span class="sa">f</span><span class="s1">'html --directory=</span><span class="si">{</span><span class="n">cov_dir</span><span class="si">}</span><span class="s1">'</span><span class="p">,</span>  <span class="c1"># Write to HTML</span>
-<span class="linenos" data-linenos="118 "></span>        <span class="s1">'json'</span><span class="p">,</span>  <span class="c1"># Create coverage.json file for "_handle_coverage"</span>
-<span class="linenos" data-linenos="119 "></span>    <span class="p">):</span>
-<span class="linenos" data-linenos="120 "></span>        <span class="n">run</span><span class="p">(</span><span class="n">ctx</span><span class="p">,</span> <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">python_m</span><span class="p">()</span><span class="si">}</span><span class="s1"> coverage </span><span class="si">{</span><span class="n">cli_args</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
-<span class="linenos" data-linenos="121 "></span>
-<span class="linenos" data-linenos="122 "></span>    <span class="k">if</span> <span class="n">view</span><span class="p">:</span>  <span class="c1"># pragma: no cover</span>
-<span class="linenos" data-linenos="123 "></span>        <span class="n">open_in_browser</span><span class="p">(</span><span class="n">cov_dir</span> <span class="o">/</span> <span class="s1">'index.html'</span><span class="p">)</span>
+<span class="linenos" data-linenos="114 "></span>    <span class="n">fail_under_value</span> <span class="o">=</span> <span class="n">min_cover</span> <span class="ow">or</span> <span class="nb">int</span><span class="p">(</span><span class="n">from_ctx</span><span class="p">(</span><span class="n">ctx</span><span class="p">,</span> <span class="s1">'test'</span><span class="p">,</span> <span class="s1">'min_cover'</span><span class="p">))</span>
+<span class="linenos" data-linenos="115 "></span>    <span class="n">fail_under</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">' --fail-under=</span><span class="si">{</span><span class="n">fail_under_value</span><span class="si">}</span><span class="s1">'</span> <span class="k">if</span> <span class="n">fail_under_value</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="s1">''</span>
+<span class="linenos" data-linenos="116 "></span>    <span class="k">for</span> <span class="n">cli_args</span> <span class="ow">in</span> <span class="p">(</span>
+<span class="linenos" data-linenos="117 "></span>        <span class="sa">f</span><span class="s1">'report --show-missing</span><span class="si">{</span><span class="n">fail_under</span><span class="si">}</span><span class="s1">'</span><span class="p">,</span>  <span class="c1"># Write to STDOUT</span>
+<span class="linenos" data-linenos="118 "></span>        <span class="sa">f</span><span class="s1">'html --directory=</span><span class="si">{</span><span class="n">cov_dir</span><span class="si">}</span><span class="s1">'</span><span class="p">,</span>  <span class="c1"># Write to HTML</span>
+<span class="linenos" data-linenos="119 "></span>        <span class="s1">'json'</span><span class="p">,</span>  <span class="c1"># Create coverage.json file for "_handle_coverage"</span>
+<span class="linenos" data-linenos="120 "></span>    <span class="p">):</span>
+<span class="linenos" data-linenos="121 "></span>        <span class="n">run</span><span class="p">(</span><span class="n">ctx</span><span class="p">,</span> <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">python_m</span><span class="p">()</span><span class="si">}</span><span class="s1"> coverage </span><span class="si">{</span><span class="n">cli_args</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+<span class="linenos" data-linenos="122 "></span>
+<span class="linenos" data-linenos="123 "></span>    <span class="k">if</span> <span class="n">view</span><span class="p">:</span>  <span class="c1"># pragma: no cover</span>
+<span class="linenos" data-linenos="124 "></span>        <span class="n">open_in_browser</span><span class="p">(</span><span class="n">cov_dir</span> <span class="o">/</span> <span class="s1">'index.html'</span><span class="p">)</span>
 </code></pre></div>
             </details>
     </div>
@@ -2418,7 +2419,7 @@
       <script src="../../../../assets/javascripts/bundle.ef37db6d.min.js"></script>
       
       
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/tablesort/5.6.0/tablesort.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/tablesort/5.7.1/tablesort.min.js"></script>
       
         <script src="../../../../_javascript/tables.js"></script>
       

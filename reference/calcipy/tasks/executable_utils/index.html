@@ -1784,6 +1784,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#calcipy.tasks.executable_utils.resolve_executable" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        resolve_executable
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#calcipy.tasks.executable_utils.resolve_python" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2089,6 +2100,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#calcipy.tasks.executable_utils.resolve_executable" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        resolve_executable
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#calcipy.tasks.executable_utils.resolve_python" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2197,21 +2219,21 @@
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>calcipy/tasks/executable_utils.py</code></summary>
-              <div class="highlight"><pre><span></span><code><span class="linenos" data-linenos="53 "></span><span class="k">def</span><span class="w"> </span><span class="nf">check_installed</span><span class="p">(</span><span class="n">ctx</span><span class="p">:</span> <span class="n">Context</span><span class="p">,</span> <span class="n">executable</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">message</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="linenos" data-linenos="54 "></span><span class="w">    </span><span class="sd">"""If the required executable isn't present, raise a clear user error.</span>
-<span class="linenos" data-linenos="55 "></span>
-<span class="linenos" data-linenos="56 "></span><span class="sd">    Raises:</span>
-<span class="linenos" data-linenos="57 "></span><span class="sd">        RuntimeError: if not missing</span>
-<span class="linenos" data-linenos="58 "></span>
-<span class="linenos" data-linenos="59 "></span><span class="sd">    """</span>
-<span class="linenos" data-linenos="60 "></span>    <span class="k">if</span> <span class="n">executable</span> <span class="ow">in</span> <span class="n">_EXECUTABLE_CACHE</span><span class="p">:</span>
-<span class="linenos" data-linenos="61 "></span>        <span class="n">res</span> <span class="o">=</span> <span class="n">_EXECUTABLE_CACHE</span><span class="p">[</span><span class="n">executable</span><span class="p">]</span>
-<span class="linenos" data-linenos="62 "></span>    <span class="k">else</span><span class="p">:</span>
-<span class="linenos" data-linenos="63 "></span>        <span class="n">res</span> <span class="o">=</span> <span class="n">run</span><span class="p">(</span><span class="n">ctx</span><span class="p">,</span> <span class="sa">f</span><span class="s1">'which </span><span class="si">{</span><span class="n">executable</span><span class="si">}</span><span class="s1">'</span><span class="p">,</span> <span class="n">warn</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">hide</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<span class="linenos" data-linenos="64 "></span>        <span class="n">_EXECUTABLE_CACHE</span><span class="p">[</span><span class="n">executable</span><span class="p">]</span> <span class="o">=</span> <span class="n">res</span>
-<span class="linenos" data-linenos="65 "></span>
-<span class="linenos" data-linenos="66 "></span>    <span class="k">if</span> <span class="ow">not</span> <span class="n">res</span> <span class="ow">or</span> <span class="n">res</span><span class="o">.</span><span class="n">exited</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
-<span class="linenos" data-linenos="67 "></span>        <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="n">message</span><span class="p">)</span>
+              <div class="highlight"><pre><span></span><code><span class="linenos" data-linenos="54 "></span><span class="k">def</span><span class="w"> </span><span class="nf">check_installed</span><span class="p">(</span><span class="n">ctx</span><span class="p">:</span> <span class="n">Context</span><span class="p">,</span> <span class="n">executable</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">message</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="linenos" data-linenos="55 "></span><span class="w">    </span><span class="sd">"""If the required executable isn't present, raise a clear user error.</span>
+<span class="linenos" data-linenos="56 "></span>
+<span class="linenos" data-linenos="57 "></span><span class="sd">    Raises:</span>
+<span class="linenos" data-linenos="58 "></span><span class="sd">        RuntimeError: if not missing</span>
+<span class="linenos" data-linenos="59 "></span>
+<span class="linenos" data-linenos="60 "></span><span class="sd">    """</span>
+<span class="linenos" data-linenos="61 "></span>    <span class="k">if</span> <span class="n">executable</span> <span class="ow">in</span> <span class="n">_EXECUTABLE_CACHE</span><span class="p">:</span>
+<span class="linenos" data-linenos="62 "></span>        <span class="n">res</span> <span class="o">=</span> <span class="n">_EXECUTABLE_CACHE</span><span class="p">[</span><span class="n">executable</span><span class="p">]</span>
+<span class="linenos" data-linenos="63 "></span>    <span class="k">else</span><span class="p">:</span>
+<span class="linenos" data-linenos="64 "></span>        <span class="n">res</span> <span class="o">=</span> <span class="n">run</span><span class="p">(</span><span class="n">ctx</span><span class="p">,</span> <span class="sa">f</span><span class="s1">'which </span><span class="si">{</span><span class="n">executable</span><span class="si">}</span><span class="s1">'</span><span class="p">,</span> <span class="n">warn</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">hide</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="linenos" data-linenos="65 "></span>        <span class="n">_EXECUTABLE_CACHE</span><span class="p">[</span><span class="n">executable</span><span class="p">]</span> <span class="o">=</span> <span class="n">res</span>
+<span class="linenos" data-linenos="66 "></span>
+<span class="linenos" data-linenos="67 "></span>    <span class="k">if</span> <span class="ow">not</span> <span class="n">res</span> <span class="ow">or</span> <span class="n">res</span><span class="o">.</span><span class="n">exited</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+<span class="linenos" data-linenos="68 "></span>        <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="n">message</span><span class="p">)</span>
 </code></pre></div>
             </details>
     </div>
@@ -2276,6 +2298,69 @@
 <span class="linenos" data-linenos="31 "></span><span class="k">def</span><span class="w"> </span><span class="nf">python_m</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
 <span class="linenos" data-linenos="32 "></span><span class="w">    </span><span class="sd">"""Return the active python path and `-m` flag."""</span>
 <span class="linenos" data-linenos="33 "></span>    <span class="k">return</span> <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">resolve_python</span><span class="p">()</span><span class="si">}</span><span class="s1"> -m'</span>
+</code></pre></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="calcipy.tasks.executable_utils.resolve_executable" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">resolve_executable</span>
+
+
+<a href="#calcipy.tasks.executable_utils.resolve_executable" class="headerlink" title="Permanent link">⚓︎</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">resolve_executable</span><span class="p">(</span><span class="n">ctx</span><span class="p">,</span> <span class="n">executable</span><span class="p">,</span> <span class="n">message</span><span class="p">)</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Return the first match for <code>executable</code> in the active Python environment, then mise, then <code>PATH</code>.</p>
+
+
+<table>
+      <thead>
+        <tr>
+          <th><span class="doc-section-title">RAISES</span></th>
+          <th><span>DESCRIPTION</span></th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+              <span class="doc-raises-annotation">
+                  <code><span title="RuntimeError">RuntimeError</span></code>
+              </span>
+            </td>
+            <td class="doc-raises-details">
+              <div class="doc-md-description">
+                <p>if no location provides the executable</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>calcipy/tasks/executable_utils.py</code></summary>
+              <div class="highlight"><pre><span></span><code><span class="linenos" data-linenos="71 "></span><span class="k">def</span><span class="w"> </span><span class="nf">resolve_executable</span><span class="p">(</span><span class="n">ctx</span><span class="p">:</span> <span class="n">Context</span><span class="p">,</span> <span class="n">executable</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">message</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="linenos" data-linenos="72 "></span><span class="w">    </span><span class="sd">"""Return the first match for `executable` in the active Python environment, then mise, then `PATH`.</span>
+<span class="linenos" data-linenos="73 "></span>
+<span class="linenos" data-linenos="74 "></span><span class="sd">    Raises:</span>
+<span class="linenos" data-linenos="75 "></span><span class="sd">        RuntimeError: if no location provides the executable</span>
+<span class="linenos" data-linenos="76 "></span>
+<span class="linenos" data-linenos="77 "></span><span class="sd">    """</span>
+<span class="linenos" data-linenos="78 "></span>    <span class="k">for</span> <span class="n">candidate</span> <span class="ow">in</span> <span class="p">(</span><span class="n">python_dir</span><span class="p">()</span> <span class="o">/</span> <span class="n">executable</span><span class="p">,</span> <span class="n">python_dir</span><span class="p">()</span> <span class="o">/</span> <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">executable</span><span class="si">}</span><span class="s1">.exe'</span><span class="p">):</span>
+<span class="linenos" data-linenos="79 "></span>        <span class="k">if</span> <span class="n">candidate</span><span class="o">.</span><span class="n">is_file</span><span class="p">():</span>
+<span class="linenos" data-linenos="80 "></span>            <span class="k">return</span> <span class="nb">str</span><span class="p">(</span><span class="n">candidate</span><span class="p">)</span>
+<span class="linenos" data-linenos="81 "></span>    <span class="k">for</span> <span class="n">lookup</span> <span class="ow">in</span> <span class="p">(</span><span class="sa">f</span><span class="s1">'mise which </span><span class="si">{</span><span class="n">executable</span><span class="si">}</span><span class="s1">'</span><span class="p">,</span> <span class="sa">f</span><span class="s1">'which </span><span class="si">{</span><span class="n">executable</span><span class="si">}</span><span class="s1">'</span><span class="p">):</span>
+<span class="linenos" data-linenos="82 "></span>        <span class="n">res</span> <span class="o">=</span> <span class="n">run</span><span class="p">(</span><span class="n">ctx</span><span class="p">,</span> <span class="n">lookup</span><span class="p">,</span> <span class="n">warn</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">hide</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="linenos" data-linenos="83 "></span>        <span class="k">if</span> <span class="n">res</span> <span class="ow">and</span> <span class="n">res</span><span class="o">.</span><span class="n">ok</span> <span class="ow">and</span> <span class="n">res</span><span class="o">.</span><span class="n">stdout</span><span class="o">.</span><span class="n">strip</span><span class="p">():</span>
+<span class="linenos" data-linenos="84 "></span>            <span class="k">return</span> <span class="n">res</span><span class="o">.</span><span class="n">stdout</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+<span class="linenos" data-linenos="85 "></span>    <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="n">message</span><span class="p">)</span>
 </code></pre></div>
             </details>
     </div>
@@ -2385,7 +2470,7 @@
       <script src="../../../../assets/javascripts/bundle.ef37db6d.min.js"></script>
       
       
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/tablesort/5.6.0/tablesort.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/tablesort/5.7.1/tablesort.min.js"></script>
       
         <script src="../../../../_javascript/tables.js"></script>
       

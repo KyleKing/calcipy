@@ -2119,7 +2119,7 @@
 <span class="linenos" data-linenos="25 "></span>
 <span class="linenos" data-linenos="26 "></span>    <span class="k">for</span> <span class="n">path_test</span> <span class="ow">in</span> <span class="n">test_path</span><span class="o">.</span><span class="n">rglob</span><span class="p">(</span><span class="s1">'test_*.py'</span><span class="p">):</span>
 <span class="linenos" data-linenos="27 "></span>        <span class="n">LOGGER</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="n">path_test</span><span class="o">.</span><span class="n">as_posix</span><span class="p">())</span>
-<span class="linenos" data-linenos="28 "></span>        <span class="n">parsed_ast</span> <span class="o">=</span> <span class="n">ast</span><span class="o">.</span><span class="n">parse</span><span class="p">(</span><span class="n">path_test</span><span class="o">.</span><span class="n">read_text</span><span class="p">())</span>
+<span class="linenos" data-linenos="28 "></span>        <span class="n">parsed_ast</span> <span class="o">=</span> <span class="n">ast</span><span class="o">.</span><span class="n">parse</span><span class="p">(</span><span class="n">path_test</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s1">'utf-8'</span><span class="p">))</span>
 <span class="linenos" data-linenos="29 "></span>
 <span class="linenos" data-linenos="30 "></span>        <span class="k">for</span> <span class="n">node</span> <span class="ow">in</span> <span class="n">parsed_ast</span><span class="o">.</span><span class="n">body</span><span class="p">:</span>
 <span class="linenos" data-linenos="31 "></span>            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">node</span><span class="p">,</span> <span class="n">ast</span><span class="o">.</span><span class="n">FunctionDef</span><span class="p">):</span>
@@ -2216,7 +2216,7 @@
       <script src="../../../../assets/javascripts/bundle.ef37db6d.min.js"></script>
       
       
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/tablesort/5.6.0/tablesort.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/tablesort/5.7.1/tablesort.min.js"></script>
       
         <script src="../../../../_javascript/tables.js"></script>
       

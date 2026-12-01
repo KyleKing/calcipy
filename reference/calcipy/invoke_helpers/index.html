@@ -2305,21 +2305,20 @@ always relative to path_project.</p>
 <span class="linenos" data-linenos=" 86 "></span>                <span class="n">path_copier</span> <span class="o">=</span> <span class="n">path_copier_at_root</span>
 <span class="linenos" data-linenos=" 87 "></span>            <span class="k">else</span><span class="p">:</span>
 <span class="linenos" data-linenos=" 88 "></span>                <span class="n">LOGGER</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span>
-<span class="linenos" data-linenos=" 89 "></span>                    <span class="s1">'.copier-answers.yml not found; defaulting doc_dir to "docs". '</span>
-<span class="linenos" data-linenos=" 90 "></span>                    <span class="s1">'Pass --doc-sub-dir to override.'</span><span class="p">,</span>
-<span class="linenos" data-linenos=" 91 "></span>                    <span class="n">base_path</span><span class="o">=</span><span class="n">base_path</span><span class="p">,</span>
-<span class="linenos" data-linenos=" 92 "></span>                    <span class="n">repo_root</span><span class="o">=</span><span class="n">repo_root</span><span class="p">,</span>
-<span class="linenos" data-linenos=" 93 "></span>                <span class="p">)</span>
-<span class="linenos" data-linenos=" 94 "></span>        <span class="k">else</span><span class="p">:</span>
-<span class="linenos" data-linenos=" 95 "></span>            <span class="n">LOGGER</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span>
-<span class="linenos" data-linenos=" 96 "></span>                <span class="s1">'.copier-answers.yml not found and no repository root detected; defaulting doc_dir to "docs". '</span>
-<span class="linenos" data-linenos=" 97 "></span>                <span class="s1">'Pass --doc-sub-dir to override.'</span><span class="p">,</span>
-<span class="linenos" data-linenos=" 98 "></span>                <span class="n">base_path</span><span class="o">=</span><span class="n">base_path</span><span class="p">,</span>
-<span class="linenos" data-linenos=" 99 "></span>            <span class="p">)</span>
-<span class="linenos" data-linenos="100 "></span>
-<span class="linenos" data-linenos="101 "></span>    <span class="n">doc_dir</span> <span class="o">=</span> <span class="n">read_yaml_file</span><span class="p">(</span><span class="n">path_copier</span><span class="p">)</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'doc_dir'</span><span class="p">,</span> <span class="s1">'docs'</span><span class="p">)</span>
-<span class="linenos" data-linenos="102 "></span>    <span class="c1"># Always return path relative to base_path, not where copier answers was found</span>
-<span class="linenos" data-linenos="103 "></span>    <span class="k">return</span> <span class="n">base_path</span> <span class="o">/</span> <span class="n">doc_dir</span> <span class="o">/</span> <span class="s1">'docs'</span>
+<span class="linenos" data-linenos=" 89 "></span>                    <span class="s1">'.copier-answers.yml not found; defaulting doc_dir to "docs". Pass --doc-sub-dir to override.'</span><span class="p">,</span>
+<span class="linenos" data-linenos=" 90 "></span>                    <span class="n">base_path</span><span class="o">=</span><span class="n">base_path</span><span class="p">,</span>
+<span class="linenos" data-linenos=" 91 "></span>                    <span class="n">repo_root</span><span class="o">=</span><span class="n">repo_root</span><span class="p">,</span>
+<span class="linenos" data-linenos=" 92 "></span>                <span class="p">)</span>
+<span class="linenos" data-linenos=" 93 "></span>        <span class="k">else</span><span class="p">:</span>
+<span class="linenos" data-linenos=" 94 "></span>            <span class="n">LOGGER</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span>
+<span class="linenos" data-linenos=" 95 "></span>                <span class="s1">'.copier-answers.yml not found and no repository root detected; defaulting doc_dir to "docs". '</span>
+<span class="linenos" data-linenos=" 96 "></span>                <span class="s1">'Pass --doc-sub-dir to override.'</span><span class="p">,</span>
+<span class="linenos" data-linenos=" 97 "></span>                <span class="n">base_path</span><span class="o">=</span><span class="n">base_path</span><span class="p">,</span>
+<span class="linenos" data-linenos=" 98 "></span>            <span class="p">)</span>
+<span class="linenos" data-linenos=" 99 "></span>
+<span class="linenos" data-linenos="100 "></span>    <span class="n">doc_dir</span> <span class="o">=</span> <span class="n">read_yaml_file</span><span class="p">(</span><span class="n">path_copier</span><span class="p">)</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'doc_dir'</span><span class="p">,</span> <span class="s1">'docs'</span><span class="p">)</span>
+<span class="linenos" data-linenos="101 "></span>    <span class="c1"># Always return path relative to base_path, not where copier answers was found</span>
+<span class="linenos" data-linenos="102 "></span>    <span class="k">return</span> <span class="n">base_path</span> <span class="o">/</span> <span class="n">doc_dir</span> <span class="o">/</span> <span class="s1">'docs'</span>
 </code></pre></div>
             </details>
     </div>
@@ -2550,7 +2549,7 @@ always relative to path_project.</p>
       <script src="../../../assets/javascripts/bundle.ef37db6d.min.js"></script>
       
       
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/tablesort/5.6.0/tablesort.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/tablesort/5.7.1/tablesort.min.js"></script>
       
         <script src="../../../_javascript/tables.js"></script>
       
