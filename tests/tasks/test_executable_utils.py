@@ -5,13 +5,13 @@ from beartype.typing import cast
 from invoke.context import MockContext
 from invoke.runners import Result
 
-from calcipy.tasks import lint, types
+from calcipy.tasks import lint
 from calcipy.tasks.executable_utils import (
     _EXECUTABLE_CACHE,
     PRE_COMMIT_MESSAGE,
-    PYRIGHT_MESSAGE,
     VALE_MESSAGE,
     check_installed,
+    resolve_executable,
 )
 
 
@@ -20,7 +20,6 @@ from calcipy.tasks.executable_utils import (
     [
         (lint.pre_commit, 'prek', PRE_COMMIT_MESSAGE),
         (lint.prose, 'vale', VALE_MESSAGE),
-        (types.pyright, 'pyright', PYRIGHT_MESSAGE),
     ],
 )
 def test_task_stops_when_executable_missing(task, executable, message):
@@ -52,3 +51,35 @@ def test_check_installed_caches_lookup(ctx, cached, raises, lookups):
             check_installed(ctx, executable='tool', message='missing')
 
     assert ctx.run.call_args_list == [call('which tool', warn=True, hide=True)] * lookups
+
+
+def _lookup_results(*stdouts):
+    return [Result(stdout=out, exited=0 if out else 1) for out in stdouts]
+
+
+@pytest.mark.parametrize(
+    ('venv_has_tool', 'lookups', 'expected', 'calls'),
+    [
+        (True, ['', ''], 'VENV', []),
+        (False, ['/mise/tool\n', '/usr/bin/tool\n'], '/mise/tool', ['mise which tool']),
+        (False, ['', '/usr/bin/tool\n'], '/usr/bin/tool', ['mise which tool', 'which tool']),
+    ],
+    ids=['uv-first', 'mise-second', 'global-last'],
+)
+def test_resolve_executable_order(ctx, tmp_path, monkeypatch, venv_has_tool, lookups, expected, calls):
+    monkeypatch.setattr('calcipy.tasks.executable_utils.python_dir', lambda: tmp_path)
+    if venv_has_tool:
+        (tmp_path / 'tool').touch()
+        expected = str(tmp_path / 'tool')
+    ctx.run.side_effect = _lookup_results(*lookups)
+
+    assert resolve_executable(ctx, 'tool', 'missing') == expected
+    assert [c.args[0] for c in ctx.run.call_args_list] == calls
+
+
+def test_resolve_executable_missing(ctx, tmp_path, monkeypatch):
+    monkeypatch.setattr('calcipy.tasks.executable_utils.python_dir', lambda: tmp_path)
+    ctx.run.side_effect = _lookup_results('', '')
+
+    with pytest.raises(RuntimeError, match=r'^missing$'):
+        resolve_executable(ctx, 'tool', 'missing')
