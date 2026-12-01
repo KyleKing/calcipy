@@ -11,21 +11,6 @@ Reaching a downstream project takes a calcipy release to PyPI, then a
 [calcipy_template](https://github.com/KyleKing/calcipy_template) release, then a
 `copier update` in each child.
 
-## Now
-
-### Make `lint.prose` work in a template child
-
-vale exits with a runtime error when no `.vale.ini` is present, and calcipy packages
-none, so `lint.prose` only runs in repos that hand-wrote the config.
-calcipy's own
-`.vale.ini` is the only reason the task works here.
-Either pass `--config` pointing at a
-packaged default (`StylesPath` wants a cache dir rather than a path inside
-site-packages), or distribute the file from calcipy_template.
-Recorded under
-Consequences in
-[ADR-0008](docs/docs/adr/0008-adopt-vale-ai-tells-for-prose-linting.md).
-
 ## Next
 
 ### Judge `lint.slop-export` before it leaves beta
@@ -91,14 +76,6 @@ Revisit when `required-version` proves to be a bandage on a wound that keeps reo
 or after two ruff minors pass cleanly and the question can be closed.
 
 ## Cleanup
-
-### Fix the code tag summary's signal-to-noise
-
-`docs/docs/CODE_TAG_SUMMARY.md` lists 11 tags and 8 of them are test fixtures from
-`tests/tasks/test_tags.py` (`# TODO: root task`, `# TODO: include`, and friends).
-Two
-real tags are buried in the noise. Exclude `tests/` from the default collection, or
-teach the collector to skip string literals.
 
 ### Refresh the stale docs
 

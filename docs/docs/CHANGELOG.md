@@ -2,6 +2,7 @@
 
 ### Feat
 
+- remove nox and the calcipy[nox] extra in favor of mise test tasks
 - require Python 3.11 and clear Dependabot advisories
 
 ### Fix
