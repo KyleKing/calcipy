@@ -86,8 +86,7 @@ def get_doc_subdir(path_project: Optional[Path] = None) -> Path:
                 path_copier = path_copier_at_root
             else:
                 LOGGER.debug(
-                    '.copier-answers.yml not found; defaulting doc_dir to "docs". '
-                    'Pass --doc-sub-dir to override.',
+                    '.copier-answers.yml not found; defaulting doc_dir to "docs". Pass --doc-sub-dir to override.',
                     base_path=base_path,
                     repo_root=repo_root,
                 )

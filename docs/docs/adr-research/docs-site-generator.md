@@ -48,7 +48,8 @@ pkg, out = sys.argv[1], Path(sys.argv[2])
 loader = griffe.GriffeLoader(docstring_parser=griffe.Parser.google)
 root = loader.load(pkg)
 loader.resolve_aliases(external=True)
-config = {"heading_level": 1, "show_submodules": False, "members_order": "alphabetical", "line_length": 120}
+config = {'heading_level': 1, 'show_submodules': False, 'members_order': 'alphabetical', 'line_length': 120}
+
 
 def walk(mod):
     yield mod
@@ -56,14 +57,15 @@ def walk(mod):
         if not m.is_alias and m.is_module:
             yield from walk(m)
 
+
 for mod in walk(root):
     if not mod.is_public or not any(m.is_public and not m.is_alias and not m.is_module for m in mod.members.values()):
         continue
-    parts = mod.path.split(".")[1:]
-    dest = out.joinpath(*parts, "index.md") if mod.is_package else out.joinpath(*parts).with_suffix(".md")
+    parts = mod.path.split('.')[1:]
+    dest = out.joinpath(*parts, 'index.md') if mod.is_package else out.joinpath(*parts).with_suffix('.md')
     dest.parent.mkdir(parents=True, exist_ok=True)
     md = render_object_docs(mod, config)
-    dest.write_text(re.sub(r"^(#+ `([\w.]+)`)$", r"\1 { #\2 }", md, flags=re.M))
+    dest.write_text(re.sub(r'^(#+ `([\w.]+)`)$', r'\1 { #\2 }', md, flags=re.M))
 ```
 
 ## Decision

@@ -73,7 +73,7 @@ experimental = [
 ]
 lint = [
   # TODO: Track this ceiling as a doneram hold so it fails loudly instead of going stale
-  "ruff >=0.16.10,<0.17.0", # ADR-0009: bounds what the lint-fix hook can pull ahead of a child's pinned ruff
+  "ruff >=0.17.6,<0.18.0", # ADR-0009: bounds what the lint-fix hook can pull ahead of a child's pinned ruff
 ]
 nox = [
   "nox >=2026.10.20",
@@ -225,7 +225,7 @@ known-first-party = ['calcipy']
   'assert', # Use of `assert` detected
   'import-private-name', # Private name import `_<>` from external module
   'missing-return-type-private-function', # Missing return type annotation for private function `test_make_diffable`
-  'missing-return-type-undocumented-public-function', # Missing return type annotation for public function
+  'missing-return-type-public-function', # Missing return type annotation for public function
   'missing-type-function-argument', # Missing type annotation for function argument
   'pytest-fixture-autouse', # Autouse clears the executable cache around every test
   'pytest-missing-fixture-name-underscore', # flake8-pytest-style: fixture does not return
