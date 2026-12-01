@@ -1916,33 +1916,6 @@
   
   
     <li class="md-nav__item">
-      <a href="./reference/calcipy/tasks/nox/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  Nox
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-                
-              
-                
-                  
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="./reference/calcipy/tasks/pack/" class="md-nav__link">
         
   
@@ -2282,19 +2255,41 @@
 
 <h1 id="calcipy">calcipy<a class="headerlink" href="#calcipy" title="Permanent link">⚓︎</a></h1>
 <p><img alt="./calcipy-banner-wide.svg" src="https://raw.githubusercontent.com/KyleKing/calcipy/main/docs/calcipy-banner-wide.svg" /></p>
-<p><code>calcipy</code> is a Python package that implements best practices such as code style (linting, auto-fixes), documentation, CI/CD, and logging. Like the calcium carbonate in hard coral, packages can be built on the <code>calcipy</code> foundation.</p>
-<p><code>calcipy</code> has some configurability, but is tailored for my particular use cases. If you want the same sort of functionality, there are a number of alternatives to consider:</p>
+<p><code>calcipy</code> is a Python package that implements best practices such as code style
+(linting, auto-fixes), documentation, CI/CD, and logging.
+Like the calcium carbonate in hard coral, packages can be built on the <code>calcipy</code>
+foundation.</p>
+<p><code>calcipy</code> has some configurability, but is tailored for my particular use cases.
+If you want the same sort of functionality, there are a number of alternatives to
+consider:</p>
 <ul>
-<li><a href="https://github.com/pyscaffold/pyscaffold">pyscaffold</a> is a much more mature project that aims for the same goals, but with a slightly different approach and tech stack (tox vs. nox, cookiecutter vs. copier, etc.)</li>
-<li><a href="https://github.com/cleder/gpc-init">gpc-init</a> initializes a <code>pre-commit-config</code> with a large variety of hooks, tailored for its author&rsquo;s preferences</li>
-<li><a href="https://github.com/jayclassless/tidypy#features">tidypy</a>, <a href="https://github.com/klen/pylama">pylama</a>, and <a href="https://pypi.org/project/codecheck/">codecheck</a> offer similar functionality of bundling and running static checkers, but makes far fewer assumptions</li>
-<li><a href="https://github.com/FollowTheProcess/pytoil">pytoil</a> is a general CLI tool for developer automation</li>
-<li>And many more such as <a href="https://github.com/pyta-uoft/pyta">pyta</a>, <a href="https://github.com/PyCQA/prospector">prospector</a>, <a href="https://github.com/wemake-services/wemake-python-styleguide">wemake-python-styleguide</a> / <a href="https://github.com/cjolowicz/cookiecutter-hypermodern-python">cjolowicz/cookiecutter-hypermodern-python</a>, <a href="https://github.com/python-formate/formate">formate</a>, <a href="https://github.com/johnthagen/python-blueprint">johnthagen/python-blueprint</a>, <a href="https://github.com/oxsecurity/megalinter">oxsecurity/megalinter</a>, <a href="https://github.com/trialandsuccess/su6">trialandsuccess/su6</a>, <a href="https://github.com/houseabsolute/precious">precious</a>, etc.</li>
+<li><a href="https://github.com/pyscaffold/pyscaffold">pyscaffold</a> is a much more mature project
+    that aims for the same goals, but with a slightly different approach and tech stack (tox
+    vs. mise, cookiecutter vs. copier, etc.)</li>
+<li><a href="https://github.com/cleder/gpc-init">gpc-init</a> initializes a <code>pre-commit-config</code> with a
+    large variety of hooks, tailored for its author&rsquo;s preferences</li>
+<li><a href="https://github.com/jayclassless/tidypy#features">tidypy</a>,
+    <a href="https://github.com/klen/pylama">pylama</a>, and
+    <a href="https://pypi.org/project/codecheck/">codecheck</a> offer similar functionality of bundling
+    and running static checkers, but makes far fewer assumptions</li>
+<li><a href="https://github.com/FollowTheProcess/pytoil">pytoil</a> is a general CLI tool for developer
+    automation</li>
+<li>And many more such as <a href="https://github.com/pyta-uoft/pyta">pyta</a>,
+    <a href="https://github.com/PyCQA/prospector">prospector</a>,
+    <a href="https://github.com/wemake-services/wemake-python-styleguide">wemake-python-styleguide</a>
+    /
+    <a href="https://github.com/cjolowicz/cookiecutter-hypermodern-python">cjolowicz/cookiecutter-hypermodern-python</a>,
+    <a href="https://github.com/python-formate/formate">formate</a>,
+    <a href="https://github.com/johnthagen/python-blueprint">johnthagen/python-blueprint</a>,
+    <a href="https://github.com/oxsecurity/megalinter">oxsecurity/megalinter</a>,
+    <a href="https://github.com/trialandsuccess/su6">trialandsuccess/su6</a>,
+    <a href="https://github.com/houseabsolute/precious">precious</a>, etc.</li>
 </ul>
 <h2 id="installation">Installation<a class="headerlink" href="#installation" title="Permanent link">⚓︎</a></h2>
 <p><code>calcipy</code> can be used in two ways:</p>
 <h3 id="1-as-a-standalone-tool-recommended-for-linting-code-analysis">1. As a Standalone Tool (Recommended for Linting &amp; Code Analysis)<a class="headerlink" href="#1-as-a-standalone-tool-recommended-for-linting-code-analysis" title="Permanent link">⚓︎</a></h3>
-<p>Use <code>calcipy</code> as a standalone tool without adding it as a dependency. This is ideal for:</p>
+<p>Use <code>calcipy</code> as a standalone tool without adding it as a dependency.
+This is ideal for:</p>
 <ul>
 <li><strong>Linting</strong>: Running <code>ruff</code> on any Python codebase</li>
 <li><strong>Code Tag Collection</strong>: Creating TODO/FIXME summaries for any project</li>
@@ -2320,9 +2315,11 @@
 <li>⚠️ Other commands require project context (see below)</li>
 </ul>
 <h3 id="2-as-a-project-dependency-full-development-environment">2. As a Project Dependency (Full Development Environment)<a class="headerlink" href="#2-as-a-project-dependency-full-development-environment" title="Permanent link">⚓︎</a></h3>
-<p>Add <code>calcipy</code> to your project for the complete development workflow including testing, documentation, type-checking, and more.</p>
+<p>Add <code>calcipy</code> to your project for the complete development workflow including testing,
+documentation, type-checking, and more.</p>
 <h4 id="quick-start-with-template">Quick Start with Template<a class="headerlink" href="#quick-start-with-template" title="Permanent link">⚓︎</a></h4>
-<p>Calcipy works best with its companion template project: <a href="https://github.com/KyleKing/calcipy_template/">kyleking/calcipy_template</a></p>
+<p>Calcipy works best with its companion template project:
+<a href="https://github.com/KyleKing/calcipy_template/">kyleking/calcipy_template</a></p>
 <div class="highlight"><pre><span></span><code><span class="linenos" data-linenos="1 "></span><span class="c1"># Create a new project from template</span>
 <span class="linenos" data-linenos="2 "></span>uvx<span class="w"> </span>copier<span class="w"> </span>copy<span class="w"> </span>gh:KyleKing/calcipy_template<span class="w"> </span>new_project
 <span class="linenos" data-linenos="3 "></span><span class="nb">cd</span><span class="w"> </span>new_project
@@ -2347,7 +2344,11 @@
 <li><code>calcipy-pack</code> - Package building and publishing</li>
 <li><code>calcipy</code> - Full task automation</li>
 </ul>
-<p>Note: the CLI output below is compressed for readability, but you can try running each of these commands locally to see the most up-to-date documentation and the full set of options. The &ldquo;Usage&rdquo;, &ldquo;Core options&rdquo;, and &ldquo;Global Task Options&rdquo; are the same for each subsequent command, so they are excluded for brevity.</p>
+<p>Note: the CLI output below is compressed for readability, but you can try running each
+of these commands locally to see the most up-to-date documentation and the full set of
+options.
+The &ldquo;Usage&rdquo;, &ldquo;Core options&rdquo;, and &ldquo;Global Task Options&rdquo; are the same for each subsequent
+command, so they are excluded for brevity.</p>
 <div class="highlight"><pre><span></span><code><span class="linenos" data-linenos=" 1 "></span>&gt; calcipy-lint
 <span class="linenos" data-linenos=" 2 "></span>Usage: calcipy-lint [--core-opts] &lt;subcommand&gt; [--subcommand-opts] ...
 <span class="linenos" data-linenos=" 3 "></span>
@@ -2408,7 +2409,8 @@
 <span class="linenos" data-linenos="58 "></span>  types.pyright   Run pyright using the config in `pyproject.toml`.
 </code></pre></div>
 <h3 id="calcipy-pre-commit">Calcipy Pre-Commit<a class="headerlink" href="#calcipy-pre-commit" title="Permanent link">⚓︎</a></h3>
-<p><code>calcipy</code> can also be used as a <code>pre-commit</code> task by adding the below snippet to your <code>pre-commit</code> file:</p>
+<p><code>calcipy</code> can also be used as a <code>pre-commit</code> task by adding the below snippet to your
+<code>pre-commit</code> file:</p>
 <div class="highlight"><pre><span></span><code><span class="linenos" data-linenos="1 "></span><span class="nt">repos</span><span class="p">:</span>
 <span class="linenos" data-linenos="2 "></span><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">repo</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://github.com/KyleKing/calcipy</span>
 <span class="linenos" data-linenos="3 "></span><span class="w">    </span><span class="nt">rev</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">main</span>
@@ -2472,43 +2474,46 @@
 <span class="linenos" data-linenos="51 "></span>                                  JSONL, the occasional-batch-job companion to
 <span class="linenos" data-linenos="52 "></span>                                  `lint.prose` (beta).
 <span class="linenos" data-linenos="53 "></span>  lint.watch                      Run ruff as check-only.
-<span class="linenos" data-linenos="54 "></span>  nox.noxfile (nox)               Run nox from the local noxfile.
-<span class="linenos" data-linenos="55 "></span>  pack.bump-tag                   Experiment with bumping the git tag using
-<span class="linenos" data-linenos="56 "></span>                                  `griffe` (experimental).
-<span class="linenos" data-linenos="57 "></span>  pack.lock                       Update package manager lock file.
-<span class="linenos" data-linenos="58 "></span>  pack.sync-pyproject-versions    Experiment with setting the pyproject.toml
-<span class="linenos" data-linenos="59 "></span>                                  dependencies to the version from uv.lock
-<span class="linenos" data-linenos="60 "></span>                                  (experimental).
-<span class="linenos" data-linenos="61 "></span>  tags.collect-code-tags (tags)   Create a `CODE_TAG_SUMMARY.md` with a table
-<span class="linenos" data-linenos="62 "></span>                                  for TODO- and FIXME-style code comments.
-<span class="linenos" data-linenos="63 "></span>  test.check                      Run pytest checks, such as identifying.
-<span class="linenos" data-linenos="64 "></span>  test.coverage                   Generate useful coverage outputs after
-<span class="linenos" data-linenos="65 "></span>                                  running pytest.
-<span class="linenos" data-linenos="66 "></span>  test.pytest (test)              Run pytest with default arguments.
-<span class="linenos" data-linenos="67 "></span>  test.watch                      Run pytest with polling and optimized to stop
-<span class="linenos" data-linenos="68 "></span>                                  on first error.
-<span class="linenos" data-linenos="69 "></span>  types.mypy                      Run mypy.
-<span class="linenos" data-linenos="70 "></span>  types.pyright                   Run pyright using the config in
-<span class="linenos" data-linenos="71 "></span>                                  `pyproject.toml`.
-<span class="linenos" data-linenos="72 "></span>  types.ty                        Run ty type checker.
-<span class="linenos" data-linenos="73 "></span>
-<span class="linenos" data-linenos="74 "></span>Global Task Options:
-<span class="linenos" data-linenos="75 "></span>
-<span class="linenos" data-linenos="76 "></span>  *file_args             List of Paths available globally to all tasks. Will
-<span class="linenos" data-linenos="77 "></span>                         resolve paths with working_dir
-<span class="linenos" data-linenos="78 "></span>  --keep-going           Continue running tasks even on failure
-<span class="linenos" data-linenos="79 "></span>  --working_dir=STRING   Set the cwd for the program. Example: "../run
-<span class="linenos" data-linenos="80 "></span>                         --working-dir .. lint test"
-<span class="linenos" data-linenos="81 "></span>  -v,-vv,-vvv            Globally configure logger verbosity (-vvv for most
-<span class="linenos" data-linenos="82 "></span>                         verbose)
+<span class="linenos" data-linenos="54 "></span>  pack.bump-tag                   Experiment with bumping the git tag using
+<span class="linenos" data-linenos="55 "></span>                                  `griffe` (experimental).
+<span class="linenos" data-linenos="56 "></span>  pack.lock                       Update package manager lock file.
+<span class="linenos" data-linenos="57 "></span>  pack.sync-pyproject-versions    Experiment with setting the pyproject.toml
+<span class="linenos" data-linenos="58 "></span>                                  dependencies to the version from uv.lock
+<span class="linenos" data-linenos="59 "></span>                                  (experimental).
+<span class="linenos" data-linenos="60 "></span>  tags.collect-code-tags (tags)   Create a `CODE_TAG_SUMMARY.md` with a table
+<span class="linenos" data-linenos="61 "></span>                                  for TODO- and FIXME-style code comments.
+<span class="linenos" data-linenos="62 "></span>  test.check                      Run pytest checks, such as identifying.
+<span class="linenos" data-linenos="63 "></span>  test.coverage                   Generate useful coverage outputs after
+<span class="linenos" data-linenos="64 "></span>                                  running pytest.
+<span class="linenos" data-linenos="65 "></span>  test.pytest (test)              Run pytest with default arguments.
+<span class="linenos" data-linenos="66 "></span>  test.watch                      Run pytest with polling and optimized to stop
+<span class="linenos" data-linenos="67 "></span>                                  on first error.
+<span class="linenos" data-linenos="68 "></span>  types.mypy                      Run mypy.
+<span class="linenos" data-linenos="69 "></span>  types.pyright                   Run pyright using the config in
+<span class="linenos" data-linenos="70 "></span>                                  `pyproject.toml`.
+<span class="linenos" data-linenos="71 "></span>  types.ty                        Run ty type checker.
+<span class="linenos" data-linenos="72 "></span>
+<span class="linenos" data-linenos="73 "></span>Global Task Options:
+<span class="linenos" data-linenos="74 "></span>
+<span class="linenos" data-linenos="75 "></span>  *file_args             List of Paths available globally to all tasks. Will
+<span class="linenos" data-linenos="76 "></span>                         resolve paths with working_dir
+<span class="linenos" data-linenos="77 "></span>  --keep-going           Continue running tasks even on failure
+<span class="linenos" data-linenos="78 "></span>  --working_dir=STRING   Set the cwd for the program. Example: "../run
+<span class="linenos" data-linenos="79 "></span>                         --working-dir .. lint test"
+<span class="linenos" data-linenos="80 "></span>  -v,-vv,-vvv            Globally configure logger verbosity (-vvv for most
+<span class="linenos" data-linenos="81 "></span>                         verbose)
 </code></pre></div>
 <!-- {cte} -->
 
-<p>Tip: running pre-commit with prek is recommended for performance: https://pypi.org/project/prek</p>
+<p>Tip: running pre-commit with prek is recommended for performance:
+https://pypi.org/project/prek</p>
 <h2 id="project-status">Project Status<a class="headerlink" href="#project-status" title="Permanent link">⚓︎</a></h2>
-<p>See the <code>Open Issues</code> and/or the <a href="https://calcipy.kyleking.me/docs/CODE_TAG_SUMMARY">CODE_TAG_SUMMARY</a>. For release history, see the <a href="https://calcipy.kyleking.me/docs/CHANGELOG">CHANGELOG</a>.</p>
+<p>See the <code>Open Issues</code> and/or the <a href="https://calcipy.kyleking.me/docs/CODE_TAG_SUMMARY">CODE_TAG_SUMMARY</a>.
+For release history, see the <a href="https://calcipy.kyleking.me/docs/CHANGELOG">CHANGELOG</a>.</p>
 <h2 id="contributing">Contributing<a class="headerlink" href="#contributing" title="Permanent link">⚓︎</a></h2>
-<p>We welcome pull requests! For your pull request to be accepted smoothly, we suggest that you first open a GitHub issue to discuss your idea. For resources on getting started with the code base, see the below documentation:</p>
+<p>We welcome pull requests! For your pull request to be accepted smoothly, we suggest that
+you first open a GitHub issue to discuss your idea.
+For resources on getting started with the code base, see the below documentation:</p>
 <ul>
 <li><a href="https://calcipy.kyleking.me/docs/DEVELOPER_GUIDE">DEVELOPER_GUIDE</a></li>
 <li><a href="https://calcipy.kyleking.me/docs/STYLE_GUIDE">STYLE_GUIDE</a></li>
@@ -2516,9 +2521,12 @@
 <h2 id="code-of-conduct">Code of Conduct<a class="headerlink" href="#code-of-conduct" title="Permanent link">⚓︎</a></h2>
 <p>We follow the <a href="https://www.contributor-covenant.org">Contributor Covenant Code of Conduct</a>.</p>
 <h3 id="open-source-status">Open Source Status<a class="headerlink" href="#open-source-status" title="Permanent link">⚓︎</a></h3>
-<p>We try to reasonably meet most aspects of the &ldquo;OpenSSF scorecard&rdquo; from <a href="https://deps.dev/pypi/calcipy">Open Source Insights</a></p>
+<p>We try to reasonably meet most aspects of the &ldquo;OpenSSF scorecard&rdquo; from
+<a href="https://deps.dev/pypi/calcipy">Open Source Insights</a></p>
 <h2 id="responsible-disclosure">Responsible Disclosure<a class="headerlink" href="#responsible-disclosure" title="Permanent link">⚓︎</a></h2>
-<p>If you have any security issue to report, please contact the project maintainers privately. You can reach us at <a href="mailto:dev.act.kyle@gmail.com">dev.act.kyle@gmail.com</a>.</p>
+<p>If you have any security issue to report, please contact the project maintainers
+privately.
+You can reach us at <a href="mailto:dev.act.kyle@gmail.com">dev.act.kyle@gmail.com</a>.</p>
 <h2 id="license">License<a class="headerlink" href="#license" title="Permanent link">⚓︎</a></h2>
 <p><a href="https://github.com/kyleking/calcipy/blob/main/LICENSE">LICENSE</a></p>
 
