@@ -163,13 +163,6 @@ Two
 real tags are buried in the noise. Exclude `tests/` from the default collection, or
 teach the collector to skip string literals.
 
-### Drop `tomli`
-
-`PLANNED` at `pyproject.toml:69`. `requires-python` is `>=3.10.11` today, so the
-conditional dependency goes away when the floor moves to 3.11.
-Python 3.10 reaches end
-of life in October 2026, which sets the earliest reasonable date.
-
 ### Refresh the stale docs
 
 - `docs/README.md:218` still documents `nox.noxfile` as the multi-version story, and
