@@ -35,18 +35,6 @@ run = "uv run ruff check --watch ./calcipy ./tests"
 description = "Update uv lock file"
 run = "uv lock"
 
-[tasks.nox]
-description = "Run nox sessions"
-run = '''
-#!/usr/bin/env bash
-session_arg=""
-if [ -n "${usage_session:-}" ]; then
-  session_arg="--session ${usage_session}"
-fi
-uv run nox --error-on-missing-interpreters $session_arg
-'''
-usage = 'flag "-s --session <session>" help="Specific session to run"'
-
 [tasks.ruff]
 description = "Run ruff with arbitrary args (passthrough)"
 run = "uv run ruff ${usage_args:-}"

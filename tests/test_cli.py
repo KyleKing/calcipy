@@ -8,7 +8,7 @@ import pytest
 from calcipy import cli
 from calcipy.cli import start_program, task
 from calcipy.collection import Collection, GlobalTaskOptions
-from calcipy.tasks import nox
+from calcipy.tasks import tags
 
 
 def test_task_decorator_records_invoke_arguments():
@@ -55,12 +55,12 @@ def test_start_program_parses_global_options(tmp_path, monkeypatch):
     program = Mock()
     monkeypatch.setattr(cli, '_CalcipyProgram', program)
 
-    start_program('pkg', '1.2.3', module=nox)
+    start_program('pkg', '1.2.3', module=tags)
 
     assert sys.argv == ['calcipy', 'lint.check', '--target', 'a.py']
     kwargs = program.call_args.kwargs
     assert (kwargs['name'], kwargs['version']) == ('pkg', '1.2.3')
-    assert kwargs['namespace'].task_names == {'noxfile': []}
+    assert kwargs['namespace'].task_names == {'collect-code-tags': []}
     assert kwargs['config_class'].gto == GlobalTaskOptions(
         working_dir=(tmp_path / 'sub').resolve(),
         file_args=[tmp_path / 'a.py'],
@@ -89,4 +89,4 @@ def test_start_program_rejects_module_and_collection(monkeypatch):
     monkeypatch.setattr(cli, '_CalcipyProgram', Mock())
 
     with pytest.raises(ValueError, match='Only one of collection or module can be specified'):
-        start_program('pkg', '1.2.3', module=nox, collection=Collection.from_module(nox))
+        start_program('pkg', '1.2.3', module=tags, collection=Collection.from_module(tags))

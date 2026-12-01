@@ -19,7 +19,7 @@ uv run calcipy
 ./run lint.fix test
 
 # Install globally
-uv tool install ".[ddict,doc,experimental,lint,nox,tags,test,types]" --force --editable
+uv tool install ".[ddict,doc,experimental,lint,tags,test,types]" --force --editable
 ```
 
 ### Shell Completion
@@ -127,8 +127,6 @@ uv publish
 | `calcipy/markup_table.py`                           | 4          | 0       | 0        | 100.0%   |
 | `calcipy/markup_writer/__init__.py`                 | 3          | 0       | 2        | 100.0%   |
 | `calcipy/markup_writer/_writer.py`                  | 109        | 0       | 9        | 99.2%    |
-| `calcipy/noxfile/__init__.py`                       | 3          | 0       | 2        | 100.0%   |
-| `calcipy/noxfile/_noxfile.py`                       | 12         | 0       | 34       | 100.0%   |
 | `calcipy/scripts.py`                                | 6          | 0       | 51       | 100.0%   |
 | `calcipy/tasks/__init__.py`                         | 0          | 0       | 0        | 100.0%   |
 | `calcipy/tasks/all_tasks.py`                        | 37         | 0       | 0        | 100.0%   |
@@ -137,13 +135,12 @@ uv publish
 | `calcipy/tasks/doc.py`                              | 37         | 0       | 9        | 100.0%   |
 | `calcipy/tasks/executable_utils.py`                 | 41         | 0       | 0        | 100.0%   |
 | `calcipy/tasks/lint.py`                             | 53         | 0       | 0        | 98.5%    |
-| `calcipy/tasks/most_tasks.py`                       | 29         | 0       | 0        | 100.0%   |
-| `calcipy/tasks/nox.py`                              | 8          | 0       | 0        | 100.0%   |
+| `calcipy/tasks/most_tasks.py`                       | 26         | 0       | 0        | 100.0%   |
 | `calcipy/tasks/pack.py`                             | 28         | 0       | 0        | 100.0%   |
 | `calcipy/tasks/tags.py`                             | 29         | 0       | 0        | 100.0%   |
 | `calcipy/tasks/test.py`                             | 42         | 0       | 2        | 100.0%   |
 | `calcipy/tasks/types.py`                            | 13         | 0       | 0        | 100.0%   |
-| **Totals**                                          | 735        | 0       | 324      | 99.3%    |
+| **Totals**                                          | 709        | 0       | 288      | 99.3%    |
 
 Generated on: 2026-12-01
 

@@ -2,15 +2,36 @@
 
 ![./calcipy-banner-wide.svg](https://raw.githubusercontent.com/KyleKing/calcipy/main/docs/calcipy-banner-wide.svg)
 
-`calcipy` is a Python package that implements best practices such as code style (linting, auto-fixes), documentation, CI/CD, and logging. Like the calcium carbonate in hard coral, packages can be built on the `calcipy` foundation.
+`calcipy` is a Python package that implements best practices such as code style
+(linting, auto-fixes), documentation, CI/CD, and logging.
+Like the calcium carbonate in hard coral, packages can be built on the `calcipy`
+foundation.
 
-`calcipy` has some configurability, but is tailored for my particular use cases. If you want the same sort of functionality, there are a number of alternatives to consider:
+`calcipy` has some configurability, but is tailored for my particular use cases.
+If you want the same sort of functionality, there are a number of alternatives to
+consider:
 
-- [pyscaffold](https://github.com/pyscaffold/pyscaffold) is a much more mature project that aims for the same goals, but with a slightly different approach and tech stack (tox vs. nox, cookiecutter vs. copier, etc.)
-- [gpc-init](https://github.com/cleder/gpc-init) initializes a `pre-commit-config` with a large variety of hooks, tailored for its author's preferences
-- [tidypy](https://github.com/jayclassless/tidypy#features), [pylama](https://github.com/klen/pylama), and [codecheck](https://pypi.org/project/codecheck/) offer similar functionality of bundling and running static checkers, but makes far fewer assumptions
-- [pytoil](https://github.com/FollowTheProcess/pytoil) is a general CLI tool for developer automation
-- And many more such as [pyta](https://github.com/pyta-uoft/pyta), [prospector](https://github.com/PyCQA/prospector), [wemake-python-styleguide](https://github.com/wemake-services/wemake-python-styleguide) / [cjolowicz/cookiecutter-hypermodern-python](https://github.com/cjolowicz/cookiecutter-hypermodern-python), [formate](https://github.com/python-formate/formate), [johnthagen/python-blueprint](https://github.com/johnthagen/python-blueprint), [oxsecurity/megalinter](https://github.com/oxsecurity/megalinter), [trialandsuccess/su6](https://github.com/trialandsuccess/su6), [precious](https://github.com/houseabsolute/precious), etc.
+- [pyscaffold](https://github.com/pyscaffold/pyscaffold) is a much more mature project
+    that aims for the same goals, but with a slightly different approach and tech stack (tox
+    vs. mise, cookiecutter vs. copier, etc.)
+- [gpc-init](https://github.com/cleder/gpc-init) initializes a `pre-commit-config` with a
+    large variety of hooks, tailored for its author's preferences
+- [tidypy](https://github.com/jayclassless/tidypy#features),
+    [pylama](https://github.com/klen/pylama), and
+    [codecheck](https://pypi.org/project/codecheck/) offer similar functionality of bundling
+    and running static checkers, but makes far fewer assumptions
+- [pytoil](https://github.com/FollowTheProcess/pytoil) is a general CLI tool for developer
+    automation
+- And many more such as [pyta](https://github.com/pyta-uoft/pyta),
+    [prospector](https://github.com/PyCQA/prospector),
+    [wemake-python-styleguide](https://github.com/wemake-services/wemake-python-styleguide)
+    /
+    [cjolowicz/cookiecutter-hypermodern-python](https://github.com/cjolowicz/cookiecutter-hypermodern-python),
+    [formate](https://github.com/python-formate/formate),
+    [johnthagen/python-blueprint](https://github.com/johnthagen/python-blueprint),
+    [oxsecurity/megalinter](https://github.com/oxsecurity/megalinter),
+    [trialandsuccess/su6](https://github.com/trialandsuccess/su6),
+    [precious](https://github.com/houseabsolute/precious), etc.
 
 ## Installation
 
@@ -18,7 +39,8 @@
 
 ### 1. As a Standalone Tool (Recommended for Linting & Code Analysis)
 
-Use `calcipy` as a standalone tool without adding it as a dependency. This is ideal for:
+Use `calcipy` as a standalone tool without adding it as a dependency.
+This is ideal for:
 
 - **Linting**: Running `ruff` on any Python codebase
 - **Code Tag Collection**: Creating TODO/FIXME summaries for any project
@@ -47,11 +69,13 @@ calcipy-tags tags --base-dir=~/path/to/my_project
 
 ### 2. As a Project Dependency (Full Development Environment)
 
-Add `calcipy` to your project for the complete development workflow including testing, documentation, type-checking, and more.
+Add `calcipy` to your project for the complete development workflow including testing,
+documentation, type-checking, and more.
 
 #### Quick Start with Template
 
-Calcipy works best with its companion template project: [kyleking/calcipy_template](https://github.com/KyleKing/calcipy_template/)
+Calcipy works best with its companion template project:
+[kyleking/calcipy_template](https://github.com/KyleKing/calcipy_template/)
 
 ```sh
 # Create a new project from template
@@ -82,7 +106,11 @@ uv add --dev 'calcipy[test,doc,types]'
 - `calcipy-pack` - Package building and publishing
 - `calcipy` - Full task automation
 
-Note: the CLI output below is compressed for readability, but you can try running each of these commands locally to see the most up-to-date documentation and the full set of options. The "Usage", "Core options", and "Global Task Options" are the same for each subsequent command, so they are excluded for brevity.
+Note: the CLI output below is compressed for readability, but you can try running each
+of these commands locally to see the most up-to-date documentation and the full set of
+options.
+The "Usage", "Core options", and "Global Task Options" are the same for each subsequent
+command, so they are excluded for brevity.
 
 ```txt
 > calcipy-lint
@@ -147,7 +175,8 @@ Subcommands:
 
 ### Calcipy Pre-Commit
 
-`calcipy` can also be used as a `pre-commit` task by adding the below snippet to your `pre-commit` file:
+`calcipy` can also be used as a `pre-commit` task by adding the below snippet to your
+`pre-commit` file:
 
 ```yaml
 repos:
@@ -215,7 +244,6 @@ Subcommands:
                                   JSONL, the occasional-batch-job companion to
                                   `lint.prose` (beta).
   lint.watch                      Run ruff as check-only.
-  nox.noxfile (nox)               Run nox from the local noxfile.
   pack.bump-tag                   Experiment with bumping the git tag using
                                   `griffe` (experimental).
   pack.lock                       Update package manager lock file.
@@ -248,15 +276,19 @@ Global Task Options:
 
 <!-- {cte} -->
 
-Tip: running pre-commit with prek is recommended for performance: https://pypi.org/project/prek
+Tip: running pre-commit with prek is recommended for performance:
+https://pypi.org/project/prek
 
 ## Project Status
 
-See the `Open Issues` and/or the [CODE_TAG_SUMMARY]. For release history, see the [CHANGELOG].
+See the `Open Issues` and/or the [CODE_TAG_SUMMARY].
+For release history, see the [CHANGELOG].
 
 ## Contributing
 
-We welcome pull requests! For your pull request to be accepted smoothly, we suggest that you first open a GitHub issue to discuss your idea. For resources on getting started with the code base, see the below documentation:
+We welcome pull requests! For your pull request to be accepted smoothly, we suggest that
+you first open a GitHub issue to discuss your idea.
+For resources on getting started with the code base, see the below documentation:
 
 - [DEVELOPER_GUIDE]
 - [STYLE_GUIDE]
@@ -267,11 +299,14 @@ We follow the [Contributor Covenant Code of Conduct][contributor-covenant].
 
 ### Open Source Status
 
-We try to reasonably meet most aspects of the "OpenSSF scorecard" from [Open Source Insights](https://deps.dev/pypi/calcipy)
+We try to reasonably meet most aspects of the "OpenSSF scorecard" from
+[Open Source Insights](https://deps.dev/pypi/calcipy)
 
 ## Responsible Disclosure
 
-If you have any security issue to report, please contact the project maintainers privately. You can reach us at [dev.act.kyle@gmail.com](mailto:dev.act.kyle@gmail.com).
+If you have any security issue to report, please contact the project maintainers
+privately.
+You can reach us at [dev.act.kyle@gmail.com](mailto:dev.act.kyle@gmail.com).
 
 ## License
 

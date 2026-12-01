@@ -9,7 +9,7 @@ from invoke.tasks import Task
 
 from calcipy.cli import task
 from calcipy.collection import Collection, GlobalTaskOptions, _build_task
-from calcipy.tasks import nox
+from calcipy.tasks import tags
 
 
 @pytest.mark.parametrize('verbose', [-1, 4, 99])
@@ -19,11 +19,11 @@ def test_global_task_options_invalid_verbose(verbose):
 
 
 def test_from_module_builds_deferred_tasks():
-    collection = Collection.from_module(nox)
+    collection = Collection.from_module(tags)
 
-    assert collection.task_names == {'noxfile': []}
-    assert collection.default == 'noxfile'
-    assert isinstance(collection.tasks['noxfile'], Task)
+    assert collection.task_names == {'collect-code-tags': []}
+    assert collection.default == 'collect-code-tags'
+    assert isinstance(collection.tasks['collect-code-tags'], Task)
 
 
 def test_build_task_returns_invoke_tasks_unchanged():

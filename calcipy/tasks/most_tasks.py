@@ -22,10 +22,6 @@ with suppress(ImportError, RuntimeError):
 
     ns.add_collection(Collection.from_module(lint))
 with suppress(ImportError, RuntimeError):
-    from . import nox
-
-    ns.add_collection(Collection.from_module(nox))
-with suppress(ImportError, RuntimeError):
     from . import pack
 
     ns.add_collection(Collection.from_module(pack))

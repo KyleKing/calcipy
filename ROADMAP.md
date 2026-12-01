@@ -62,30 +62,13 @@ end state is calcipy keeping only first-party tooling (code tag collection, the
 duplicate-test check, the griffe-based bump, the pyproject sync) and handing the
 wrappers to calcipy_template.
 
-### Move nox to mise
-
-Decided: mise replaces nox, and the noxfile moves to calcipy_template for projects that
-still want it.
-Appendix B has the parity check.
-calcipy's own CI never runs nox (one Python 3.11 job), so the work is the template side
-and calcipy's deprecation path:
-
-- Add `mise.toml.jinja` test tasks to calcipy_template for each Python version in
-    `[tools]`, and move `noxfile.py` there
-- Deprecate `nox.noxfile` and the `calcipy[nox]` extra with a warning, then drop both
-    in the next major version
-- Refresh `docs/README.md:9` and `:218`, which still describe nox as the multi-version
-    story
-
-Open: how per-Python-version pytest configuration is handled.
-
 ### Move the wrapper tasks to mise
 
-Appendix A inventories all 20 invoke tasks: 14 are pure shell (`lint.check`, `lint.fix`,
+Appendix A inventories all 19 invoke tasks: 13 are pure shell (`lint.check`, `lint.fix`,
 `types.mypy`, `types.pyright`, `test.pytest`, `doc.watch`, and the rest) against 6 that
 need Python (`pack.bump_tag`, `pack.sync_pyproject_versions`, `tags.collect_code_tags`,
 `doc.build`, `cl.write`, `test.check`).
-Appendix C carries the mise usage syntax the
+Appendix B carries the mise usage syntax the
 translation needs, so what remains is the rollout rather than the design.
 
 The sequencing question left open is whether mise becomes the sole entry point (calling
@@ -126,7 +109,7 @@ teach the collector to skip string literals.
 
 ## Appendix A: invoke task inventory
 
-Which of the 20 tasks can become a mise task directly, and which need to keep calling
+Which of the 19 tasks can become a mise task directly, and which need to keep calling
 calcipy.
 
 | Task                             | Shell command                                          | Miseable | Notes                                             |
@@ -140,7 +123,6 @@ calcipy.
 | **lint.fix**                     | `python -m ruff check --fix [--unsafe-fixes] <target>` | Y        | Optional flag                                     |
 | **lint.pre_commit**              | `prek install && prek autoupdate && prek run ...`      | Y        | Multi-command chain                               |
 | **lint.watch**                   | `python -m ruff check --watch <target>`                | Y        | Simple                                            |
-| **nox.noxfile**                  | `python -m nox [--session <s>]`                        | Y        | Optional arg                                      |
 | **pack.bump_tag**                | Python, griffe API analysis                            | N        | Semver logic                                      |
 | **pack.lock**                    | `uv lock`                                              | Y        | Simple, no args                                   |
 | **pack.sync_pyproject_versions** | Python, parses the lock and rewrites pyproject         | N        | File manipulation                                 |
@@ -155,19 +137,7 @@ calcipy.
 Every task marked N stays in calcipy under either plan, called from mise as
 `uv run calcipy <task>`.
 
-## Appendix B: nox parity in mise
-
-`mise.toml` defines `test`, `test:311`, `test:314`, `test:all`, and `test:all-verbose`,
-each running `uv run --group ci pytest tests/` against a Python version from `[tools]`.
-The noxfile does the same through `get_tool_versions()` plus a `uv sync` per session.
-
-The difference is where versions live.
-mise declares them in config where the noxfile discovers them programmatically, and it
-creates no venv per session, so it runs faster with one tool fewer.
-Template children need the same task list generated from their own `[tools]` table,
-which is the part to write in `mise.toml.jinja`.
-
-## Appendix C: mise usage syntax
+## Appendix B: mise usage syntax
 
 Reference for translating invoke's flags and arguments when the tasks in Appendix A move
 over.

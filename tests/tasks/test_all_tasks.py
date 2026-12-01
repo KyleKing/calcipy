@@ -24,7 +24,7 @@ def _post(task_obj: Any) -> List[Any]:
         ('release', ['write', 'lock', 'build', 'deploy'], 'Running tasks: write, lock, build, deploy', 1),
         (
             'other',
-            ['pre_commit_', 'noxfile_', 'lock', 'collect_code_tags', 'check'],
+            ['pre_commit_', 'lock', 'collect_code_tags', 'check'],
             None,
             0,
         ),

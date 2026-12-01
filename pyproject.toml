@@ -74,11 +74,8 @@ experimental = [
 lint = [
   "ruff >=0.17.6,<0.18.0", # ADR-0009: bounds what the lint-fix hook can pull ahead of a child's pinned ruff
 ]
-nox = [
-  "nox >=2026.10.20",
-]
 recommended = [
-  "calcipy[doc,lint,nox,tags,test,types]",
+  "calcipy[doc,lint,tags,test,types]",
 ]
 tags = [
   "arrow >=1.4.0",
