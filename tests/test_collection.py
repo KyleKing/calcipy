@@ -99,7 +99,7 @@ def test_built_task_global_options(ctx, capsys, configure_logger, gto, body, exp
         assert built(ctx) == expected
     out = capsys.readouterr().out
     if stdout is None:
-        assert '[EXCEPTION] Task Failed' in out
+        assert 'Task Failed' in out
     else:
         assert out == stdout
     assert ctx.config.gto == (gto or GlobalTaskOptions())

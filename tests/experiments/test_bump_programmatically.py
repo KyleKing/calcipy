@@ -1,7 +1,7 @@
 from unittest.mock import Mock
 
 import pytest
-from griffe import BuiltinModuleError  # type: ignore[import-untyped]
+from griffe import BuiltinModuleError
 
 from calcipy.experiments import bump_programmatically
 
@@ -30,7 +30,7 @@ def test_bump_programmatically(monkeypatch, tag, tag_prefix, breakages, expected
     result = bump_programmatically.bump_tag(pkg_name='pkg', tag=tag, tag_prefix=tag_prefix)
 
     assert result == expected
-    griffe.load_git.assert_called_once_with('pkg', ref=tag)
+    griffe.load_git.assert_called_once_with('pkg', ref=tag, search_paths=['src', '.'])
     griffe.load.assert_called_once_with('pkg')
     griffe.find_breaking_changes.assert_called_once_with(griffe.load_git.return_value, griffe.load.return_value)
     for breakage in breakages:

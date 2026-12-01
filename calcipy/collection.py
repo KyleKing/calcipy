@@ -123,7 +123,7 @@ def _build_task(task: DeferredTask) -> Task:  # type: ignore[type-arg]  # pragma
         post = [_build_task(post) for post in kwargs.pop('post', None) or []]
         task_help = getattr(task, 'help', None)
         return Task(inner, *getattr(task, TASK_ARGS_ATTR), pre=pre, post=post, help=task_help, **kwargs)  # type: ignore[misc,arg-type]  # ty: ignore[invalid-argument-type]
-    return task  # type: ignore[return-value]  # ty: ignore[invalid-return-type]
+    return task  # type: ignore[return-value]  # ty: ignore[invalid-explicit-return]
 
 
 class Collection(InvokeCollection):

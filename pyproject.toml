@@ -5,15 +5,15 @@ requires = ["uv_build>=0.9.26,<2.0"]
 [dependency-groups]
 ci = [
   "calcipy[ddict,experimental,recommended]",
-  "duty>=1.6.3",
-  "hypothesis >=6.151.4", # Use CLI with: "uv run hypothesis write calcipy.dot_dict.ddict"
-  "pytest-asyncio >=1.3.0",
-  "pytest-subprocess >=1.5.3",
+  "duty>=1.10.1",
+  "hypothesis >=6.170.27", # Use CLI with: "uv run hypothesis write calcipy.dot_dict.ddict"
+  "pytest-asyncio >=1.5.0",
+  "pytest-subprocess >=1.6.0",
   "pytest-xdist>=3.8.0",
-  "syrupy >=5.1.0",
-  "types-markdown>=3.10.0.20251106",
-  "types-pyyaml >=6.0.12.20250915",
-  "types-setuptools >=80.10.0.20260124",
+  "syrupy >=7.0.3",
+  "types-markdown>=3.11.4.20261128",
+  "types-pyyaml >=6.0.12.20261122",
+  "types-setuptools >=84.2.0.20261122",
 ]
 ddict = ["calcipy[ddict]"]
 experimental = ["calcipy[experimental]"]
@@ -28,7 +28,6 @@ classifiers = [
   "Framework :: Pytest",
   "Intended Audience :: Developers",
   "Operating System :: OS Independent",
-  "Programming Language :: Python :: 3.10",
   "Programming Language :: Python :: 3.11",
   "Programming Language :: Python :: 3.12",
   "Programming Language :: Python :: 3.13",
@@ -37,9 +36,9 @@ classifiers = [
   "Topic :: Utilities",
 ] # https://pypi.org/classifiers/
 dependencies = [
-  "beartype >=0.22.9",
-  "corallium>=2.3.0rc1",
-  "invoke >=2.2.1",
+  "beartype >=0.23.1",
+  "corallium>=2.4.0",
+  "invoke >=3.0.3",
 ]
 description = "Python package to simplify development"
 keywords = ["calcipy_template"]
@@ -47,58 +46,57 @@ license = "MIT"
 maintainers = []
 name = "calcipy"
 readme = "docs/README.md"
-requires-python = ">=3.10.11"
-version = "6.1.0rc0"
+requires-python = ">=3.11.5"
+version = "6.1.0rc1"
 
 [project.optional-dependencies]
 ddict = [
-  "python-box >=7.3.2",
+  "python-box >=8.0.1",
 ]
 doc = [
-  "commitizen >=4.12.1",
+  "commitizen >=4.20.1",
   "ghp-import >=2.1.0", # Used by doc.deploy to publish to gh-pages (replaces mkdocs gh-deploy)
   "markdown-callouts>=0.4.0",
-  "markdown-exec>=1.12.1",
-  "mkdocs-coverage>=2.0.0",
-  "mkdocs-git-revision-date-localized-plugin>=1.5.1",
-  "mkdocs-llmstxt>=0.5.0",
+  "markdown-exec>=1.14.0",
+  "mkdocs-coverage>=2.0.1",
+  "mkdocs-git-revision-date-localized-plugin>=1.7.3",
+  "mkdocs-llmstxt>=0.5.1",
   "mkdocs-minify-plugin>=0.8.0",
-  "mkdocs-section-index>=0.3.10",
-  "mkdocstrings[python] >=1.0.2",
-  "pymdown-extensions >=10.20.1",
-  "tomli>=2.4.0; python_version < '3.11'", # PLANNED: When >=3.11, drop
-  "zensical >=0.0.46",
+  "mkdocs-section-index>=0.3.12",
+  "mkdocstrings[python] >=1.0.8",
+  "pymdown-extensions >=13.1.2",
+  "zensical >=0.1.4",
 ]
 experimental = [
-  "griffe >=2.0.1",
-  "semver >=3.0.4",
+  "griffe >=2.4.1",
+  "semver >=3.2.0",
 ]
 lint = [
   # TODO: Track this ceiling as a doneram hold so it fails loudly instead of going stale
-  "ruff >=0.16.0,<0.17.0", # ADR-0009: bounds what the lint-fix hook can pull ahead of a child's pinned ruff
+  "ruff >=0.16.10,<0.17.0", # ADR-0009: bounds what the lint-fix hook can pull ahead of a child's pinned ruff
 ]
 nox = [
-  "nox >=2025.11.12",
+  "nox >=2026.10.20",
 ]
 recommended = [
   "calcipy[doc,lint,nox,tags,test,types]",
 ]
 tags = [
   "arrow >=1.4.0",
-  "pyyaml >=6.0.3", # Required for get_doc_subdir
+  "pyyaml >=6.0.4", # Required for get_doc_subdir
 ]
 test = [
-  "pytest >=9.0.2",
-  "pytest-cov >=7.0.0",
-  "pytest-randomly >=4.0.1",
+  "pytest >=9.2.0",
+  "pytest-cov >=7.1.0",
+  "pytest-randomly >=5.1.0",
   "pytest-watcher >=0.6.3",
 ]
 tool = [
   "calcipy[lint,tags]",
 ]
 types = [
-  "mypy >=1.19.1",
-  "ty >=0.0.14",
+  "mypy >=2.4.1",
+  "ty >=1.0.0",
 ]
 
 [project.scripts] # Docs: https://setuptools.pypa.io/en/latest/userguide/entry_point.html#console-scripts
@@ -118,7 +116,7 @@ calcipy-types = "calcipy.scripts:start_types"
 
 [tool.commitizen]
 pre_bump_hooks = ["uv lock"]
-version = "6.1.0rc0"
+version = "6.1.0rc1"
 version_files = ["calcipy/__init__.py:^__version", "pyproject.toml:^version"]
 
 [tool.mypy]
@@ -130,7 +128,7 @@ files = ["calcipy", "tests"]
 no_implicit_reexport = true
 plugins = [
 ]
-python_version = "3.10"
+python_version = "3.11"
 show_column_numbers = true
 show_error_codes = true
 strict_equality = true
@@ -147,13 +145,13 @@ module = ["calcipy.experiments.bump_programmatically"]
 
 [tool.pyright]
 include = ["calcipy", "tests"]
-pythonVersion = "3.10"
+pythonVersion = "3.11"
 
 [tool.ruff]
 # Docs: https://github.com/charliermarsh/ruff
 # Tip: uv run ruff rule unused-noqa
 line-length = 120
-target-version = 'py310'
+target-version = 'py311'
 
 [tool.ruff.format]
 quote-style = 'single'
@@ -228,6 +226,7 @@ known-first-party = ['calcipy']
   'missing-return-type-private-function', # Missing return type annotation for private function `test_make_diffable`
   'missing-return-type-undocumented-public-function', # Missing return type annotation for public function
   'missing-type-function-argument', # Missing type annotation for function argument
+  'pytest-fixture-autouse', # Autouse clears the executable cache around every test
   'pytest-missing-fixture-name-underscore', # flake8-pytest-style: fixture does not return
   'too-many-positional-arguments', # Too many positional arguments (6/5)
   'undocumented-public-function', # Missing docstring in public function

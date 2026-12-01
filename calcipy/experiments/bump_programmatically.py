@@ -1,6 +1,6 @@
 """Experiment with bumping the git tag using `griffe`."""
 
-import griffe  # type: ignore[import-untyped]
+import griffe
 import semver
 from corallium.log import LOGGER
 from griffe import BuiltinModuleError
@@ -12,14 +12,14 @@ def bump_tag(*, pkg_name: str, tag: str, tag_prefix: str) -> str:  # pragma: no 
     Note: major versions must be bumped manually
 
     """
-    previous = griffe.load_git(pkg_name, ref=tag)
+    previous = griffe.load_git(pkg_name, ref=tag, search_paths=['src', '.'])
     current = griffe.load(pkg_name)
 
     breakages = [*griffe.find_breaking_changes(previous, current)]
     for breakage in breakages:
         try:
             LOGGER.text(breakage._explain_oneline())  # noqa: SLF001
-        except BuiltinModuleError:  # noqa: PERF203
+        except BuiltinModuleError:
             LOGGER.warning(str(breakage))
         except Exception:
             LOGGER.exception(str(breakage))

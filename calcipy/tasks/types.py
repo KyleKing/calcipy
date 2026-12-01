@@ -3,10 +3,9 @@
 from invoke.context import Context
 
 from calcipy.cli import task
-from calcipy.invoke_helpers import run
+from calcipy.invoke_helpers import resolve_package_target, run
 
 from .executable_utils import PYRIGHT_MESSAGE, check_installed, python_m
-from .lint import _resolve_package_target
 
 
 @task()
@@ -25,4 +24,4 @@ def mypy(ctx: Context) -> None:
 @task()
 def ty(ctx: Context) -> None:
     """Run ty type checker."""
-    run(ctx, f'ty check {_resolve_package_target()} tests')
+    run(ctx, f'ty check {resolve_package_target()} tests')

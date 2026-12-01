@@ -21,12 +21,12 @@ def test_task_decorator_records_invoke_arguments():
         return ctx
 
     assert bare('ctx', value=2) == ('ctx', 2)
-    assert bare.__wrapped__.__name__ == 'bare'  # type: ignore[attr-defined]  # ty: ignore[unresolved-attribute]
-    assert (bare.dev_args, bare.dev_kwargs, bare.help) == ((), {}, {})  # type: ignore[attr-defined]  # ty: ignore[unresolved-attribute]
+    assert bare.__wrapped__.__name__ == 'bare'  # type: ignore[attr-defined]  # ty: ignore[missing-attribute]
+    assert (bare.dev_args, bare.dev_kwargs, bare.help) == ((), {}, {})  # type: ignore[attr-defined]  # ty: ignore[missing-attribute]
     assert configured('ctx') == 'ctx'
-    assert configured.dev_args == ('positional',)  # pyright: ignore[reportFunctionMemberAccess]  # ty: ignore[unresolved-attribute]
-    assert configured.dev_kwargs == {'default': True, 'post': ['after']}  # pyright: ignore[reportFunctionMemberAccess]  # ty: ignore[unresolved-attribute]
-    assert configured.help == {'value': 'A value'}  # pyright: ignore[reportFunctionMemberAccess]  # ty: ignore[unresolved-attribute]
+    assert configured.dev_args == ('positional',)  # pyright: ignore[reportFunctionMemberAccess]  # ty: ignore[missing-attribute]
+    assert configured.dev_kwargs == {'default': True, 'post': ['after']}  # pyright: ignore[reportFunctionMemberAccess]  # ty: ignore[missing-attribute]
+    assert configured.help == {'value': 'A value'}  # pyright: ignore[reportFunctionMemberAccess]  # ty: ignore[missing-attribute]
 
 
 @pytest.mark.parametrize(
@@ -38,11 +38,11 @@ def test_task_with_kwargs(extra_kwargs, suffix):
     def partial_task(ctx, *, value=0):
         return (ctx, value)
 
-    bound, again = (partial_task.with_kwargs(**extra_kwargs) for _ in range(2))  # type: ignore[attr-defined]  # ty: ignore[unresolved-attribute]
+    bound, again = (partial_task.with_kwargs(**extra_kwargs) for _ in range(2))  # type: ignore[attr-defined]  # ty: ignore[missing-attribute]
 
     assert bound('ctx') == ('ctx', extra_kwargs.get('value', 0))
     assert (bound.__name__, again.__name__) == (f'partial_task{suffix}', f'partial_task{suffix}')
-    assert partial_task.__wrapped__.__name__ == 'partial_task'  # type: ignore[attr-defined]  # ty: ignore[unresolved-attribute]
+    assert partial_task.__wrapped__.__name__ == 'partial_task'  # type: ignore[attr-defined]  # ty: ignore[missing-attribute]
     assert bound.dev_kwargs == {}
 
 

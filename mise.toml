@@ -56,12 +56,6 @@ usage = 'arg "[args]" var=#true help="Arguments passed to ruff"'
 description = "Run tests with default Python version"
 run = "{{vars.test_cmd}}"
 
-[tasks."test:310"]
-description = "Run tests with Python 3.10"
-env = {RUNTIME_TYPE_CHECKING_MODE = "{{vars.runtime_mode}}"}
-run = "{{vars.test_cmd}}"
-tools.python = "{{vars.py_310}}"
-
 [tasks."test:311"]
 description = "Run tests with Python 3.11"
 env = {RUNTIME_TYPE_CHECKING_MODE = "{{vars.runtime_mode}}"}
@@ -69,13 +63,13 @@ run = "{{vars.test_cmd}}"
 tools.python = "{{vars.py_311}}"
 
 [tasks."test:314"]
-description = "Run tests with Python 3.12"
+description = "Run tests with Python 3.14"
 env = {RUNTIME_TYPE_CHECKING_MODE = "{{vars.runtime_mode}}"}
 run = "{{vars.test_cmd}}"
 tools.python = "{{vars.py_314}}"
 
 [tasks."test:all"]
-depends = ["test:310", "test:311", "test:314"]
+depends = ["test:311", "test:314"]
 description = "Run tests on all supported Python versions (sequential)"
 
 [tasks."test:all-verbose"]
@@ -83,15 +77,12 @@ description = "Run tests on all Python versions with explicit output"
 run = '''
 #!/usr/bin/env bash
 set -euo pipefail
-echo "Testing across Python 3.10, 3.11, 3.12..."
+echo "Testing across Python 3.11, 3.14..."
 echo ""
-echo "=== Testing Python 3.10.11 ==="
-mise run test:310 || exit 1
-echo ""
-echo "=== Testing Python 3.11.11 ==="
+echo "=== Testing Python 3.11.18 ==="
 mise run test:311 || exit 1
 echo ""
-echo "=== Testing Python 3.14.2 ==="
+echo "=== Testing Python 3.14.10 ==="
 mise run test:314 || exit 1
 echo ""
 echo "✓ All Python versions passed"
@@ -110,13 +101,12 @@ description = "Run ty type checker"
 run = "uv run ty check calcipy tests"
 
 [tools]
-pkl = "0.32.1"
-python = ["3.10.11", "3.11.11", "3.14.2"]
+pkl = "0.33.1"
+python = ["3.11.18", "3.14.10"]
 
 [vars]
-py_310 = "3.10.11"
-py_311 = "3.11.11"
-py_314 = "3.14.2"
+py_311 = "3.11.18"
+py_314 = "3.14.10"
 # Python versions - single source of truth
 runtime_mode = "WARNING"
 # Shared test configuration
