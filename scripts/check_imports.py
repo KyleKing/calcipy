@@ -2,6 +2,6 @@
 
 from pprint import pprint
 
-from calcipy import replace_me
+import calcipy
 
-pprint(locals())  # ruff:ignore[p-print]
+pprint(vars(calcipy))  # ruff:ignore[p-print]
