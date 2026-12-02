@@ -9,7 +9,7 @@ uv sync --all-extras
 
 # See the available tasks
 uv run calcipy
-# Or use a local 'run' file (so that 'calcipy' can be extended)
+# Or use the local `run` file, which can extend calcipy
 ./run
 
 # Run the default task list (lint, auto-format, test coverage, etc.)
@@ -50,7 +50,7 @@ For projects using `./run` as the entry point, replace `calcipy` with the approp
 
 ### Maintenance
 
-Dependency upgrades can be accomplished with:
+Upgrade dependencies with:
 
 ```sh
 uv lock --upgrade
@@ -65,10 +65,10 @@ ADR-0008 (pin ruff versions for the lint-fix hook) is proposed, not implemented.
 
 ## Publishing
 
-Publishing is automated via GitHub Actions using PyPI Trusted Publishing. Tag creation triggers automated publishing.
+A pushed tag triggers a GitHub Actions publish to PyPI through Trusted Publishing.
 
 ```sh
-./run release              # Bumps version, creates tag, pushes → triggers publish
+./run release              # bump the version, tag, and push (the tag triggers the publish)
 ./run release --suffix=rc  # For pre-releases
 ```
 
@@ -93,7 +93,7 @@ PyPI: https://pypi.org/manage/project/calcipy/settings/publishing/
 
 ### Manual Publishing
 
-For emergency manual publish:
+To publish by hand:
 
 ```sh
 export UV_PUBLISH_TOKEN=pypi-...
