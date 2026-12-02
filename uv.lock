@@ -140,7 +140,7 @@ wheels = [
 name = "calcipy"
 version = "7.0.0"
 source = { editable = "." }
-default-groups = ["ci", "ddict", "experimental", "recommended"]
+default-groups = ["dev", "template"]
 dependencies = [
     { name = "beartype" },
     { name = "corallium" },
@@ -218,7 +218,7 @@ types = [
 ]
 
 [package.dev-dependencies]
-ci = [
+dev = [
     { name = "calcipy", extra = ["ddict", "experimental", "recommended"] },
     { name = "duty" },
     { name = "hypothesis" },
@@ -230,14 +230,10 @@ ci = [
     { name = "types-pyyaml" },
     { name = "types-setuptools" },
 ]
-ddict = [
-    { name = "calcipy", extra = ["ddict"] },
-]
-experimental = [
-    { name = "calcipy", extra = ["experimental"] },
-]
-recommended = [
+template = [
     { name = "calcipy", extra = ["recommended"] },
+    { name = "corallium" },
+    { name = "pyright" },
 ]
 
 [package.metadata]
@@ -276,7 +272,7 @@ requires-dist = [
 provides-extras = ["ddict", "doc", "experimental", "lint", "recommended", "tags", "test", "tool", "types"]
 
 [package.metadata.requires-dev]
-ci = [
+dev = [
     { name = "calcipy", extras = ["ddict", "experimental", "recommended"] },
     { name = "duty", specifier = ">=1.10.1" },
     { name = "hypothesis", specifier = ">=6.170.27" },
@@ -288,9 +284,11 @@ ci = [
     { name = "types-pyyaml", specifier = ">=6.0.12.20261122" },
     { name = "types-setuptools", specifier = ">=84.2.0.20261122" },
 ]
-ddict = [{ name = "calcipy", extras = ["ddict"] }]
-experimental = [{ name = "calcipy", extras = ["experimental"] }]
-recommended = [{ name = "calcipy", extras = ["recommended"] }]
+template = [
+    { name = "calcipy", extras = ["recommended"], specifier = ">=6.0.1" },
+    { name = "corallium", specifier = ">=2.2.0" },
+    { name = "pyright", specifier = ">=1.1.414" },
+]
 
 [[package]]
 name = "charset-normalizer"

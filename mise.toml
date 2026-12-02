@@ -1,6 +1,6 @@
 [env]
 DISABLE_MKDOCS_2_WARNING = "true"
-_.python.venv = {path = ".venv"}
+_.python.venv = { path = ".venv" }
 
 [tasks.calcipy]
 description = "Run any calcipy task (passthrough)"
@@ -46,13 +46,13 @@ run = "{{vars.test_cmd}}"
 
 [tasks."test:311"]
 description = "Run tests with Python 3.11"
-env = {RUNTIME_TYPE_CHECKING_MODE = "{{vars.runtime_mode}}"}
+env = { RUNTIME_TYPE_CHECKING_MODE = "{{vars.runtime_mode}}" }
 run = "{{vars.test_cmd}}"
 tools.python = "{{vars.py_311}}"
 
 [tasks."test:314"]
 description = "Run tests with Python 3.14"
-env = {RUNTIME_TYPE_CHECKING_MODE = "{{vars.runtime_mode}}"}
+env = { RUNTIME_TYPE_CHECKING_MODE = "{{vars.runtime_mode}}" }
 run = "{{vars.test_cmd}}"
 tools.python = "{{vars.py_314}}"
 
@@ -98,4 +98,4 @@ py_314 = "3.14.10"
 # Python versions - single source of truth
 runtime_mode = "WARNING"
 # Shared test configuration
-test_cmd = "uv run --group ci pytest tests/"
+test_cmd = "uv run pytest tests/"

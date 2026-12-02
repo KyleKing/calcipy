@@ -3,7 +3,7 @@ build-backend = "uv_build"
 requires = ["uv_build>=0.9.26,<2.0"]
 
 [dependency-groups]
-ci = [
+dev = [
   "calcipy[ddict,experimental,recommended]",
   "duty>=1.10.1",
   "hypothesis >=6.170.27", # Use CLI with: "uv run hypothesis write calcipy.dot_dict.ddict"
@@ -15,13 +15,18 @@ ci = [
   "types-pyyaml >=6.0.12.20261122",
   "types-setuptools >=84.2.0.20261122",
 ]
-ddict = ["calcipy[ddict]"]
-experimental = ["calcipy[experimental]"]
-recommended = ["calcipy[recommended]"]
+# Template-owned: `copier update` rewrites this group.
+# Add project dependencies to `dev` above or to `[project].dependencies`.
+# Keep these comments so project edits above merge cleanly.
+template = [
+  "calcipy[recommended]>=6.0.1",
+  "corallium>=2.2.0",
+  "pyright>=1.1.414",
+]
 
 [project]
 authors = [
-  {email = "dev.act.kyle@gmail.com", name = "Kyle King"},
+  { email = "dev.act.kyle@gmail.com", name = "Kyle King" },
 ]
 classifiers = [
   "Development Status :: 4 - Beta",
@@ -247,7 +252,7 @@ trailing_comma_inline_array = true
 unused-ignore-comment = "ignore"
 
 [tool.uv]
-default-groups = ["ci", "ddict", "experimental", "recommended"]
+default-groups = ["dev", "template"]
 required-version = ">=0.9.0"
 
 [tool.uv.build-backend]
