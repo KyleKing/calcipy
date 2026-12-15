@@ -22,20 +22,6 @@ yields a stable word list at all.
 Run it against a release cycle's worth of prose, then
 promote the task, widen the corpus, or drop it.
 
-### Close out the Zensical migration
-
-Loose ends from the move off MkDocs + Material:
-
-- `docs/gen_ref_nav.py` is a standalone script because Zensical does not support
-    `mkdocs-gen-files`
-    ([zensical/backlog#8](https://github.com/zensical/backlog/issues/8)).
-    Restore the two
-    `mkdocs_gen_files` lines once the plugin is supported natively
-- The `doc` extra still pulls five `mkdocs-*` plugins plus `mkdocstrings`.
-    Audit which
-    ones Zensical actually consumes through its module mapping and drop the rest, so
-    children stop installing dead dependencies
-
 ## Scope reduction
 
 The largest body of work, and the one with the least agreement between the plans that
@@ -86,7 +72,7 @@ or after two ruff minors pass cleanly and the question can be closed.
 
 ## Appendix A: invoke task inventory
 
-Which of the 19 tasks can become a mise task directly, and which need to keep calling
+Which of the 18 tasks can become a mise task directly, and which need to keep calling
 calcipy.
 
 | Task                             | Shell command                                          | Miseable | Notes                                             |
@@ -94,7 +80,6 @@ calcipy.
 | **cl.bump**                      | `cz bump && git push && gh release`                    | Y        | Chain, optional suffix                            |
 | **cl.write**                     | `cz changelog` plus a file move                        | N        | Post-command file operations                      |
 | **doc.build**                    | Python preprocessing, then `zensical build`            | N        | Requires `write_template_formatted_md_sections()` |
-| **doc.deploy**                   | `prek uninstall`, publish, `prek install`              | Y        | Multi-command                                     |
 | **doc.watch**                    | `zensical serve`                                       | Y        | Simple                                            |
 | **lint.check**                   | `python -m ruff check <target>`                        | Y        | Supports file args                                |
 | **lint.fix**                     | `python -m ruff check --fix [--unsafe-fixes] <target>` | Y        | Optional flag                                     |

@@ -21,7 +21,7 @@ def _post(task_obj: Any) -> List[Any]:
             'Running tasks: fix, ty, mypy, pyright, coverage, write, build',
             0,
         ),
-        ('release', ['write', 'lock', 'build', 'deploy'], 'Running tasks: write, lock, build, deploy', 1),
+        ('release', ['write', 'lock', 'build'], 'Running tasks: write, lock, build', 1),
         (
             'other',
             ['pre_commit_', 'lock', 'collect_code_tags', 'check'],

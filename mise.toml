@@ -9,7 +9,7 @@ usage = 'arg "<args>" var=#true help="Task and arguments for calcipy"'
 
 [tasks."doc:watch"]
 description = "Serve docs locally with live reload"
-run = "uv run mkdocs serve --dirtyreload"
+run = "uv run calcipy-docs doc.watch"
 
 [tasks."lint:check"]
 description = "Run ruff check"

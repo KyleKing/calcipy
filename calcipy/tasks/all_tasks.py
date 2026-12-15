@@ -97,7 +97,6 @@ def other(_ctx: Context) -> None:
             cl.write,
             pack.lock,
             doc.build,
-            doc.deploy,
         ],
         offset=1,
     ),
