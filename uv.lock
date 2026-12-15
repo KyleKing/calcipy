@@ -245,7 +245,7 @@ dev = [
     { name = "types-setuptools", specifier = ">=84.2.0.20261122" },
 ]
 template = [
-    { name = "calcipy", extras = ["recommended"], specifier = ">=6.0.1" },
+    { name = "calcipy", extras = ["recommended"], specifier = ">=8.0.0" },
     { name = "corallium", specifier = ">=2.2.0" },
     { name = "pyright", specifier = ">=1.1.414" },
 ]
