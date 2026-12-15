@@ -12,7 +12,7 @@ Run `./run main` before reporting work as done.
 ## Layout
 
 - Source lives in `calcipy/` and tests under `tests/`
-- Docs live in `docs/docs/` and build with mkdocs
+- Docs live in `docs/docs/` and build with Zensical
 
 ## Conventions
 

@@ -77,7 +77,7 @@ repos:
     rev: v0.26.0
     hooks:
       - id: toml-sort-fix
-        exclude: uv\.lock
+        exclude: uv\.lock|zensical\.toml
         stages: ["pre-commit"]
   - repo: local
     hooks:
@@ -104,11 +104,3 @@ repos:
         pass_filenames: false
         require_serial: true
         stages: ["manual"]
-      - id: tags
-        description: "Create a `CODE_TAG_SUMMARY.md` with a table for TODO- and FIXME-style code comments"
-        entry: uv run calcipy-tags tags
-        language: system
-        name: Tags
-        pass_filenames: false
-        require_serial: true
-        stages: ["pre-push"]
