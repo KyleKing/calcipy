@@ -4,4 +4,4 @@ from pprint import pprint
 
 import calcipy
 
-pprint(vars(calcipy))  # ruff:ignore[p-print]
+pprint(vars(calcipy))  # ruff:ignore[pprint]
