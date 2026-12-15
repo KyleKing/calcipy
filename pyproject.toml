@@ -52,7 +52,7 @@ maintainers = []
 name = "calcipy"
 readme = "docs/README.md"
 requires-python = ">=3.11.5"
-version = "7.0.0"
+version = "8.0.0"
 
 [project.optional-dependencies]
 ddict = [
@@ -112,7 +112,7 @@ calcipy-types = "calcipy.scripts:start_types"
 
 [tool.commitizen]
 pre_bump_hooks = ["uv lock"]
-version = "7.0.0"
+version = "8.0.0"
 version_files = ["calcipy/__init__.py:^__version", "pyproject.toml:^version"]
 
 [tool.mypy]
