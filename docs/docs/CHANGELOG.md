@@ -1,4 +1,10 @@
-## Unreleased
+## 8.0.0 (2026-12-14)
+
+### Feat
+
+- **docs**: read zensical.toml and drop doc.deploy in favor of GitHub Pages actions
+
+## 7.0.0 (2026-12-01)
 
 ### Feat
 
