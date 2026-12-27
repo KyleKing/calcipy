@@ -71,7 +71,7 @@ experimental = [
   "semver >=3.2.0",
 ]
 lint = [
-  "ruff >=0.17.7,<0.18.0", # ADR-0009: bounds what the lint-fix hook can pull ahead of a child's pinned ruff
+  "ruff >=0.17.8,<0.18.0", # ADR-0009: bounds what the lint-fix hook can pull ahead of a child's pinned ruff
 ]
 recommended = [
   "calcipy[doc,lint,tags,test,types]",
@@ -147,7 +147,7 @@ pythonVersion = "3.11"
 # Docs: https://github.com/charliermarsh/ruff
 # Tip: uv run ruff rule unused-noqa
 line-length = 120
-required-version = ">=0.17.7,<0.18.0"
+required-version = ">=0.17.8,<0.18.0"
 target-version = 'py311'
 
 [tool.ruff.format]
