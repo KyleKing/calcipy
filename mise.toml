@@ -97,7 +97,7 @@ description = "Run ty type checker"
 run = "uv run ty check calcipy tests"
 
 [tools]
-pkl = "0.33.1"
+pkl = "0.33.2"
 python = ["3.11.18", "3.14.10"]
 
 [vars]

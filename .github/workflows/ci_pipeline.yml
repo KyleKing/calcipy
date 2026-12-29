@@ -40,13 +40,14 @@ jobs:
     runs-on: ${{ matrix.os }}
     strategy:
       matrix:
-        # Breakage shows up at the oldest or newest Python, and macOS runners are scarce
+        # Breakage shows up at the oldest or newest Python. The arm64 macOS pool is
+        # short of runners, and GitHub cancels jobs that wait 15 minutes for one
         include:
           - os: ubuntu-latest
             python-version: "3.11"
           - os: ubuntu-latest
             python-version: "3.15"
-          - os: macos-latest
+          - os: macos-15-intel
             python-version: "3.15"
           - os: windows-latest
             python-version: "3.11"
