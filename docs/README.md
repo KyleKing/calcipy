@@ -58,7 +58,7 @@ uv tool install 'calcipy[lint,tags]'
 # Or use without installing via uvx
 uvx --from 'calcipy[lint]' calcipy-lint lint.check file.py
 uvx --from 'calcipy[tags]' calcipy-tags tags --base-dir=.
-uvx --from 'calcipy[experimental]' calcipy-experiments bump-tag --tag=v1.0.0
+uvx --from 'calcipy[experimental]' calcipy-experiments experiments.bump-tag --tag=v1.0.0 --tag-prefix=v
 
 # Examples
 calcipy-lint lint --help
@@ -67,7 +67,7 @@ calcipy-lint lint  # Lint current directory
 calcipy-tags tags --help
 calcipy-tags tags --base-dir=~/path/to/my_project
 
-calcipy-experiments bump-tag --help
+calcipy-experiments --list
 ```
 
 **Tool Mode Capabilities:**
@@ -75,9 +75,9 @@ calcipy-experiments bump-tag --help
 - ✅ `calcipy-lint` - Lint any Python codebase (requires `[lint]` extra)
 - ✅ `calcipy-tags` - Collect code tags from any directory (requires `[tags]` extra)
 - ✅ `calcipy-experiments` - Experimental features like version bumping (requires `[experimental]` extra)
-  - `bump-tag` - Auto-suggest version bumps
-  - `sync-pyproject-versions` - Sync dependency versions
-  - `check-duplicate-tests` - Find duplicate test names
+  - `experiments.bump-tag` - Auto-suggest version bumps
+  - `experiments.sync-pyproject-versions` - Sync dependency versions
+  - `experiments.check-duplicate-tests` - Find duplicate test names
 - ⚠️ Other commands require project context (see below)
 
 ### 2. As a Project Dependency (Full Development Environment)

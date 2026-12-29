@@ -59,9 +59,9 @@ Or use transiently via uvx:
   - Works on any directory (use `--ignore-repo-root` flag for non-git directories)
   - Example: `calcipy-tags tags --base-dir=/path/to/project --ignore-repo-root`
 - ✅ **calcipy-experiments** - Experimental features (requires `[experimental]` extra)
-  - `bump-tag` - Suggest version bump using griffe to detect breaking changes
-  - `sync-pyproject-versions` - Sync pyproject.toml versions from uv.lock
-  - `check-duplicate-tests` - Check for duplicate test names in test suite
+  - `experiments.bump-tag` - Suggest version bump using griffe to detect breaking changes
+  - `experiments.sync-pyproject-versions` - Sync pyproject.toml versions from uv.lock
+  - `experiments.check-duplicate-tests` - Check for duplicate test names in test suite
 
 **Benefits of tool mode:**
 - No dependency conflicts with project
@@ -93,7 +93,7 @@ Install with: `uv add --dev 'calcipy[recommended]'` or specific extras
 
 ### Composable Extras Design
 
-Instead of a monolithic `[tool]` extra, calcipy uses composable extras that users can mix and match:
+Calcipy uses composable extras that users can mix and match. The `[tool]` extra remains as shorthand for `[lint,tags]`:
 
 - `[lint]` - Minimal linting (ruff only)
 - `[tags]` - Code tag collection (arrow, pyyaml)
@@ -144,7 +144,7 @@ Potential improvements (not part of this minimal implementation):
 2. **Move project-specific tasks to template** - Distribute via calcipy_template instead
 3. **Improve lint to work without pyproject.toml** - Accept explicit targets
 4. **Create calcipy-tool package** - Separate ultra-lightweight tool-only package
-5. **Migrate to mise/task-based approach** - See wip-tooling-refactor.md
+5. **Migrate to a mise/task-based approach**
 
 ## More Information
 
@@ -152,5 +152,4 @@ Potential improvements (not part of this minimal implementation):
 - CLI entry points: `/pyproject.toml` under `[project.scripts]`
 - Installation examples: `/docs/README.md` Installation section
 - Related: ADR-0007 (Multiple CLI Entry Points)
-- Future roadmap: `/wip-tooling-refactor.md`
 - Issue: "Run as 'Tool' rather than a Dependency"
