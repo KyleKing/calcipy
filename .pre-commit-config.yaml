@@ -104,3 +104,10 @@ repos:
         pass_filenames: false
         require_serial: true
         stages: ["manual"]
+      - id: owner-main-only
+        always_run: true
+        entry: sh scripts/owner-main-only.sh
+        language: system
+        name: Owner Main Only
+        pass_filenames: false
+        stages: ["pre-commit"]
