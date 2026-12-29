@@ -5,22 +5,22 @@ requires = ["uv_build>=0.9.26,<2.0"]
 [dependency-groups]
 dev = [
   "calcipy[ddict,experimental,recommended]",
-  "duty>=1.10.1",
-  "hypothesis >=6.170.27", # Use CLI with: "uv run hypothesis write calcipy.dot_dict.ddict"
+  "duty>=1.11.0",
+  "hypothesis >=6.179.0", # Use CLI with: "uv run hypothesis write calcipy.dot_dict.ddict"
   "pytest-asyncio >=1.5.0",
   "pytest-subprocess >=1.6.0",
-  "pytest-xdist>=3.8.0",
-  "syrupy >=7.0.3",
-  "types-markdown>=3.11.4.20261128",
-  "types-pyyaml >=6.0.12.20261122",
-  "types-setuptools >=84.2.0.20261122",
+  "pytest-xdist>=3.9.0",
+  "syrupy >=8.0.2",
+  "types-markdown>=3.11.5.20261229",
+  "types-pyyaml >=6.0.12.20261229",
+  "types-setuptools >=84.2.0.20261229",
 ]
 # Template-owned: `copier update` rewrites this group.
 # Add project dependencies to `dev` above or to `[project].dependencies`.
 # Keep these comments so project edits above merge cleanly.
 template = [
   "calcipy[recommended]>=8.0.0",
-  "corallium>=2.2.0",
+  "corallium>=2.4.1",
   "pyright>=1.1.414",
 ]
 
@@ -43,7 +43,7 @@ classifiers = [
 ] # https://pypi.org/classifiers/
 dependencies = [
   "beartype >=0.23.1",
-  "corallium>=2.4.0",
+  "corallium>=2.4.1",
   "invoke >=3.0.3",
 ]
 description = "Python package to simplify development"
@@ -57,29 +57,29 @@ version = "8.0.1"
 
 [project.optional-dependencies]
 ddict = [
-  "python-box >=8.0.1",
+  "python-box >=8.3.0",
 ]
 doc = [
-  "commitizen >=4.20.1",
+  "commitizen >=4.21.2",
   "markdown-callouts>=0.4.0",
-  "markdown-exec>=1.14.0",
+  "markdown-exec>=1.15.0",
   "mkdocstrings[python] >=1.0.8",
-  "pymdown-extensions >=13.1.2",
-  "zensical >=0.1.6",
+  "pymdown-extensions >=14.1",
+  "zensical >=0.1.8",
 ]
 experimental = [
-  "griffe >=2.4.1",
-  "semver >=3.2.0",
+  "griffe >=2.5.0",
+  "semver >=3.2.2",
 ]
 lint = [
-  "ruff >=0.17.7,<0.18.0", # ADR-0009: bounds what the lint-fix hook can pull ahead of a child's pinned ruff
+  "ruff >=0.17.8,<0.18.0", # ADR-0009: bounds what the lint-fix hook can pull ahead of a child's pinned ruff
 ]
 recommended = [
   "calcipy[doc,lint,tags,test,types]",
 ]
 tags = [
   "arrow >=1.4.0",
-  "pyyaml >=6.0.4", # Required for get_doc_subdir
+  "pyyaml >=6.0.5", # Required for get_doc_subdir
 ]
 test = [
   "pytest >=9.2.0",
@@ -91,9 +91,9 @@ tool = [
   "calcipy[lint,tags]",
 ]
 types = [
-  "mypy >=2.4.1",
+  "mypy >=2.5.0",
   "pyright >=1.1.414",
-  "ty >=1.0.0",
+  "ty >=1.5.0",
 ]
 
 [project.scripts] # Docs: https://setuptools.pypa.io/en/latest/userguide/entry_point.html#console-scripts
@@ -148,7 +148,7 @@ pythonVersion = "3.11"
 # Docs: https://github.com/charliermarsh/ruff
 # Tip: uv run ruff rule unused-noqa
 line-length = 120
-required-version = ">=0.17.7,<0.18.0"
+required-version = ">=0.17.8,<0.18.0"
 target-version = 'py311'
 
 [tool.ruff.format]
