@@ -36,6 +36,11 @@ ADRs help us:
     - Status: **accepted**
     - Multiple specialized commands (calcipy-lint, calcipy-test, etc.) vs single monolithic CLI
 
+- [ADR-0010](0010-run-as-tool-rather-than-dependency.md) - Run as Tool Rather Than Dependency
+
+    - Status: **accepted**
+    - Hybrid approach supporting both standalone tool usage (uvx/pipx) and project dependency installation
+
 ### Code Quality Tools
 
 - [ADR-0003](0003-use-ruff-for-linting-and-formatting.md) - Use Ruff for Linting and Formatting
@@ -83,7 +88,7 @@ ADRs help us:
 When making significant architectural decisions:
 
 1. **Copy the MADR template** from the [research directory](../adr-research/madr.md)
-1. **Number sequentially**: Use the next available ADR number (0008, 0009, etc.)
+1. **Number sequentially**: Use the next available ADR number (0011, 0012, etc.)
 1. **Fill in all sections**: Context, drivers, options, outcome, consequences
 1. **Be honest about trade-offs**: Include both positive and negative consequences
 1. **Submit for review**: Include ADR in your pull request
