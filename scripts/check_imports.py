@@ -2,6 +2,6 @@
 
 from pprint import pprint
 
-from calcipy import replace_me
+import calcipy
 
-pprint(locals())  # noqa: T203
+pprint(vars(calcipy))  # ruff:ignore[pprint]

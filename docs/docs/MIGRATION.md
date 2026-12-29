@@ -2,7 +2,9 @@
 
 ## Poetry → UV Migration (v6)
 
-Calcipy has migrated from Poetry to UV for package management and builds. This migration brings significant improvements in speed, simplicity, and modern Python packaging standards.
+Calcipy has migrated from Poetry to UV for package management and builds.
+This migration brings significant improvements in speed, simplicity, and modern Python
+packaging standards.
 
 ### What Changed
 
@@ -121,13 +123,14 @@ Replace poetry commands with uv equivalents:
     run: uv sync --all-extras
 ```
 
-### Python Version Management: mise + uv + nox
+### Python Version Management: mise + uv
 
 Calcipy uses a powerful combination of tools for managing Python versions:
 
 #### mise (Version Manager)
 
-[mise](https://mise.jdx.dev/) (formerly rtx) is a polyglot version manager that replaces `asdf`, `pyenv`, `nvm`, etc.
+[mise](https://mise.jdx.dev/) (formerly rtx) is a polyglot version manager that replaces
+`asdf`, `pyenv`, `nvm`, etc.
 
 **Setup mise:**
 
@@ -165,53 +168,26 @@ mise which python
 python --version
 ```
 
-#### Integration with nox
+#### Multi-version tests with mise
 
-Calcipy's noxfile automatically reads Python versions from `mise.toml`:
-
-```python
-# From src/calcipy/noxfile/_noxfile.py
-def _get_pythons() -> List[str]:
-    """Return python versions from supported configuration files."""
-    return [*{str(ver) for ver in get_tool_versions()['python']}]
-
-
-@nox_session(venv_backend='uv', python=_get_pythons(), reuse_venv=True)
-def tests(session: NoxSession) -> None:
-    """Run tests for all specified Python versions."""
-    ...
-```
-
-This reads from:
-
-1. `mise.lock` (resolved versions)
-1. `mise.toml` (specified versions)
-1. `.tool-versions` (legacy asdf format)
-
-**Run nox tests:**
+`mise.toml` declares one test task per Python version in `[tools]` plus `test:all`:
 
 ```sh
-# List available sessions
-uv run nox -l
-
-# Run tests for all Python versions
-uv run nox
-
-# Run tests for specific version
-uv run nox -s tests-3.12
+mise run test:311
+mise run test:all
 ```
 
 #### Benefits of this Setup
 
 1. **Version Consistency**: Same Python versions for development, testing, and CI
-1. **Multi-version Testing**: nox automatically tests against all specified versions
-1. **Fast Environment Creation**: uv's venv backend is significantly faster than virtualenv
+1. **Multi-version Testing**: `mise run test:all` tests against all specified versions
+1. **Fast Environment Creation**: uv is significantly faster than virtualenv
 1. **Per-directory Versions**: mise manages Python versions per project
 1. **No Global Pollution**: Each project has isolated Python environments
 
 #### Common Issues
 
-**Problem**: `nox` can't find Python version
+**Problem**: mise can't find a Python version
 
 **Solution**: Ensure mise installed all versions:
 
@@ -275,13 +251,20 @@ Range (min … max):   385.9 ms … 421.5 ms    20 runs
 
 ## `v4`
 
-The total number of dependencies was reduce even further by replacing flake8, isort, and other tooling with ruff; fewer mkdocs plugins; and fewer steps in the `main` run task to speed up normal usage.
+The total number of dependencies was reduce even further by replacing flake8, isort, and
+other tooling with ruff; fewer mkdocs plugins; and fewer steps in the `main` run task to
+speed up normal usage.
 
-The only breaking [change impacted `recipes`](https://github.com/KyleKing/recipes/commit/b3fcf8136af77ccf1bd3ee1fb4297b79dd7e86ea#diff-4bf564fcd9dbaec9e9807f16f649791c1e333f89db8160ad715d3c0c09a1a65c) when `write_autoformatted_md_sections` was renamed to `write_template_formatted_md_sections`.
+The only breaking
+[change impacted `recipes`](https://github.com/KyleKing/recipes/commit/b3fcf8136af77ccf1bd3ee1fb4297b79dd7e86ea#diff-4bf564fcd9dbaec9e9807f16f649791c1e333f89db8160ad715d3c0c09a1a65c)
+when `write_autoformatted_md_sections` was renamed to
+`write_template_formatted_md_sections`.
 
 ### Speed Test
 
-Following up on performance checks from the `v2` migration. The performance is comparable, but you will see savings in cache size and poetry install and when running `main` (`./run main` for Calcipy, currently takes ~20s)
+Following up on performance checks from the `v2` migration.
+The performance is comparable, but you will see savings in cache size and poetry install
+and when running `main` (`./run main` for Calcipy, currently takes ~20s)
 
 ```sh
 > hyperfine -m 20 --warmup 5 ./run
@@ -296,7 +279,8 @@ Range (min … max):   760.1 ms … 780.3 ms    20 runs
 
 ## `v3`
 
-Replaced features from flake8 and plugins with corresponding checks from ruff, however both are still used in parallel.
+Replaced features from flake8 and plugins with corresponding checks from ruff, however
+both are still used in parallel.
 
 ## `v2`
 
@@ -306,15 +290,28 @@ calcipy `v1` was a complete rewrite to switch from `doit` to `invoke`:
 
 - with `invoke`, tasks can be run from anywhere without a `dodo.py` file
 - tasks can be loaded lazily, which means that some performance gains are possible
-- since there is no shared state file, tasks can be more easily run from pre-commit or generally in parallel
+- since there is no shared state file, tasks can be more easily run from pre-commit or
+    generally in parallel
 
-`doit` excelled at clearly delineated task output and run summary, but `invoke` isn't designed that way. I would like to improve the CLI output, but the benefits are worth this tradeoff.
+`doit` excelled at clearly delineated task output and run summary, but `invoke` isn't
+designed that way.
+I would like to improve the CLI output, but the benefits are worth this tradeoff.
 
-calcipy `v0` was built on [doit](https://pypi.org/project/doit/) and thus required a `dodo.py` file. I began adding `cement` to support a separate CLI for `calcipy` installed with `pipx` or `uvx`, but that required a lot of boilerplate code. With `doit`, the string command needed to be complete at task evaluation rather than runtime, so globbing files couldn't be resolved lazily.
+calcipy `v0` was built on [doit](https://pypi.org/project/doit/) and thus required a
+`dodo.py` file.
+I began adding `cement` to support a separate CLI for `calcipy` installed with `pipx` or
+`uvx`, but that required a lot of boilerplate code.
+With `doit`, the string command needed to be complete at task evaluation rather than
+runtime, so globbing files couldn't be resolved lazily.
 
 ### Migration
 
-While refactoring, the global configuration was mostly removed (`DoitGlobals`) along with a few tasks, but the main functionality is still present. Any project dependent on `calcipy` will need substantial changes. The easiest way to start migrating is to run `copier copy gh:KyleKing/calcipy_template .` for [calcipy_template](https://github.com/KyleKing/calcipy_template)
+While refactoring, the global configuration was mostly removed (`DoitGlobals`) along
+with a few tasks, but the main functionality is still present.
+Any project dependent on `calcipy` will need substantial changes.
+The easiest way to start migrating is to run
+`copier copy gh:KyleKing/calcipy_template .` for
+[calcipy_template](https://github.com/KyleKing/calcipy_template)
 
 ### Speed Test
 
@@ -350,11 +347,16 @@ Time (mean ± σ):      1.002 s ±  0.015 s    [User: 1.643 s, System: 1.682 s]
 Range (min … max):    0.974 s …  1.023 s    20 runs
 ```
 
-Additionally, the major decrease in dependencies will make install and update actions much faster. With the recommended extras installed, `calcipy-v1` has 124 dependencies (with all extras, 164) vs. `calcipy-v0`'s 259. Counted with: `cat .calcipy_packaging.lock | jq 'keys' | wc -l`
+Additionally, the major decrease in dependencies will make install and update actions
+much faster.
+With the recommended extras installed, `calcipy-v1` has 124 dependencies (with all
+extras, 164) vs. `calcipy-v0`'s 259.
+Counted with: `cat .calcipy_packaging.lock | jq 'keys' | wc -l`
 
 ### Code Comparison
 
-Accounting for code extracted to `corallium`, the overall number of lines decreased from 1772 to 1550 or only 12%, while increasing the CLI and `pre-commit` capabilities.
+Accounting for code extracted to `corallium`, the overall number of lines decreased from
+1772 to 1550 or only 12%, while increasing the CLI and `pre-commit` capabilities.
 
 ```sh
 ~/calcipy-v0 > cloc calcipy
@@ -418,7 +420,9 @@ SUM:                             7             37             15             71
 
 ### doit output
 
-I would like to restore the `doit` task summary, but `invoke`'s architecture doesn't really make this possible. The `--continue` option was extremely useful, but that also might not be achievable.
+I would like to restore the `doit` task summary, but `invoke`'s architecture doesn't
+really make this possible.
+The `--continue` option was extremely useful, but that also might not be achievable.
 
 ```sh
 > poetry run doit run

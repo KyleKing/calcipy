@@ -1,6 +1,7 @@
 {
     "tags": {
-        "filename": "CODE_TAG_SUMMARY.md"
+        "filename": "CODE_TAG_SUMMARY.md",
+        "ignore_patterns": "test_tags.py"
     },
     "test": {
         "min_cover": 75,

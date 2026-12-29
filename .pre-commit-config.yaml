@@ -34,7 +34,7 @@ repos:
       - id: detect-private-key
       - id: double-quote-string-fixer
       - id: end-of-file-fixer
-        exclude: \.copier-answers\.yml|__snapshots__/.*\.ambr
+        exclude: \.copier-answers(\..+)?\.yml|__snapshots__/.*\.ambr
       - id: fix-byte-order-marker
       - id: forbid-new-submodules
       - id: mixed-line-ending
@@ -42,7 +42,7 @@ repos:
       - id: trailing-whitespace
         exclude: __snapshots__/.*\.ambr
   - repo: https://github.com/commitizen-tools/commitizen
-    rev: v4.12.1
+    rev: v4.21.1
     hooks:
       - id: commitizen
   - repo: https://github.com/executablebooks/mdformat
@@ -50,13 +50,13 @@ repos:
     hooks:
       - id: mdformat
         additional_dependencies:
-          - "mdformat-mkdocs[recommended]>=3.0.0"
-          - "mdformat-gfm-alerts>=1.0.1"
-        args: [--wrap=no]
+          - "mdformat-gfm-alerts>=2.0.1"
+          - "mdformat-mkdocs[recommended]>=5.2.2rc0"
+          - "mdformat-slw>=0.4.0"
         exclude: _.+\.md|CHANGELOG\.md|CODE_TAG_SUMMARY\.md
         stages: ["pre-commit"]
   - repo: https://github.com/shellcheck-py/shellcheck-py
-    rev: v0.11.0.1
+    rev: v0.12.0.1
     hooks:
       - id: shellcheck
         args: [--severity=warning]
@@ -70,20 +70,44 @@ repos:
           # Note: this version must be the same as the hook revision
           - "prettier@4.0.0-alpha.8"
           - "prettier-plugin-sh"
-        exclude: \.copier-answers\.yml|tests/.*/cassettes/.*\.yaml|__snapshots__/.*\.json
+        exclude: \.copier-answers(\..+)?\.yml|tests/.*/cassettes/.*\.yaml|__snapshots__/.*\.json
         types_or: [css, html, javascript, json, shell, yaml]
         stages: ["pre-commit"]
   - repo: https://github.com/pappasam/toml-sort
-    rev: v0.24.3
+    rev: v0.26.0
     hooks:
       - id: toml-sort-fix
-        exclude: uv\.lock
+        exclude: uv\.lock|zensical\.toml
         stages: ["pre-commit"]
-  # - repo: https://github.com/KyleKing/calcipy
-  #   rev: 6.0.0
-  #   hooks:
-  #     - id: copier-forbidden-files
-  #     - id: lint-fix
-  #       stages: ["pre-commit"]
-  #     - id: tags
-  #       stages: ["pre-push"]
+  - repo: local
+    hooks:
+      - id: copier-forbidden-files
+        entry: |
+          Found copier update rejection files; review them and remove them
+          (https://copier.readthedocs.io/en/stable/updating/)
+        files: \.rej$
+        language: fail
+        name: Copier Forbidden Files
+      - id: lint-fix
+        description: "Run ruff and apply fixes"
+        entry: uv run calcipy-lint lint.fix
+        language: system
+        name: Lint-Fix
+        require_serial: true
+        stages: ["pre-commit"]
+        types: [python]
+      - id: prose
+        description: "(beta) Run vale with the ai-tells style to flag AI-generated prose tells. Requires vale installed separately"
+        entry: uv run calcipy-lint lint.prose
+        language: system
+        name: Prose
+        pass_filenames: false
+        require_serial: true
+        stages: ["manual"]
+      - id: owner-main-only
+        always_run: true
+        entry: sh scripts/owner-main-only.sh
+        language: system
+        name: Owner Main Only
+        pass_filenames: false
+        stages: ["pre-commit"]

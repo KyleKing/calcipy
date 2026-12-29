@@ -16,9 +16,10 @@ inputs:
 runs:
   using: composite
   steps:
-    - name: Install 'uv==${{ inputs.uv-version }}'
-      uses: astral-sh/setup-uv@v5
+    - name: Setup uv and Python ${{ inputs.python-version }}
+      uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
       with:
+        cache-dependency-glob: "**/uv.lock"
         enable-cache: true
         python-version: ${{ inputs.python-version }}
         version: ${{ inputs.uv-version }}
@@ -32,5 +33,5 @@ runs:
       shell: bash
 
     - name: Install Project and Minimum Subset of Dependencies
-      run: uv sync --all-extras
+      run: uv sync --all-extras --managed-python
       shell: bash

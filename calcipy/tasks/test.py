@@ -3,12 +3,12 @@
 from pathlib import Path
 
 from beartype.typing import Optional
-from corallium.file_helpers import open_in_browser, read_package_name
+from corallium.file_helpers import open_in_browser
 from invoke.context import Context
 
 from calcipy.cli import task
 from calcipy.experiments import check_duplicate_test_names
-from calcipy.invoke_helpers import run
+from calcipy.invoke_helpers import get_import_name, run
 
 from .defaults import from_ctx
 from .executable_utils import python_dir, python_m
@@ -67,7 +67,7 @@ def pytest(ctx: Context, *, keyword: str = '', marker: str = '', min_cover: int 
     Additional arguments can be set in the environment variable 'PYTEST_ADDOPTS'
 
     """
-    pkg_name = read_package_name()
+    pkg_name = get_import_name()
     durations = '--durations=25 --durations-min="0.1"'
     _inner_task(
         ctx,
@@ -104,14 +104,15 @@ def coverage(ctx: Context, *, min_cover: int = 0, out_dir: Optional[str] = None,
     Creates `coverage.json` used in `doc.build`
 
     """
-    pkg_name = read_package_name()
+    pkg_name = get_import_name()
     run(ctx, f'{python_m()} coverage run --branch --source={pkg_name} --module pytest ./tests')
 
     cov_dir = Path(out_dir or from_ctx(ctx, 'test', 'out_dir'))
     cov_dir.mkdir(exist_ok=True, parents=True)
     print()  # noqa: T201
 
-    fail_under = f' --fail-under={min_cover}' if min_cover > 0 else ''
+    fail_under_value = min_cover or int(from_ctx(ctx, 'test', 'min_cover'))
+    fail_under = f' --fail-under={fail_under_value}' if fail_under_value > 0 else ''
     for cli_args in (
         f'report --show-missing{fail_under}',  # Write to STDOUT
         f'html --directory={cov_dir}',  # Write to HTML

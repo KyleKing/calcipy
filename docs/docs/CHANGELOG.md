@@ -1,4 +1,88 @@
-## Unreleased
+## 8.0.1 (2026-12-14)
+
+### Fix
+
+- **lint**: require ruff 0.17.7 and use its renamed rule selectors
+
+## 8.0.0 (2026-12-14)
+
+### Feat
+
+- **docs**: read zensical.toml and drop doc.deploy in favor of GitHub Pages actions
+
+## 7.0.0 (2026-12-01)
+
+### Feat
+
+- remove nox and the calcipy[nox] extra in favor of mise test tasks
+- require Python 3.11 and clear Dependabot advisories
+
+### Fix
+
+- **types**: resolve pyright from the uv environment, then mise, then PATH
+
+## 6.1.0rc1 (2026-11-29)
+
+### Feat
+
+- **lint**: bound the lint extra's ruff to the range children can parse
+- beta general slop detection feature
+- **vale**: add vale for prose linting
+
+### Fix
+
+- **pack**: load src-layout packages in bump-tag
+- **types**: resolve src-layout and hyphenated package names across tasks
+- **deps**: bump gitpython to 3.1.61
+- **tags**: exclude root-level markdown from the no-match test fixture
+- **doneram**: expect the extra publish.yml checkout and uv setup
+- **types**: parameterize build_corpus's dict return
+- **markup-writer**: pad generated sections so mdformat stops reverting them
+- keep the CLI usable when an optional extra is not installed
+
+## 6.1.0rc0 (2026-07-29)
+
+### Fix
+
+- **cl**: write the changelog after the bump so it covers the new tag
+- **deps**: bump pytest to 9.1.1
+- **deps**: bump soupsieve to 2.9.1
+- **deps**: bump gitpython to 3.1.57
+
+## 6.1.0b0 (2026-07-05)
+
+### Feat
+
+- **docs**: migrate from MkDocs+Material to Zensical
+
+### Fix
+
+- log guidance when .copier-answers.yml is not found
+- **release**: regenerate uv.lock via pre_bump_hooks during version bump
+- **ci**: generate changelog notes from commitizen for GitHub release
+
+## 6.0.1 (2026-03-24)
+
+### Fix
+
+- limit commitizen changes
+- dynamically load the ty package name
+
+## 6.0.0 (2026-03-24)
+
+### Fix
+
+- split ty-specific ignores from mypy
+- resolve mypy, nox, and other errors
+- simplifynox test extras logic
+- merge all pre-commit hook stages for prek
+
+## 6.0.0rc0 (2026-01-30)
+
+### Feat
+
+- support jj repos
+- add ty type checker support (#140)
 
 ## 6.0.0b3 (2026-01-28)
 

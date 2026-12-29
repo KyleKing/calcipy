@@ -8,7 +8,7 @@ from invoke.tasks import Call
 from calcipy.cli import task
 from calcipy.collection import DeferredTask, _build_task
 
-from . import cl, doc, lint, nox, pack, tags, test, types
+from . import cl, doc, lint, pack, tags, test, types
 from .most_tasks import ns
 
 
@@ -65,6 +65,7 @@ def with_progress(items: Any, offset: int = 0) -> TaskList:
 
 _MAIN_TASKS = [
     lint.fix,
+    types.ty,
     types.mypy,
     types.pyright,
     test.coverage,
@@ -73,7 +74,6 @@ _MAIN_TASKS = [
 ]
 _OTHER_TASKS = [
     lint.pre_commit.with_kwargs(no_update=True),  # pyright: ignore[reportFunctionMemberAccess]
-    nox.noxfile.with_kwargs(session='tests'),  # pyright: ignore[reportFunctionMemberAccess]
     pack.lock,
     tags.collect_code_tags,
     test.check,  # Expected to fail for calcipy
@@ -94,15 +94,19 @@ def other(_ctx: Context) -> None:
     help=cl.bump.help,  # pyright: ignore[reportFunctionMemberAccess]
     post=with_progress(
         [
+            cl.write,
             pack.lock,
             doc.build,
-            doc.deploy,
         ],
         offset=1,
     ),
 )
 def release(ctx: Context, *, suffix: cl.SuffixT = None) -> None:
-    """Run release pipeline."""
+    """Run release pipeline.
+
+    The changelog is written after the bump so that it covers the new tag, which means it lands as
+    an uncommitted change for the caller to commit alongside the push.
+    """
     cl.bumpz(ctx, suffix=suffix)
 
 

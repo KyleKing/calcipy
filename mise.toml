@@ -1,5 +1,5 @@
 [env]
-_.python.venv = {path = ".venv"}
+_.python.venv = { path = ".venv" }
 
 [tasks.calcipy]
 description = "Run any calcipy task (passthrough)"
@@ -8,11 +8,11 @@ usage = 'arg "<args>" var=#true help="Task and arguments for calcipy"'
 
 [tasks."doc:watch"]
 description = "Serve docs locally with live reload"
-run = "uv run mkdocs serve --dirtyreload"
+run = "uv run calcipy-docs doc.watch"
 
 [tasks."lint:check"]
 description = "Run ruff check"
-run = "uv run ruff check ./src/calcipy ./tests"
+run = "uv run ruff check ./calcipy ./tests"
 
 [tasks."lint:fix"]
 description = "Run ruff with fixes"
@@ -22,29 +22,17 @@ unsafe_flag=""
 if [ "${usage_unsafe:-false}" = "true" ]; then
   unsafe_flag="--unsafe-fixes"
 fi
-uv run ruff check --fix $unsafe_flag ./src/calcipy ./tests
+uv run ruff check --fix $unsafe_flag ./calcipy ./tests
 '''
 usage = 'flag "-u --unsafe" help="Apply unsafe fixes"'
 
 [tasks."lint:watch"]
 description = "Run ruff in watch mode"
-run = "uv run ruff check --watch ./src/calcipy ./tests"
+run = "uv run ruff check --watch ./calcipy ./tests"
 
 [tasks.lock]
 description = "Update uv lock file"
 run = "uv lock"
-
-[tasks.nox]
-description = "Run nox sessions"
-run = '''
-#!/usr/bin/env bash
-session_arg=""
-if [ -n "${usage_session:-}" ]; then
-  session_arg="--session ${usage_session}"
-fi
-uv run nox --error-on-missing-interpreters $session_arg
-'''
-usage = 'flag "-s --session <session>" help="Specific session to run"'
 
 [tasks.ruff]
 description = "Run ruff with arbitrary args (passthrough)"
@@ -55,26 +43,26 @@ usage = 'arg "[args]" var=#true help="Arguments passed to ruff"'
 description = "Run tests with default Python version"
 run = "{{vars.test_cmd}}"
 
-[tasks."test:310"]
-description = "Run tests with Python 3.10"
-env = {RUNTIME_TYPE_CHECKING_MODE = "{{vars.runtime_mode}}"}
-run = "{{vars.test_cmd}}"
-tools.python = "{{vars.py_310}}"
-
 [tasks."test:311"]
 description = "Run tests with Python 3.11"
-env = {RUNTIME_TYPE_CHECKING_MODE = "{{vars.runtime_mode}}"}
+env = { RUNTIME_TYPE_CHECKING_MODE = "{{vars.runtime_mode}}" }
 run = "{{vars.test_cmd}}"
 tools.python = "{{vars.py_311}}"
 
 [tasks."test:314"]
-description = "Run tests with Python 3.12"
-env = {RUNTIME_TYPE_CHECKING_MODE = "{{vars.runtime_mode}}"}
+description = "Run tests with Python 3.14"
+env = { RUNTIME_TYPE_CHECKING_MODE = "{{vars.runtime_mode}}" }
 run = "{{vars.test_cmd}}"
 tools.python = "{{vars.py_314}}"
 
+[tasks."test:315"]
+description = "Run tests with Python 3.15"
+env = { RUNTIME_TYPE_CHECKING_MODE = "{{vars.runtime_mode}}" }
+run = "{{vars.test_cmd}}"
+tools.python = "3.15"
+
 [tasks."test:all"]
-depends = ["test:310", "test:311", "test:314"]
+depends = ["test:311", "test:314", "test:315"]
 description = "Run tests on all supported Python versions (sequential)"
 
 [tasks."test:all-verbose"]
@@ -82,16 +70,16 @@ description = "Run tests on all Python versions with explicit output"
 run = '''
 #!/usr/bin/env bash
 set -euo pipefail
-echo "Testing across Python 3.10, 3.11, 3.12..."
+echo "Testing across Python 3.11, 3.14, 3.15..."
 echo ""
-echo "=== Testing Python 3.10.11 ==="
-mise run test:310 || exit 1
-echo ""
-echo "=== Testing Python 3.11.11 ==="
+echo "=== Testing Python 3.11.18 ==="
 mise run test:311 || exit 1
 echo ""
-echo "=== Testing Python 3.14.2 ==="
+echo "=== Testing Python 3.14.10 ==="
 mise run test:314 || exit 1
+echo ""
+echo "=== Testing Python 3.15 ==="
+mise run test:315 || exit 1
 echo ""
 echo "✓ All Python versions passed"
 '''
@@ -109,13 +97,13 @@ description = "Run ty type checker"
 run = "uv run ty check calcipy tests"
 
 [tools]
-python = ["3.10.11", "3.11.11", "3.14.2"]
+pkl = "0.33.2"
+python = ["3.11.18", "3.14.10"]
 
 [vars]
-py_310 = "3.10.11"
-py_311 = "3.11.11"
-py_314 = "3.14.2"
+py_311 = "3.11.18"
+py_314 = "3.14.10"
 # Python versions - single source of truth
 runtime_mode = "WARNING"
 # Shared test configuration
-test_cmd = "uv run --group ci pytest tests/"
+test_cmd = "uv run pytest tests/"

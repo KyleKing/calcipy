@@ -1,46 +1,50 @@
 [build-system]
 build-backend = "uv_build"
-requires = ["uv_build>=0.9.26"]
+requires = ["uv_build>=0.9.26,<2.0"]
 
 [dependency-groups]
-ci = [
-  "calcipy[lint,test,types]",
-  "duty>=1.6.3",
-  "hypothesis[cli] >=6.151.4", # Use CLI with: "uv run hypothesis write calcipy.dot_dict.ddict"
-  "pytest-asyncio >=1.3.0",
-  "pytest-subprocess >=1.5.3",
-  "pytest-xdist>=3.8.0",
-  "syrupy >=5.1.0",
-  "types-markdown>=3.10.0.20251106",
-  "types-pyyaml >=6.0.12.20250915",
-  "types-setuptools >=80.10.0.20260124",
+dev = [
+  "calcipy[ddict,experimental,recommended]",
+  "duty>=1.11.0",
+  "hypothesis >=6.179.0", # Use CLI with: "uv run hypothesis write calcipy.dot_dict.ddict"
+  "pytest-asyncio >=1.5.0",
+  "pytest-subprocess >=1.6.0",
+  "pytest-xdist>=3.9.0",
+  "syrupy >=8.0.2",
+  "types-markdown>=3.11.5.20261229",
+  "types-pyyaml >=6.0.12.20261229",
+  "types-setuptools >=84.2.0.20261229",
 ]
-ddict = ["calcipy[ddict]"]
-experimental = ["calcipy[experimental]"]
-recommended = ["calcipy[recommended]"]
+# Template-owned: `copier update` rewrites this group.
+# Add project dependencies to `dev` above or to `[project].dependencies`.
+# Keep these comments so project edits above merge cleanly.
+template = [
+  "calcipy[recommended]>=8.0.0",
+  "corallium>=2.4.1",
+  "pyright>=1.1.414",
+]
 
 [project]
 authors = [
-  {email = "dev.act.kyle@gmail.com", name = "Kyle King"},
+  { email = "dev.act.kyle@gmail.com", name = "Kyle King" },
 ]
 classifiers = [
   "Development Status :: 4 - Beta",
   "Framework :: Pytest",
   "Intended Audience :: Developers",
-  "License :: OSI Approved :: MIT License",
   "Operating System :: OS Independent",
-  "Programming Language :: Python :: 3.10",
   "Programming Language :: Python :: 3.11",
   "Programming Language :: Python :: 3.12",
   "Programming Language :: Python :: 3.13",
   "Programming Language :: Python :: 3.14",
+  "Programming Language :: Python :: 3.15",
   "Topic :: Software Development :: Libraries",
   "Topic :: Utilities",
 ] # https://pypi.org/classifiers/
 dependencies = [
-  "beartype >=0.22.9",
-  "corallium>=2.3.0rc0",
-  "invoke >=2.2.1",
+  "beartype >=0.23.1",
+  "corallium>=2.4.1",
+  "invoke >=3.0.3",
 ]
 description = "Python package to simplify development"
 keywords = ["calcipy_template"]
@@ -48,55 +52,48 @@ license = "MIT"
 maintainers = []
 name = "calcipy"
 readme = "docs/README.md"
-requires-python = ">=3.10.11"
-version = "6.0.0b3"
+requires-python = ">=3.11.5"
+version = "8.0.1"
 
 [project.optional-dependencies]
 ddict = [
-  "python-box >=7.3.2",
+  "python-box >=8.3.0",
 ]
 doc = [
-  "commitizen >=4.12.1",
+  "commitizen >=4.21.2",
   "markdown-callouts>=0.4.0",
-  "markdown-exec>=1.12.1",
-  "mkdocs >=1.6.1",
-  "mkdocs-coverage>=2.0.0",
-  "mkdocs-gen-files >=0.6.0",
-  "mkdocs-git-revision-date-localized-plugin>=1.5.1",
-  "mkdocs-llmstxt>=0.5.0",
-  "mkdocs-material >=9.7.1",
-  "mkdocs-minify-plugin>=0.8.0",
-  "mkdocs-section-index>=0.3.10",
-  "mkdocstrings[python] >=1.0.2",
-  "pymdown-extensions >=10.20.1",
-  "tomli>=2.4.0; python_version < '3.11'", # PLANNED: When >=3.11, drop
+  "markdown-exec>=1.15.0",
+  "mkdocstrings[python] >=1.0.8",
+  "pymdown-extensions >=14.1",
+  "zensical >=0.1.8",
 ]
 experimental = [
-  "griffe >=1.15.0",
-  "semver >=3.0.4",
+  "griffe >=2.5.0",
+  "semver >=3.2.2",
 ]
 lint = [
-  "ruff >=0.14.14",
-]
-nox = [
-  "nox >=2025.11.12",
+  "ruff >=0.17.8,<0.18.0", # ADR-0009: bounds what the lint-fix hook can pull ahead of a child's pinned ruff
 ]
 recommended = [
-  "calcipy[doc,lint,nox,tags,test,types]",
+  "calcipy[doc,lint,tags,test,types]",
 ]
 tags = [
   "arrow >=1.4.0",
-  "pyyaml >=6.0.3", # Required for get_doc_subdir
+  "pyyaml >=6.0.5", # Required for get_doc_subdir
 ]
 test = [
-  "pytest >=9.0.2",
-  "pytest-cov >=7.0.0",
-  "pytest-randomly >=4.0.1",
+  "pytest >=9.2.0",
+  "pytest-cov >=7.1.0",
+  "pytest-randomly >=5.1.0",
   "pytest-watcher >=0.6.3",
 ]
+tool = [
+  "calcipy[lint,tags]",
+]
 types = [
-  "mypy >=1.19.1",
-  "ty >=0.0.14",
+  "mypy >=2.5.0",
+  "pyright >=1.1.414",
+  "ty >=1.5.0",
 ]
 
 [project.scripts] # Docs: https://setuptools.pypa.io/en/latest/userguide/entry_point.html#console-scripts
@@ -116,8 +113,9 @@ calcipy-types = "calcipy.scripts:start_types"
 "Repository" = "https://github.com/kyleking/calcipy"
 
 [tool.commitizen]
-version = "6.0.0b3"
-version_files = ["calcipy/__init__.py:^__version", "pyproject.toml:^version", "uv.lock:^version"]
+pre_bump_hooks = ["uv lock"]
+version = "8.0.1"
+version_files = ["calcipy/__init__.py:^__version", "pyproject.toml:^version"]
 
 [tool.mypy]
 check_untyped_defs = true
@@ -128,7 +126,7 @@ files = ["calcipy", "tests"]
 no_implicit_reexport = true
 plugins = [
 ]
-python_version = "3.10"
+python_version = "3.11"
 show_column_numbers = true
 show_error_codes = true
 strict_equality = true
@@ -138,54 +136,56 @@ warn_unreachable = true
 warn_unused_configs = true
 warn_unused_ignores = true
 
+[[tool.mypy.overrides]]
+# griffe v2 appears to be missing type annotations and not longer passes
+disable_error_code = ["attr-defined"]
+module = ["calcipy.experiments.bump_programmatically"]
+
 [tool.pyright]
 include = ["calcipy", "tests"]
-pythonVersion = "3.10"
-
-[tool.ty]
-# Suppress warnings about type: ignore comments needed for mypy compatibility
-[tool.ty.rules]
-unused-ignore-comment = "ignore"
+pythonVersion = "3.11"
 
 [tool.ruff]
 # Docs: https://github.com/charliermarsh/ruff
-# Tip: uv run ruff rule RUF100
+# Tip: uv run ruff rule unused-noqa
 line-length = 120
-target-version = 'py310'
+required-version = ">=0.17.8,<0.18.0"
+target-version = 'py311'
 
 [tool.ruff.format]
 quote-style = 'single'
 
 [tool.ruff.lint]
 ignore = [
-  'ANN002', # Missing type annotation for `*args`
-  'ANN003', # Missing type annotation for `**kwargs`
-  'ANN401', # Dynamically typed expressions (typing.Any) are disallowed in `pop_key`
-  'BLE001', # Do not catch blind exception: `Exception`
-  'COM812', # Conflicts with formatter
-  'CPY001', # Missing copyright notice at top of file
-  'D203', # "1 blank line required before class docstring" (Conflicts with D211)
-  'D213', # "Multi-line docstring summary should start at the second line" (Conflicts with D212)
-  'DOC201', # Missing "Returns" in docstring; prefer minimal docstrings
-  'DOC501', # Raised exception `RuntimeError` missing from docstring
-  'EM101', # Exception must not use a string literal, assign to variable first
-  'FIX001', # Line contains FIXME
-  'FIX002', # Line contains TODO
-  'FIX004', # Line contains HACK
-  'PLR0913', # Too many arguments in function definition (6 > 5)
-  'RUF067', # `__init__` module should only contain docstrings and re-exports
-  'TC001', # Move application import `tail_jsonl.config.Config` into a type-checking block (Conflicts with Beartype)
-  'TC002', # Move third-party import `rich.console.Console` into a type-checking block (Conflicts with Beartype)
-  'TC003', # Move standard library import `argparse` into a type-checking block (Conflicts with Beartype)
-  'TD001', # Invalid TODO tag: `FIXME`
-  'TD002', # Missing author in TODO; try: `# TODO(<author_name>): ...`
-  'TD003', # Missing issue link on the line following this TODO
-  'TRY003', # Avoid specifying long messages outside the exception class
+  'any-type', # Dynamically typed expressions (typing.Any) are disallowed in `pop_key`
+  'catch-exception-or-base-exception', # Do not catch blind exception: `Exception`
+  'incorrect-blank-line-before-class-docstring', # "1 blank line required before class docstring" (Conflicts with blank-line-before-class)
+  'invalid-todo-tag', # Invalid TODO tag: `FIXME`
+  'line-contains-fixme', # Line contains FIXME
+  'line-contains-hack', # Line contains HACK
+  'line-contains-todo', # Line contains TODO
+  'missing-copyright-notice', # Missing copyright notice at top of file
+  'missing-docstring-returns-section', # Missing "Returns" in docstring; prefer minimal docstrings
+  'missing-todo-author', # Missing author in TODO; try: `# TODO(<author_name>): ...`
+  'missing-todo-link', # Missing issue link on the line following this TODO
+  'missing-trailing-comma', # Conflicts with formatter
+  'multiline-docstring-summary-on-first-line', # "Multi-line docstring summary should start at the second line" (Conflicts with multi-line-summary-first-line)
+  'non-empty-init-module', # `__init__` module should only contain docstrings and re-exports
+  'noqa-comments', # Prefer `ruff: ignore` over `noqa`; `noqa` stays for cross-tool compatibility
+  'raise-exception-with-message', # Avoid specifying long messages outside the exception class
+  'string-literal-in-exception', # Exception must not use a string literal, assign to variable first
+  'too-many-parameters', # Too many arguments in function definition (6 > 5)
+  'typing-only-first-party-import', # Move application import `tail_jsonl.config.Config` into a type-checking block (Conflicts with Beartype)
+  'typing-only-standard-library-import', # Move standard library import `argparse` into a type-checking block (Conflicts with Beartype)
+  'typing-only-third-party-import', # Move third-party import `rich.console.Console` into a type-checking block (Conflicts with Beartype)
+  'unannotated-args', # Missing type annotation for `*args`
+  'unannotated-kwargs', # Missing type annotation for `**kwargs`
+  'undocumented-raised-exception', # Raised exception `RuntimeError` missing from docstring
 ]
 preview = true
 select = ['ALL']
 unfixable = [
-  'ERA001', # Commented out code
+  'commented-out-code', # Commented out code
 ]
 
 [tool.ruff.lint.flake8-quotes]
@@ -205,30 +205,32 @@ known-first-party = ['calcipy']
 
 [tool.ruff.lint.per-file-ignores]
 './calcipy/*.py' = [
-  'PLC2701', # Private name import `_collector` from external module `corallium.code_tag_collector`
+  'import-private-name', # Private name import `_collector` from external module `corallium.code_tag_collector`
 ]
 './calcipy/../*.py' = [
-  'INP001', # File `/<>.py` is part of an implicit namespace package. Add an `__init__.py`.
+  'implicit-namespace-package', # File `/<>.py` is part of an implicit namespace package. Add an `__init__.py`.
 ]
 '__init__.py' = [
-  'D104', # Missing docstring in public package
+  'undocumented-public-package', # Missing docstring in public package
 ]
 'scripts/*.py' = [
-  'INP001', # File `scripts/*.py` is part of an implicit namespace package. Add an `__init__.py`.
+  'implicit-namespace-package', # File `scripts/*.py` is part of an implicit namespace package. Add an `__init__.py`.
 ]
 'scripts/check_imports.py' = [
-  'F401', # imported but unused; consider adding to __all__ or using a redundant alias
+  'unused-import', # imported but unused; consider adding to __all__ or using a redundant alias
 ]
 'tests/*.py' = [
-  'ANN001', # Missing type annotation for function argument
-  'ANN201', # Missing return type annotation for public function
-  'ANN202', # Missing return type annotation for private function `test_make_diffable`
-  'ARG001', # Unused function argument: `line`
-  'D100', # Missing docstring in public module
-  'D103', # Missing docstring in public function
-  'PLC2701', # Private name import `_<>` from external module
-  'PT004', # flake8-pytest-style: fixture does not return
-  'S101', # Use of `assert` detected
+  'assert', # Use of `assert` detected
+  'import-private-name', # Private name import `_<>` from external module
+  'missing-return-annotation-for-private-function', # Missing return type annotation for private function `test_make_diffable`
+  'missing-return-annotation-for-public-function', # Missing return type annotation for public function
+  'pytest-fixture-autouse', # Autouse clears the executable cache around every test
+  'pytest-missing-fixture-name-underscore', # flake8-pytest-style: fixture does not return
+  'too-many-positional-parameters', # Too many positional arguments (6/5)
+  'unannotated-parameter', # Missing type annotation for function argument
+  'undocumented-public-function', # Missing docstring in public function
+  'undocumented-public-module', # Missing docstring in public module
+  'unused-function-parameter', # Unused function argument: `line`
 ]
 
 [tool.ruff.lint.pydocstyle]
@@ -239,8 +241,14 @@ all = true
 in_place = true
 trailing_comma_inline_array = true
 
+[tool.ty]
+
+# Suppress warnings about type: ignore comments needed for mypy compatibility
+[tool.ty.rules]
+unused-ignore-comment = "ignore"
+
 [tool.uv]
-default-groups = ["ci", "ddict", "experimental", "recommended"]
+default-groups = ["dev", "template"]
 required-version = ">=0.9.0"
 
 [tool.uv.build-backend]

@@ -1,0 +1,51 @@
+// Version literals this project pins in files it owns, checked by doneram.
+//
+// Pins inside generated files (workflows, .pre-commit-config.yaml,
+// mkdocs.yml) are deliberately absent: calcipy_template tracks those and
+// they arrive here through a copier update, so patching them locally would
+// only make the next update a merge. What belongs here is everything this
+// project added itself, e.g. a declared dependency in pyproject.toml, a
+// tool in mise.toml, or a CDN URL in a template it wrote.
+
+amends "package://github.com/kyleking/doneram/releases/download/v3.2.4/doneram@3.2.4#/Config.pkl"
+import "package://github.com/kyleking/doneram/releases/download/v3.2.4/doneram@3.2.4#/Config.pkl"
+
+/// Run before a PR opens: a bump that breaks it is bisected out into its own PR.
+validate = "uv run calcipy-lint lint.check && uv run calcipy-test test.pytest"
+
+tools = new {
+  ["ruff"] = new {
+    resolver = "pypi"
+    resolverName = "ruff"
+    sites = new {
+      new Config.Site {
+        file = "pyproject.toml"
+        pattern = #""ruff >=([\d.]+),<"#
+        expect = 1
+      }
+      new Config.Site {
+        file = "pyproject.toml"
+        pattern = #"required-version = ">=([\d.]+),<"#
+        expect = 1
+      }
+    }
+    hold = new Config.Hold {
+      reason = "ADR-0009 bounds the lint-fix hook to one ruff minor; raise the ceiling after reviewing preview rule changes"
+      max = "0.18.0"
+    }
+  }
+  ["doneram-schema"] = new {
+    resolver = "github-release"
+    resolverName = "kyleking/doneram"
+    sites = new {
+      new Config.Site {
+        file = ".doneram.pkl"
+        pattern = #"releases/download/v([\d.]+)/doneram"#
+      }
+      new Config.Site {
+        file = ".doneram.pkl"
+        pattern = #"doneram@([\d.]+)#/Config\.pkl"#
+      }
+    }
+  }
+}

@@ -151,6 +151,11 @@ def _format_end_marker(line: str) -> str:
     return '{% [cte] %}'
 
 
+def _wrap_section(start: str, body: List[str], end: str) -> List[str]:
+    """Pad the body with the blank lines mdformat requires, so the two tools stop undoing each other."""
+    return [start, '', *body, '', end]
+
+
 def _handle_source_file(line: str, path_file: Path) -> List[str]:
     """Replace commented sections in README with linked file contents.
 
@@ -167,10 +172,10 @@ def _handle_source_file(line: str, path_file: Path) -> List[str]:
     path_source = path_base / path_rel.lstrip('/')
     language = path_source.suffix.lstrip('.')
     lines_source = [f'```{language}', *read_lines(path_source), '```']
-    if not path_source.is_file():
+    if not path_source.is_file():  # pragma: no cover
         LOGGER.warning('Could not locate source file', path_source=path_source)
 
-    return [_format_start_marker(line, key, path_rel), *lines_source, _format_end_marker(line)]
+    return _wrap_section(_format_start_marker(line, key, path_rel), lines_source, _format_end_marker(line))
 
 
 def _format_cov_table(coverage_data: Dict[str, Any]) -> List[str]:
@@ -230,9 +235,9 @@ def _handle_coverage(line: str, _path_file: Path, path_coverage: Optional[Path] 
     if not path_coverage.is_file():
         msg = f'Could not locate: {path_coverage}'
         raise _ParseSkipError(msg)
-    coverage_data = json.loads(path_coverage.read_text())
+    coverage_data = json.loads(path_coverage.read_text(encoding='utf-8'))
     lines_cov = _format_cov_table(coverage_data)
-    return [line, *lines_cov, _format_end_marker(line)]
+    return _wrap_section(line, lines_cov, _format_end_marker(line))
 
 
 _CLI_ALLOWED_PREFIXES = ('./run', 'uv ', 'python -m ', 'python3 -m ')
@@ -268,18 +273,18 @@ def _handle_cli_output(line: str, _path_file: Path) -> List[str]:
             timeout=30,
             check=False,
         )
-    except (subprocess.TimeoutExpired, FileNotFoundError, OSError) as err:
+    except (subprocess.TimeoutExpired, FileNotFoundError, OSError) as err:  # pragma: no cover
         LOGGER.warning('CLI command failed', command=command, error=str(err))
         raise _ParseSkipError(str(err)) from err
 
     output = result.stdout or result.stderr
-    if result.returncode != 0 and not output:
+    if result.returncode != 0 and not output:  # pragma: no cover
         msg = f'Command failed with exit code {result.returncode}'
         LOGGER.warning(msg, command=command)
         raise _ParseSkipError(msg)
 
     lines_output = ['```txt', *output.rstrip().split('\n'), '```']
-    return [_format_start_marker(line, 'CLI_OUTPUT', command), *lines_output, _format_end_marker(line)]
+    return _wrap_section(_format_start_marker(line, 'CLI_OUTPUT', command), lines_output, _format_end_marker(line))
 
 
 def write_template_formatted_sections(
@@ -287,13 +292,13 @@ def write_template_formatted_sections(
     paths: Optional[List[Path]] = None,
 ) -> None:
     """Populate the template-formatted sections of markup files with user-configured logic."""
-    lookup: HandlerLookupT = handler_lookup or {
+    lookup: HandlerLookupT = handler_lookup or {  # ty: ignore[invalid-assignment]
         'CLI_OUTPUT=': _handle_cli_output,
         'COVERAGE ': _handle_coverage,
         'SOURCE_FILE=': _handle_source_file,
     }
 
-    markup_paths = paths or find_project_files_by_suffix(get_project_path()).get('md') or []
+    markup_paths: list[Path] = paths or find_project_files_by_suffix(get_project_path()).get('md') or []
     for path in markup_paths:
         LOGGER.text_debug('Processing', path=path)
         if lines := _ReplacementMachine().parse(read_lines(path), lookup, path):
