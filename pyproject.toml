@@ -12,14 +12,14 @@ dev = [
   "pytest-xdist>=3.9.0",
   "syrupy >=8.0.2",
   "types-markdown>=3.11.5.20261229",
-  "types-pyyaml >=6.0.12.20261229",
+  "types-pyyaml >=6.0.12.20261230",
   "types-setuptools >=84.2.0.20261229",
 ]
 # Template-owned: `copier update` rewrites this group.
 # Add project dependencies to `dev` above or to `[project].dependencies`.
 # Keep these comments so project edits above merge cleanly.
 template = [
-  "calcipy[recommended]>=8.0.0",
+  "calcipy[recommended]>=8.0.1",
   "corallium>=2.4.1",
   "pyright>=1.1.414",
 ]
@@ -44,7 +44,7 @@ classifiers = [
 dependencies = [
   "beartype >=0.23.1",
   "corallium>=2.4.1",
-  "invoke >=3.0.3",
+  "invoke >=3.0.4",
 ]
 description = "Python package to simplify development"
 keywords = ["calcipy_template"]
@@ -57,10 +57,10 @@ version = "8.0.1"
 
 [project.optional-dependencies]
 ddict = [
-  "python-box >=8.3.0",
+  "python-box >=8.3.1",
 ]
 doc = [
-  "commitizen >=4.21.2",
+  "commitizen >=4.21.3",
   "markdown-callouts>=0.4.0",
   "markdown-exec>=1.15.0",
   "mkdocstrings[python] >=1.0.8",
